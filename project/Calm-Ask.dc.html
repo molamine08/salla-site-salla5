@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · الهدوء · اسأل مشمّر</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+.ca-in::placeholder{color:rgba(0,60,71,.5)}
+.ca-in:focus{outline:none}
+.ca-bar{transition:transform .4s cubic-bezier(.32,.72,0,1),opacity .3s}
+.ca-pop{transition:transform .35s cubic-bezier(.32,.72,0,1),opacity .25s}
+@media (prefers-reduced-motion:no-preference){.ca-think{animation:caThink 1.2s ease-in-out infinite}@keyframes caThink{50%{opacity:.4}}}
+@media (prefers-reduced-motion:reduce){.ca-bar,.ca-pop{transition:none}}
+</style>
+</helmet>
+<!-- Floating «اسأل مشمّر» field, like the Salla 5 dashboard: one line at the bottom of the screen,
+     appears once the hero is passed; answers open in a card above it. Lives in the page shell inside a
+     sticky, zero-height wrapper, so it floats without position:fixed. -->
+<div dir="rtl" style="{{root}};font-family:'Salla Ping',system-ui,sans-serif;direction:rtl;font-size:16px;line-height:24px">
+  <div style="{{wrap}}">
+    <sc-if value="{{pop}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="مشمّر" class="ca-pop" style="{{popSt}}">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="24" height="24" style="display:block;width:24px;height:24px;flex:none">
+          <span style="flex:1;font-weight:500;color:#003C47">مشمّر</span>
+          <button type="button" aria-label="إغلاق" onClick="{{ close }}" class="nx-btn" style="flex:none;width:32px;height:32px;padding:0;border:0;border-radius:10px;background:transparent;color:rgba(0,60,71,.6);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <sc-if value="{{noMsgs}}" hint-placeholder-val="{{ true }}">
+          <p style="margin:12px 0 0;color:rgba(0,60,71,.68)">اسألني أي شيء عن سلة، أو ابدأ بواحد من هذه:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <sc-for list="{{chips}}" as="h" hint-placeholder-count="3">
+              <button type="button" onClick="{{h.go}}" class="nx-btn" style="{{chip}}">{{h.t}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{hasMsgs}}" hint-placeholder-val="{{ false }}">
+          <div aria-live="polite" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;max-height:280px;overflow:auto">
+            <sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+              <p style="{{m.st}}">{{m.text}}</p>
+            </sc-for>
+            <sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><p class="ca-think" style="margin:0;color:rgba(0,60,71,.6)">يفكّر…</p></sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+    <div class="ca-bar" style="{{barSt}}">
+      <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="24" height="24" style="display:block;width:24px;height:24px;flex:none;margin-inline-start:6px">
+      <label for="calm-ask" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">اسأل مشمّر</label>
+      <input id="calm-ask" class="ca-in" ref="{{ inRef }}" type="text" autocomplete="off" maxlength="200" enterkeyhint="send" onKeyDown="{{ inKey }}" onFocus="{{ focus }}" tabindex="{{tab}}" placeholder="اسأل مشمّر عن سلة…" style="flex:1;min-width:0;height:100%;border:0;background:transparent;font-family:inherit;font-size:16px;line-height:24px;color:#003C47;padding:0">
+      <button type="button" aria-label="أرسل" aria-disabled="{{busyA}}" tabindex="{{tab}}" onClick="{{ submit }}" class="nx-btn nx-p" style="{{sendSt}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":520},"compact":{"editor":"boolean","default":false},"inline":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const s = this.state || {};
+    const msgs = s.msgs || [];
+    const busy = !!s.busy;
+    const inl = !!this.props.inline;
+    const show = inl || !!s.show || !!s.pop;
+    const SH = '0 0 0 1px rgba(0,60,71,.05),0 4px 16px rgba(0,60,71,.05),0 1px 2px rgba(0,60,71,.04)';
+    const v = {
+      root: inl ? 'position:relative' : 'position:relative;height:0',
+      wrap: inl ? 'display:flex;flex-direction:column;align-items:stretch;gap:8px' : 'position:absolute;left:0;right:0;bottom:' + (c ? 'calc(12px + env(safe-area-inset-bottom))' : '20px') + ';display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 ' + (c ? 12 : 16) + 'px;pointer-events:none',
+      barSt: 'pointer-events:auto;position:relative;display:flex;align-items:center;gap:8px;width:100%;max-width:' + (inl ? '440px' : '560px') + ';height:52px;padding:0 8px;border-radius:26px;corner-shape:squircle;background:#fff;box-shadow:' + SH + ';box-sizing:border-box;' + (show ? 'transform:none;opacity:1' : 'transform:translateY(calc(100% + 32px));opacity:0'),
+      popSt: 'pointer-events:auto;width:100%;max-width:' + (inl ? '440px' : '560px') + ';padding:16px 16px 20px 20px;padding-inline:20px 12px;border-radius:28px;corner-shape:squircle;background:#fff;box-shadow:' + SH + ';box-sizing:border-box',
+      sendSt: 'flex:none;width:36px;height:36px;padding:0;border:0;border-radius:18px;corner-shape:squircle;background:#A4FFE5;color:#004956;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:' + (busy ? '.5' : '1'),
+      chip: 'height:36px;padding:0 12px;border:0;border-radius:12px;background:#F4F4F4;color:#003C47;font-family:inherit;font-size:14px;font-weight:500;line-height:1;cursor:pointer',
+      tab: show ? '0' : '-1',
+      pop: !!s.pop && show,
+      hasMsgs: msgs.length > 0 || busy,
+      noMsgs: msgs.length === 0 && !busy,
+      busy: busy,
+      busyA: busy ? 'true' : 'false',
+      msgs: msgs.map(m => ({ text: m.text, st: m.me
+        ? 'margin:0;align-self:flex-end;max-width:85%;padding:8px 14px;border-radius:16px;corner-shape:squircle;background:#F4F4F4;color:#003C47'
+        : 'margin:0;color:#003C47;white-space:pre-line' })),
+      chips: ASK_CHIPS.map(t => ({ t: t, go: () => this.ask(t) })),
+      inRef: (el) => { this._in = el; },
+      focus: () => { if (!(this.state || {}).pop) this.set({ pop: true }); },
+      close: () => { if (this._ab) this._ab.abort(); this.set({ pop: false, busy: false }); },
+      submit: () => { const el = this._in; const t = el ? el.value.trim() : ''; if (!t) return; el.value = ''; this.ask(t); },
+      inKey: (e) => {
+        if (!e) return;
+        if (e.key === 'Escape') { v.close(); if (this._in) this._in.blur(); return; }
+        if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); v.submit(); }
+      }
+    };
+    return v;
+  }
+  set(o) { this.setState(Object.assign({}, this.state || {}, o)); }
+  componentDidMount() {
+    try { if (window.claude && window.claude.use) window.claude.use('sample').then(x => { this._sample = x; }, () => {}); } catch (e) {}
+    // show once the hero is passed (the page may scroll in the window or in a frame of the canvas)
+    this._on = (e) => {
+      const t = e && e.target;
+      const y = Math.max(window.scrollY || 0, (t && t.scrollTop) || 0, (document.scrollingElement && document.scrollingElement.scrollTop) || 0);
+      const show = y > 480;
+      if (show !== !!(this.state || {}).show) this.set({ show: show });
+    };
+    document.addEventListener('scroll', this._on, { capture: true, passive: true });
+    this._on();
+  }
+  componentWillUnmount() { document.removeEventListener('scroll', this._on, { capture: true }); if (this._ab) this._ab.abort(); }
+  ask(q) {
+    const st = this.state || {};
+    if (st.busy) return;
+    const msgs = (st.msgs || []).slice(-2).concat([{ me: true, text: q }]);
+    this.set({ msgs: msgs, busy: true, pop: true });
+    const done = (text) => this.set({ busy: false, msgs: msgs.concat([{ me: false, text: text }]) });
+    const sample = this._sample;
+    if (!sample) { setTimeout(() => done(askLocal(q)), 700); return; }
+    const ab = new AbortController(); this._ab = ab;
+    sample(ASK_PROMPT + '\n\nسؤال الزائر: ' + q, { modelTier: 'quick', cache: false, signal: ab.signal,
+      onText: ({ text }) => this.set({ busy: false, msgs: msgs.concat([{ me: false, text: text }]) })
+    }).then(r => done((r && r.text) || askLocal(q)), err => { if (err && err.code === 'cancelled') return; done((err && err.text) || askLocal(q)); });
+  }
+}
+const ASK_CHIPS = ['هل فتح المتجر مجاني؟', 'متى أستلم مبيعاتي؟', 'وش يسوي مشمّر؟'];
+const ASK_FAQ = [
+  [/عندي|متجري|سلات|طلباتي|مخزون/, 'هذا أجيبك عليه من داخل لوحة متجرك، لأني أقرأ بياناته هناك. أنشئ متجرك مجانًا وأكون معك من أول يوم.'],
+  [/مجان|سعر|أسعار|باق|تكلف|كم/, 'نعم، تنشئ متجرك مجانًا وتبدأ التجهيز فورًا، وحين تكون جاهزًا تختار الباقة التي تناسبك. تفاصيل الأسعار في صفحة الباقات.'],
+  [/أستلم|استلم|مبالغ|مبيعات|تحويل|فلوس/, 'تصلك مبالغ مبيعاتك إلى حسابك البنكي حسب دورة التحويل في سلة، وتتابعها لحظة بلحظة من لوحة متجرك.'],
+  [/إذن|اذن|موافق|ينفّذ|ينفذ/, 'لا. يقترح مشمّر ويشرح السبب، ولا ينفّذ إلا حين تضغط «نفّذ»، ويمكنك التراجع بعدها.'],
+  [/مشم|ذكي|مساعد/, 'مشمّر مساعدك الذكي داخل سلة: يتابع متجرك، ويجيبك من بياناته، ويقترح عليك خطوة تنفّذها بضغطة.'],
+  [/شحن|توصيل|مدن|مدينة/, 'نعم، تشحن لعملائك في كل مدن المملكة عبر شركات شحن مربوطة بمتجرك، وتتابع كل طلب من لوحتك.'],
+  [/كبير|شرك|سبيشل|مؤسس/, 'لكبار التجار سلة سبيشل: فريق مخصّص وحلول على مقاس عملك.'],
+];
+function askLocal(q) {
+  for (const [re, a] of ASK_FAQ) if (re.test(q)) return a;
+  return 'سؤال جميل. أجيبك عليه بالتفصيل من داخل لوحة متجرك، أو تصفّح مركز المساعدة الآن.';
+}
+const ASK_PROMPT = 'أنت مشمّر، المساعد الذكي في سلة (منصة التجارة الإلكترونية السعودية)، وتجيب زائرًا على صفحة salla.com قبل أن يفتح متجره. أجب بالعربية الفصحى البسيطة القريبة من التجار السعوديين، في جملتين أو ثلاث على الأكثر، بلا عناوين ولا قوائم ولا Markdown. اعتمد فقط على هذه الحقائق: إنشاء المتجر مجاني وتختار الباقة لاحقًا (لا تذكر أرقام أسعار، أحِل إلى صفحة الباقات)؛ الدفع والشحن والمتجر في لوحة واحدة؛ مشمّر يقترح ويشرح السبب ولا ينفّذ إلا حين يضغط التاجر «نفّذ» ويمكن التراجع؛ الشحن لكل مدن المملكة؛ سلة موجّهة للتجارة داخل السعودية فلا تذكر البيع أو الشحن خارجها أبدًا؛ سلة سبيشل لكبار التجار بفريق مخصّص؛ محلي قناة بيع إضافية مربوطة بالمتجر. إن سأل عن بيانات متجره (طلباته أو سلاته أو مبيعاته) فقل إنك تجيبه من داخل لوحة متجره بعد أن ينشئه مجانًا. إن لم تعرف الجواب من هذه الحقائق فقل ذلك بلطف واقترح مركز المساعدة. لا تخرج عن موضوع سلة والتجارة.';
+</script>
+</body>
+</html>

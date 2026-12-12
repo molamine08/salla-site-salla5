@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · الهدوء · الباقات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+.pl-col{transition:background-color .35s cubic-bezier(.2,.7,.2,1)}
+.pl-chip{transition:background-color .2s,color .2s}
+@media (prefers-reduced-motion:no-preference){.pl-num{animation:plNum .45s cubic-bezier(.16,1,.3,1)}@keyframes plNum{from{opacity:0;transform:translateY(8px)}}}
+.nx-aur{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.nx-aur>span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.03}.nx-aur>.a{animation:nxAurA 18s ease-in-out infinite alternate}.nx-aur>.b{animation:nxAurB 23s ease-in-out infinite alternate}.nx-aur>.c{animation:nxAurA 27s ease-in-out infinite alternate-reverse}@keyframes nxAurA{to{transform:translate(8%,6%) scale(1.15)}}@keyframes nxAurB{to{transform:translate(-7%,-5%) scale(.9)}}@media (prefers-reduced-motion:reduce){.nx-aur>span{animation:none!important}}
+</style>
+</helmet>
+<!-- Plans: one grey tray (the insights-tray recipe), each plan its own white card, 4px apart inside the grey tray (tray padding 4px; card radius = tray radius − 4),
+     a monthly / yearly switch, and a Mushammir line on the grey that recommends a plan (picking one lights its column).
+     Prices: Basic free, Plus 99 / 990, Pro 299 / 2,990, Special on request (third-party check of Salla's pages, 2 Dec 2026; verify before launch). -->
+<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
+<section id="calm-plans" aria-labelledby="calm-plans-t" style="{{sec}}"><div class="nx-aur" aria-hidden="true"><span class="a" style="right:-8%;top:10%;width:38%;aspect-ratio:1;background:radial-gradient(circle,#92F0FF 0%,transparent 65%)"></span><span class="b" style="left:-8%;bottom:0;width:34%;aspect-ratio:1;background:radial-gradient(circle,#FFAF83 0%,transparent 65%)"></span></div>
+  <div style="{{wrap}}">
+    <div style="{{headRow}}">
+      <div style="min-width:0">
+        <h2 id="calm-plans-t" style="{{h2}}">ابدأ مجانًا، وكبّر باقتك مع&nbsp;تجارتك</h2>
+      </div>
+      <div role="radiogroup" aria-label="مدة الاشتراك" style="{{seg}}">
+        <button type="button" role="radio" aria-checked="{{mOn}}" onClick="{{ pickM }}" class="nx-btn" style="{{segM}}">شهري</button>
+        <button type="button" role="radio" aria-checked="{{yOn}}" onClick="{{ pickY }}" class="nx-btn" style="{{segY}}">سنوي<span style="{{save}}">شهرين مجانًا</span></button>
+      </div>
+    </div>
+
+    <div style="{{tray}}">
+      <ul aria-label="الباقات" style="{{card}}">
+        <sc-for list="{{plans}}" as="p" hint-placeholder-count="4">
+          <li class="pl-col" style="{{p.st}}">
+            <div style="display:flex;align-items:center;gap:8px;min-height:28px">
+              <h3 style="margin:0;font-size:18px;line-height:28px;font-weight:700;color:#003C47">{{p.name}}</h3>
+              <sc-if value="{{p.pop}}" hint-placeholder-val="{{ false }}"><span style="{{popTag}}">الأكثر شعبية</span></sc-if>
+            </div>
+            <p style="margin:4px 0 0;font-size:14px;line-height:20px;color:rgba(0,60,71,.6)">{{p.who}}</p>
+            <div style="{{priceRow}}">
+              <sc-if value="{{p.free}}" hint-placeholder-val="{{ false }}"><span style="{{big}}">مجانًا</span></sc-if>
+              <sc-if value="{{p.ask}}" hint-placeholder-val="{{ false }}"><span style="{{big}}">حسب احتياجك</span></sc-if>
+              <sc-if value="{{p.paid}}" hint-placeholder-val="{{ true }}">
+                <span class="pl-num" style="{{bigNum}}"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;height:0.72em;aspect-ratio:9 / 10;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span><span>{{p.amt}}</span></span>
+                <span style="font-size:14px;line-height:20px;color:rgba(0,60,71,.6)">{{per}}</span>
+              </sc-if>
+            </div>
+            <ul style="{{featList}}">
+              <sc-for list="{{p.feats}}" as="f" hint-placeholder-count="3">
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:22px;color:rgba(0,60,71,.8)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#004956" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{f.t}}</span></li>
+              </sc-for>
+            </ul>
+            <a href="#" class="nx-btn" style="{{p.btn}}">{{p.cta}}</a>
+          </li>
+        </sc-for>
+      </ul>
+      <div style="{{foot}}">
+        <p style="margin:0;flex:1;min-width:0;color:rgba(0,60,71,.72)"><span><span style="font-weight:700;color:#003C47;direction:ltr;unicode-bidi:isolate">+68</span> <span style="font-weight:700;color:#003C47">ألف متجر</span> نشط يبيعون على سلة. الاشتراك السنوي يوفّر عليك شهرين، وتقدر ترقّي باقتك متى احتجت من لوحة متجرك.</span></p>
+        <a href="#" class="nx-btn" style="{{compare}}">قارن الباقات<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18"/></svg></a>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const s = this.state || {};
+    const yr = !!s.yr;
+    const POP = 1; // بلس
+    const set = (o) => this.setState(Object.assign({}, this.state || {}, o));
+    const segB = 'height:36px;padding:0 14px;border:0;border-radius:18px;corner-shape:squircle;font-family:inherit;font-size:14px;font-weight:500;line-height:1;display:inline-flex;align-items:center;gap:8px;cursor:pointer;';
+    const segOn = 'background:#fff;color:#003C47;box-shadow:0 1px 2px rgba(0,60,71,.08),0 0 0 1px rgba(0,60,71,.04)';
+    const segOff = 'background:transparent;color:rgba(0,60,71,.64)';
+    const n = PLANS.length;
+    return {
+      sec: (c ? 'padding:64px 0' : 'padding:128px 0') + ';position:relative;isolation:isolate',
+      wrap: c ? 'padding:0 12px' : 'max-width:1264px;margin:0 auto;padding:0 32px;box-sizing:border-box',
+      headRow: c ? 'padding:0 8px;display:flex;flex-direction:column;gap:20px;align-items:flex-start' : 'padding:0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px',
+      h2: c ? 'margin:0;font-size:24px;line-height:32px;font-weight:700;color:#003C47' : 'margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47',
+      lead: c ? 'margin:12px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)' : 'margin:16px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)',
+      seg: 'flex:none;display:inline-flex;gap:2px;padding:4px;border-radius:22px;corner-shape:squircle;background:#F4F4F4',
+      segM: segB + (yr ? segOff : segOn),
+      segY: segB + (yr ? segOn : segOff),
+      save: 'height:22px;padding:0 8px;border-radius:9999px;background:#E6FFF9;color:#004956;font-size:12px;line-height:22px;font-weight:500',
+      mOn: yr ? 'false' : 'true', yOn: yr ? 'true' : 'false',
+      pickM: () => set({ yr: false }), pickY: () => set({ yr: true }),
+      per: yr ? '/ سنويًا' : '/ شهريًا',
+      tray: 'margin-top:' + (c ? 28 : 40) + 'px;padding:4px;border-radius:' + (c ? 36 : 48) + 'px;corner-shape:squircle;background:#F6F6F6',
+      card: 'margin:0;padding:0;list-style:none;display:grid;gap:4px;grid-template-columns:' + (c ? '1fr' : 'repeat(' + n + ',minmax(0,1fr))'),
+      priceRow: 'display:flex;align-items:baseline;gap:8px;margin-top:' + (c ? 10 : 12) + 'px;min-height:' + (c ? 36 : 44) + 'px',
+      bigNum: 'display:inline-flex;align-items:center;gap:6px;direction:ltr;unicode-bidi:isolate;' + (c ? 'font-size:26px;line-height:36px' : 'font-size:32px;line-height:44px') + ';font-weight:700;color:#003C47',
+      big: c ? 'font-size:26px;line-height:36px;font-weight:700;color:#003C47' : 'font-size:32px;line-height:44px;font-weight:700;color:#003C47',
+      foot: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:' + (c ? '10px 16px' : '12px 32px') + ';padding:' + (c ? '14px 14px 12px' : '16px 24px 14px'),
+      featList: 'margin:' + (c ? 16 : 24) + 'px 0 0;padding:' + (c ? 16 : 24) + 'px 0 0;border-top:1px solid #F0F0F0;list-style:none;display:flex;flex-direction:column;gap:' + (c ? 10 : 14) + 'px;flex:1',
+      compare: 'flex:none;height:40px;padding:0 16px;border-radius:20px;corner-shape:squircle;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#004956;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px #EEE,0 1px 2px rgba(0,60,71,.06)',
+      popTag: 'height:24px;padding:0 10px;border-radius:9999px;background:#E6FFF9;color:#004956;font-size:12px;line-height:24px;font-weight:500;white-space:nowrap',
+      note: 'margin:16px 0 0;padding:0 ' + (c ? 8 : 16) + 'px;font-size:14px;line-height:20px;color:rgba(0,60,71,.5)',
+      plans: PLANS.map((p, i) => {
+        const on = i === POP;
+        const amt = p.m ? (yr ? p.y : p.m) : '';
+        return {
+          name: p.name, who: p.for, feats: p.feats.map(t => ({ t: t })), cta: p.cta, on: on,
+          pop: on,
+          free: p.kind === 'free', ask: p.kind === 'ask', paid: p.kind === 'paid',
+          amt: amt, key: amt,
+          st: 'display:flex;flex-direction:column;min-width:0;padding:' + (c ? '24px 20px 20px' : '32px 28px 28px') + ';background:#fff;border-radius:' + (c ? 32 : 44) + 'px;corner-shape:squircle;box-shadow:0 1px 2px rgba(0,60,71,.04)',
+          btn: 'margin-top:' + (c ? 24 : 32) + 'px;height:44px;border-radius:22px;corner-shape:squircle;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;text-decoration:none;' +
+            (on ? 'background:#A4FFE5;color:#004956' : 'background:#fff;color:#004956;box-shadow:0 0 0 1px #EEE,0 1px 2px rgba(0,60,71,.06),inset 0 -1px 2px rgba(0,60,71,.03)')
+        };
+      }),
+    };
+  }
+}
+/* Feature lists: draft for the design. Special's lines follow salla.com's own Special copy; the rest need checking against salla.com/plans before launch. */
+const PLANS = [
+  { name: 'بيسك', blurb: 'تبدأ بلا أي تكلفة: تضيف منتجاتك وتستقبل أول طلب اليوم.', for: 'لمن يبدأ تجارته', kind: 'free', cta: 'ابدأ مجانًا', feats: ['منتجات ومبيعات بلا حدود', 'بلا عمولة على المبيعات', 'مشمّر يرشدك في التجهيز', 'ثيمات جاهزة تخصّصها بسهولة', 'كوبونات وعروض لعملائك', 'تطبيق سلة لإدارة متجرك من جوالك'] },
+  { name: 'بلس', blurb: 'تجربة شراء أسهل لعملائك: دفع إلكتروني متعدد وشحن مربوط بكبرى الشركات.', for: 'لمن يهتم بتجربة عملائه', kind: 'paid', m: '99', y: '990', cta: 'اختر بلس', feats: ['كل ما في بيسك', 'خيارات دفع إلكتروني متعددة', 'ربط مع كبرى شركات الشحن', 'ربط دومينك الخاص', 'استرجاع السلات المتروكة', 'تقارير المبيعات والزيارات'] },
+  { name: 'برو', blurb: 'لما تكبر تجارتك: أدوات تسويق متقدّمة، وفروعك وموظفوك في لوحة واحدة.', for: 'لمن يتوسّع', kind: 'paid', m: '299', y: '2,990', cta: 'اختر برو', feats: ['كل ما في بلس', 'أدوات تسويق متقدّمة', 'خدمات الفروع والموظفين', 'مخزون ومستودعات متعددة', 'برنامج ولاء لعملائك', 'تقارير متقدّمة وتصدير البيانات'] },
+  { name: 'سبيشل', blurb: 'فريق مخصّص يبني معك حلولًا على مقاس عملك.', for: 'لكبار التجار', kind: 'ask', cta: 'تواصل معنا', feats: ['فريق مخصّص لمتجرك', 'حلول على مقاس عملك', 'رسوم دفع مرنة تدعم توسّعك', 'إدارة متكاملة للفروع والمستودعات', 'ربط مع أنظمة ERP العالمية', 'مدير حساب مخصّص'] }
+];
+</script>
+</body>
+</html>

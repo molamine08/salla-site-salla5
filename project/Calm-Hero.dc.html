@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · الهدوء · الواجهة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+/* entrance: text line by line, the photo is unveiled, then the order toast and Mushammir's card land */
+@keyframes hxUp{from{opacity:0;transform:translateY(20px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hxLine{from{opacity:0;transform:translateY(55%) rotate(1.5deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hxPhoto{0%{width:32%;height:62%;opacity:0;transform:rotate(-6deg) translateY(24px)}40%{opacity:1}100%{width:100%;height:100%;opacity:1;transform:none}}
+@keyframes hxPhotoI{from{transform:scale(1.35) rotate(4deg);filter:blur(10px) saturate(.4)}to{transform:none;filter:none}}
+@keyframes hxPhotoC{from{transform:translateY(40px) rotate(-4deg) scale(.86);opacity:0;filter:blur(12px) saturate(.4)}to{transform:none;opacity:1;filter:none}}
+@keyframes hxTq0{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hxTq1{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hxTq2{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes hxToast{from{opacity:0;transform:translate(48px,-12px) scale(.92) rotate(3deg)}to{opacity:1;transform:none}}
+@keyframes hxCard{from{opacity:0;transform:translate(-40px,64px) scale(.9) rotate(-4deg)}to{opacity:1;transform:none}}
+.hx-up{animation:hxUp .8s cubic-bezier(.16,1,.3,1) both}
+.hx-line{animation:hxLine 1s cubic-bezier(.16,1,.3,1) both;transform-origin:right bottom}
+.hx-photo{animation:hxPhoto 1.2s cubic-bezier(.22,1.15,.36,1) .1s both}
+.hx-photoI{animation:hxPhotoI 1.3s cubic-bezier(.16,1,.3,1) .1s both}
+.hx-photoC{animation:hxPhotoC 1.1s cubic-bezier(.22,1.15,.36,1) .1s both}
+.hx-toast{animation:hxToast .9s cubic-bezier(.34,1.45,.64,1) .55s both}
+.hx-card{animation:hxCard 1s cubic-bezier(.34,1.35,.64,1) .35s both}
+.hx-d0{animation-delay:0s}.hx-d1{animation-delay:.1s}.hx-d2{animation-delay:.22s}.hx-d3{animation-delay:.42s}.hx-d4{animation-delay:.54s}.hx-d5{animation-delay:.66s}
+@media (prefers-reduced-motion:reduce){.hx{animation:none!important}}
+.nx-aur{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.nx-aur>span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.03}.nx-aur>.a{animation:nxAurA 18s ease-in-out infinite alternate}.nx-aur>.b{animation:nxAurB 23s ease-in-out infinite alternate}.nx-aur>.c{animation:nxAurA 27s ease-in-out infinite alternate-reverse}@keyframes nxAurA{to{transform:translate(8%,6%) scale(1.15)}}@keyframes nxAurB{to{transform:translate(-7%,-5%) scale(.9)}}@media (prefers-reduced-motion:reduce){.nx-aur>span{animation:none!important}}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
+<!-- Hero display type (declared): desktop clamp(40px, 5vw, 72px) / 1.12 · compact 40/48.
+     Demo state machine: idle → run(step 1..3, 650ms each) → done → undone → idle  |  idle → later → idle -->
+
+<!-- ============ Desktop ============ -->
+<sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="calm-hero-title" style="padding:32px 0 96px;position:relative;isolation:isolate"><div class="nx-aur" aria-hidden="true"><span class="a" style="right:-12%;top:-30%;width:48%;aspect-ratio:1;background:radial-gradient(circle,#92F0FF 0%,transparent 65%)"></span><span class="b" style="right:22%;top:10%;width:30%;aspect-ratio:1;background:radial-gradient(circle,#FFE895 0%,transparent 65%)"></span><span class="c" style="left:-10%;bottom:-25%;width:40%;aspect-ratio:1;background:radial-gradient(circle,#FFAF83 0%,transparent 65%)"></span></div>
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center">
+
+    <div style="align-self:start;margin-top:32px">
+      <span class="hx hx-up hx-d0" style="display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;background:#004956;color:#FFFFFF;font-size:12px;line-height:1;font-weight:500;letter-spacing:.06em;justify-content:center"><span dir="ltr" style="display:block;text-transform:uppercase;text-box:trim-both cap alphabetic">Salla 5</span></span>
+      <h1 id="calm-hero-title" style="margin:24px 0 0;font-size:clamp(48px, 5.6vw, 80px);line-height:1.28;font-weight:700;color:#003C47;letter-spacing:0"><span class="hx hx-line hx-d1" style="display:block">تجارتك أذكى،</span><span class="hx hx-line hx-d2" style="display:block">وبالك أهدأ</span></h1>
+      <p class="hx hx-up hx-d3" style="margin:20px 0 0;max-width:44ch;font-size:20px;line-height:32px;color:rgba(0,60,71,.68)">التجارة لم تكن أسهل من اليوم. كل ما يحتاجه متجرك في لوحة واحدة، وأدوات ذكية تساعدك ترفع أرباحك.</p>
+      <div class="hx hx-up hx-d4" style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#" class="nx-btn nx-p" style="height:52px;padding:0 28px;border-radius:16px;background:#A4FFE5;color:#004956;font-size:16px;font-weight:500;line-height:24px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">أنشئ متجرك مجانًا</a>
+        <a href="#" class="nx-btn nx-s" style="height:52px;padding:0 28px;border-radius:16px;background:#F4F4F4;color:#004956;font-size:16px;font-weight:500;line-height:24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M15.9453 12.3948C15.7686 13.0215 14.9333 13.4644 13.2629 14.3502C11.648 15.2064 10.8406 15.6346 10.1899 15.4625C9.9209 15.3913 9.6758 15.2562 9.47812 15.0701C9 14.6198 9 13.7465 9 12C9 10.2535 9 9.38018 9.47812 8.92995C9.6758 8.74381 9.9209 8.60868 10.1899 8.53753C10.8406 8.36544 11.648 8.79357 13.2629 9.64983C14.9333 10.5356 15.7686 10.9785 15.9453 11.6052C16.0182 11.8639 16.0182 12.1361 15.9453 12.3948Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg>جرّب المنصة</a>
+      </div>
+      <ul class="hx hx-up hx-d5" style="margin:24px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px 24px;color:rgba(0,60,71,.68)">
+        <li style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span>تفتح متجرك خلال ثوانٍ</span></li>
+        <li style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>تفعيل المدفوعات خلال يوم</li>
+      </ul>
+    </div>
+
+    <div style="position:relative;width:86%;margin-inline:auto;height:clamp(520px, calc(100vh - 136px), 600px)">
+      <div class="hx hx-photo" style="position:absolute;top:0;right:0;width:100%;height:100%;border-radius:48px;corner-shape:squircle;overflow:hidden;isolation:isolate"><div class="hx hx-photoI" style="position:absolute;inset:0">
+        <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><img src="{{p.src}}" alt="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" decoding="async" style="{{p.st}}"></sc-for>
+      </div></div>
+
+      <!-- New order toast -->
+      <div style="{{toastOuter}}"><div class="hx hx-toast" style="display:flex;align-items:center;gap:12px;padding:14px 20px;background:#fff;border-radius:24px;corner-shape:squircle;box-shadow:0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,60,71,.04),0 10px 28px rgba(0,60,71,.07),0 20px 48px rgba(0,60,71,.05)">
+        <sc-for list="{{toast}}" as="q" hint-placeholder-count="1"><span style="{{q.ist}}"><sc-if value="{{q.i0}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.32 13.01C3.67 10.01 4.19 7.76 4.66 6.16C5.05 4.85 5.24 4.19 6.04 3.6C6.84 3 7.66 3 9.29 3H14.71C16.34 3 17.16 3 17.96 3.6C18.76 4.19 18.95 4.85 19.34 6.16C19.81 7.76 20.33 10.01 20.68 13.01C21.09 16.55 21.3 18.32 20.1 19.66C18.91 21 16.98 21 13.11 21H10.89C7.02 21 5.09 21 3.9 19.66C2.7 18.32 2.91 16.55 3.32 13.01Z"/><path d="M9 7C9 8.66 10.34 10 12 10C13.66 10 15 8.66 15 7"/></svg></sc-if><sc-if value="{{q.i1}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16.39 3L17.39 3.98C17.84 4.41 18.06 4.63 17.98 4.81C17.91 5 17.59 5 16.96 5H9.19C5.22 5 2 8.13 2 12C2 13.49 2.48 14.87 3.29 16"/><path d="M7.61 21L6.61 20.02C6.16 19.59 5.94 19.37 6.02 19.19C6.09 19 6.41 19 7.04 19H14.81C18.78 19 22 15.87 22 12C22 10.51 21.52 9.13 20.71 8"/></svg></sc-if><sc-if value="{{q.i2}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/><path d="M5 17.5H3.5V6.5C3.5 5.67 4.17 5 5 5H13.5V17.5H9"/><path d="M13.5 8.5H17.3L20.5 12.4V17.5H19"/><path d="M15 17.5H13.5"/></svg></sc-if></span><span style="{{q.st}}">
+          <!-- sample: each line tells what Salla handled in the photo's shop -->
+          <span style="display:block;font-weight:500;color:#003C47">{{q.t1}}</span>
+          <span style="display:block;color:rgba(0,60,71,.68)">{{q.t2}}</span>
+        </span></sc-for>
+      </div></div>
+
+      <!-- Mushammir suggestion (interactive) -->
+      <div class="hx hx-card" ref="{{ refCard }}" role="region" aria-label="اقتراح من مشمّر" style="position:absolute;left:-96px;bottom:48px;width:384px;box-sizing:border-box;background:#fff;border-radius:24px;padding:20px;box-shadow:0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,60,71,.04),0 10px 28px rgba(0,60,71,.07),0 20px 48px rgba(0,60,71,.05)">
+        <div aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{live}}</div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="32" height="32" style="display:block;flex:none;width:32px;height:32px">
+          <span style="font-weight:500;color:#003C47">مشمّر</span>
+          <span style="margin-inline-start:auto;height:32px;padding:0 14px;border-radius:9999px;background:#EFFBF6;color:#005232;font-size:14px;line-height:32px;font-weight:500;white-space:nowrap">اقتراح لليوم</span>
+        </div>
+        <!-- internal figure: 12 carts × average order ≈ 222 SAR ≈ 2,680 SAR -->
+        <p style="margin:16px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47">{{cd.obs}}</p>
+        <p style="margin:4px 0 0;color:rgba(0,60,71,.68)"><sc-if value="{{cd.hasAmt}}" hint-placeholder-val="{{ true }}">قيمتها <span class="nx-num" style="display:inline-flex;direction:ltr;unicode-bidi:isolate;align-items:center;gap:4px;color:rgba(0,60,71,.88);font-weight:500;vertical-align:-2px"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;height:0.8em;aspect-ratio:9 / 10;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span><span>2,680</span></span>. </sc-if>{{cd.sub}}</p>
+
+        <!-- step area (no tray: hairline above, unboxed list): reserved 96px of content in every state -->
+        <div style="{{areaWrap}}"><div style="min-height:0;overflow:hidden"><div style="{{areaFade}}">
+<div style="padding-top:16px;margin-top:16px;border-top:1px solid #EEE;display:flex;flex-direction:column;justify-content:center">
+          <sc-if value="{{hasSteps}}" hint-placeholder-val="{{ true }}">
+            <ol aria-label="خطوات التنفيذ" style="margin:0;padding:0;list-style:none;display:grid;gap:12px">
+              <li style="display:flex;gap:12px;align-items:center">
+                <span style="flex:none;width:20px;height:20px;display:flex">
+                  <sc-if value="{{p1}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DDDDDD" stroke-width="1.5"><circle cx="12" cy="12" r="10" stroke="#DDDDDD" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+                  <sc-if value="{{r1}}" hint-placeholder-val="{{ false }}"><svg class="nx-spin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke="#DDDDDD"/><path d="M12 2a10 10 0 0 1 10 10" stroke="#004956"/></svg></sc-if>
+                  <sc-if value="{{d1}}" hint-placeholder-val="{{ false }}"><svg class="nx-pop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#008C56" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+                </span>
+                <span>{{st0}}</span>
+              </li>
+              <li style="display:flex;gap:12px;align-items:center">
+                <span style="flex:none;width:20px;height:20px;display:flex">
+                  <sc-if value="{{p2}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DDDDDD" stroke-width="1.5"><circle cx="12" cy="12" r="10" stroke="#DDDDDD" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+                  <sc-if value="{{r2}}" hint-placeholder-val="{{ false }}"><svg class="nx-spin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke="#DDDDDD"/><path d="M12 2a10 10 0 0 1 10 10" stroke="#004956"/></svg></sc-if>
+                  <sc-if value="{{d2}}" hint-placeholder-val="{{ false }}"><svg class="nx-pop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#008C56" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+                </span>
+                <span>{{st1}}</span>
+              </li>
+              <li style="display:flex;gap:12px;align-items:center">
+                <span style="flex:none;width:20px;height:20px;display:flex">
+                  <sc-if value="{{p3}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DDDDDD" stroke-width="1.5"><circle cx="12" cy="12" r="10" stroke="#DDDDDD" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+                  <sc-if value="{{r3}}" hint-placeholder-val="{{ false }}"><svg class="nx-spin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke="#DDDDDD"/><path d="M12 2a10 10 0 0 1 10 10" stroke="#004956"/></svg></sc-if>
+                  <sc-if value="{{d3}}" hint-placeholder-val="{{ false }}"><svg class="nx-pop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#008C56" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+                </span>
+                <span>{{st2}}</span>
+              </li>
+            </ol>
+          </sc-if>
+          <sc-if value="{{isUndone}}" hint-placeholder-val="{{ false }}">
+            <div class="nx-in" style="display:flex;gap:12px;align-items:flex-start">
+              <svg aria-hidden="true" width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 8H15C18.3137 8 21 10.6863 21 14C21 17.3137 18.3137 20 15 20H11" stroke="#666" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 4L5.8462 4.87652C3.94873 6.31801 3 7.03875 3 8C3 8.96125 3.94873 9.68199 5.8462 11.1235L7 12" stroke="#666" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+              <span><span style="display:block;font-weight:500;color:#003C47">تراجعنا عن التنفيذ</span><span style="display:block;margin-top:4px;color:rgba(0,60,71,.68)">{{cd.undo}}</span></span>
+            </div>
+          </sc-if>
+          <sc-if value="{{isLater}}" hint-placeholder-val="{{ false }}">
+            <div class="nx-in" style="display:flex;gap:12px;align-items:center;color:rgba(0,60,71,.68)">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 8V12L14 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+              <span>أجّلناه، وسيذكّرك به مشمّر غدًا صباحًا.</span>
+            </div>
+          </sc-if>
+        </div>
+</div></div></div>
+
+        <!-- action row: reserved 40px in every state -->
+        <div style="margin-top:16px;min-height:40px;display:flex">
+          <sc-if value="{{isIdle}}" hint-placeholder-val="{{ true }}">
+            <div class="{{idleCls}}" style="flex:1;display:flex;gap:8px">
+              <button type="button" id="calm-hero-run" ref="{{ refRun }}" onClick="{{ run }}" class="nx-btn nx-p" style="height:40px;padding:0 16px;border-radius:12px;background:#A4FFE5;color:#004956;border:0;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">نفّذ</button>
+              <button type="button" onClick="{{ later }}" class="nx-btn nx-w" style="height:40px;padding:0 16px;border-radius:12px;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">لاحقًا</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{isRun}}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1;display:flex">
+              <button type="button" disabled aria-busy="true" class="nx-btn nx-p" style="height:40px;padding:0 16px;border-radius:12px;background:#A4FFE5;color:#004956;border:0;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box"><svg class="nx-spin" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-opacity=".3"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>جارٍ التنفيذ…</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+            <div class="nx-in" style="flex:1;display:flex;align-items:center;gap:8px">
+              <span style="flex:1;min-width:0;color:#008C56;font-weight:500">{{doneTxt}}</span>
+              <button type="button" id="calm-hero-undo" ref="{{ refUndo }}" onClick="{{ undo }}" class="nx-btn nx-w" style="flex:none;height:40px;padding:0 16px;border-radius:12px;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">تراجع</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{isBack}}" hint-placeholder-val="{{ false }}">
+            <div class="nx-in" style="flex:1;display:flex">
+              <button type="button" id="calm-hero-again" ref="{{ refAgain }}" onClick="{{ again }}" class="nx-btn nx-w" style="height:40px;padding:0 16px;border-radius:12px;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">أعِد الاقتراح</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</sc-if>
+
+<!-- ============ Compact ============ -->
+<sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
+<!-- No bottom padding: the overlapping Mushammir card ends the hero, and Proof's own 64px top padding is the gap (was 64 + 64). -->
+<section aria-labelledby="calm-hero-title-c" style="padding:32px 0 0;position:relative;isolation:isolate"><div class="nx-aur" aria-hidden="true"><span class="a" style="right:-40%;top:-10%;width:110%;aspect-ratio:1;background:radial-gradient(circle,#92F0FF 0%,transparent 65%)"></span><span class="b" style="left:-30%;top:10%;width:80%;aspect-ratio:1;background:radial-gradient(circle,#FFE895 0%,transparent 65%)"></span></div>
+  <div style="padding:0 20px">
+    <span class="hx hx-up hx-d0" style="display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;background:#004956;color:#FFFFFF;font-size:12px;line-height:1;font-weight:500;letter-spacing:.06em;justify-content:center"><span dir="ltr" style="display:block;text-transform:uppercase;text-box:trim-both cap alphabetic">Salla 5</span></span>
+    <h1 id="calm-hero-title-c" style="margin:24px 0 0;font-size:40px;line-height:48px;font-weight:700;color:#003C47;letter-spacing:0"><span class="hx hx-line hx-d1" style="display:block">تجارتك أذكى،</span><span class="hx hx-line hx-d2" style="display:block">وبالك أهدأ</span></h1>
+    <p class="hx hx-up hx-d3" style="margin:16px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">التجارة لم تكن أسهل من اليوم. كل ما يحتاجه متجرك في لوحة واحدة، وأدوات ذكية تساعدك ترفع أرباحك.</p>
+    <div class="hx hx-up hx-d4" style="margin-top:32px;display:flex;gap:12px">
+      <a href="#" class="nx-btn nx-p" style="flex:1;min-width:0;height:48px;padding:0 16px;border-radius:12px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap">أنشئ متجرك مجانًا</a>
+      <a href="#" class="nx-btn nx-s" style="flex:1;min-width:0;height:48px;padding:0 16px;border-radius:12px;background:#F4F4F4;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap">جرّب المنصة</a>
+    </div>
+  </div>
+
+  <div style="margin:32px 20px 0">
+    <div class="hx hx-photoC" style="position:relative;aspect-ratio:4 / 5;border-radius:36px;corner-shape:squircle;overflow:hidden;isolation:isolate">
+      <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><img src="{{p.src}}" alt="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" decoding="async" style="{{p.st}}"></sc-for>
+    </div>
+  </div>
+
+  <!-- Mushammir card overlapping the photo's bottom -->
+  <div class="hx hx-card" ref="{{ refCard }}" role="region" aria-label="اقتراح من مشمّر" style="position:relative;z-index:1;margin:-96px 32px 0;background:#fff;border-radius:20px;padding:20px;box-shadow:0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,60,71,.04),0 10px 28px rgba(0,60,71,.07),0 20px 48px rgba(0,60,71,.05)">
+    <div aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{live}}</div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="32" height="32" style="display:block;flex:none;width:32px;height:32px">
+      <span style="font-weight:500;color:#003C47">مشمّر</span>
+      <span style="margin-inline-start:auto;height:32px;padding:0 14px;border-radius:9999px;background:#EFFBF6;color:#005232;font-size:14px;line-height:32px;font-weight:500;white-space:nowrap">اقتراح لليوم</span>
+    </div>
+    <!-- internal figure: 12 carts × average order ≈ 222 SAR ≈ 2,680 SAR -->
+    <p style="margin:16px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47">{{cd.obs}}</p>
+    <p style="margin:4px 0 0;color:rgba(0,60,71,.68)"><sc-if value="{{cd.hasAmt}}" hint-placeholder-val="{{ true }}">قيمتها <span class="nx-num" style="display:inline-flex;direction:ltr;unicode-bidi:isolate;align-items:center;gap:4px;color:rgba(0,60,71,.88);font-weight:500;vertical-align:-2px"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;height:0.8em;aspect-ratio:9 / 10;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span><span>2,680</span></span>. </sc-if>{{cd.sub}}</p>
+
+    <!-- step area (no tray: hairline above, unboxed list): reserved 96px of content in every state -->
+    <div style="{{areaWrap}}"><div style="min-height:0;overflow:hidden"><div style="{{areaFade}}">
+<div style="padding-top:16px;margin-top:16px;border-top:1px solid #EEE;display:flex;flex-direction:column;justify-content:center">
+      <sc-if value="{{hasSteps}}" hint-placeholder-val="{{ true }}">
+        <ol aria-label="خطوات التنفيذ" style="margin:0;padding:0;list-style:none;display:grid;gap:12px">
+          <li style="display:flex;gap:12px;align-items:center">
+            <span style="flex:none;width:20px;height:20px;display:flex">
+              <sc-if value="{{p1}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DDDDDD" stroke-width="1.5"><circle cx="12" cy="12" r="10" stroke="#DDDDDD" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+              <sc-if value="{{r1}}" hint-placeholder-val="{{ false }}"><svg class="nx-spin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke="#DDDDDD"/><path d="M12 2a10 10 0 0 1 10 10" stroke="#004956"/></svg></sc-if>
+              <sc-if value="{{d1}}" hint-placeholder-val="{{ false }}"><svg class="nx-pop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#008C56" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+            </span>
+            <span>{{st0}}</span>
+          </li>
+          <li style="display:flex;gap:12px;align-items:center">
+            <span style="flex:none;width:20px;height:20px;display:flex">
+              <sc-if value="{{p2}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DDDDDD" stroke-width="1.5"><circle cx="12" cy="12" r="10" stroke="#DDDDDD" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+              <sc-if value="{{r2}}" hint-placeholder-val="{{ false }}"><svg class="nx-spin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke="#DDDDDD"/><path d="M12 2a10 10 0 0 1 10 10" stroke="#004956"/></svg></sc-if>
+              <sc-if value="{{d2}}" hint-placeholder-val="{{ false }}"><svg class="nx-pop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#008C56" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+            </span>
+            <span>{{st1}}</span>
+          </li>
+          <li style="display:flex;gap:12px;align-items:center">
+            <span style="flex:none;width:20px;height:20px;display:flex">
+              <sc-if value="{{p3}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DDDDDD" stroke-width="1.5"><circle cx="12" cy="12" r="10" stroke="#DDDDDD" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+              <sc-if value="{{r3}}" hint-placeholder-val="{{ false }}"><svg class="nx-spin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke="#DDDDDD"/><path d="M12 2a10 10 0 0 1 10 10" stroke="#004956"/></svg></sc-if>
+              <sc-if value="{{d3}}" hint-placeholder-val="{{ false }}"><svg class="nx-pop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" stroke="#008C56" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+            </span>
+            <span>{{st2}}</span>
+          </li>
+        </ol>
+      </sc-if>
+      <sc-if value="{{isUndone}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="display:flex;gap:12px;align-items:flex-start">
+          <svg aria-hidden="true" width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 8H15C18.3137 8 21 10.6863 21 14C21 17.3137 18.3137 20 15 20H11" stroke="#666" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M7 4L5.8462 4.87652C3.94873 6.31801 3 7.03875 3 8C3 8.96125 3.94873 9.68199 5.8462 11.1235L7 12" stroke="#666" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+          <span><span style="display:block;font-weight:500;color:#003C47">تراجعنا عن التنفيذ</span><span style="display:block;margin-top:4px;color:rgba(0,60,71,.68)">{{cd.undo}}</span></span>
+        </div>
+      </sc-if>
+      <sc-if value="{{isLater}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="display:flex;gap:12px;align-items:center;color:rgba(0,60,71,.68)">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 8V12L14 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>
+          <span>أجّلناه إلى الغد صباحًا.</span>
+        </div>
+      </sc-if>
+    </div>
+</div></div></div>
+
+    <div style="margin-top:16px;min-height:44px;display:flex">
+      <sc-if value="{{isIdle}}" hint-placeholder-val="{{ true }}">
+        <div class="{{idleCls}}" style="flex:1;display:flex;gap:8px">
+          <button type="button" id="calm-hero-run-c" ref="{{ refRun }}" onClick="{{ run }}" class="nx-btn nx-p" style="flex:1;height:44px;padding:0 16px;border-radius:8px;background:#A4FFE5;color:#004956;border:0;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">نفّذ</button>
+          <button type="button" onClick="{{ later }}" class="nx-btn nx-w" style="flex:1;height:44px;padding:0 16px;border-radius:8px;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">لاحقًا</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{isRun}}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex">
+          <button type="button" disabled aria-busy="true" class="nx-btn nx-p" style="flex:1;height:44px;padding:0 16px;border-radius:8px;background:#A4FFE5;color:#004956;border:0;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box"><svg class="nx-spin" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-opacity=".3"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>جارٍ التنفيذ…</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="flex:1;display:flex;align-items:center;gap:8px">
+          <span style="flex:1;min-width:0;color:#008C56;font-weight:500">{{doneTxt}}</span>
+          <button type="button" id="calm-hero-undo-c" ref="{{ refUndo }}" onClick="{{ undo }}" class="nx-btn nx-w" style="flex:none;height:44px;padding:0 16px;border-radius:8px;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">تراجع</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{isBack}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="flex:1;display:flex">
+          <button type="button" id="calm-hero-again-c" ref="{{ refAgain }}" onClick="{{ again }}" class="nx-btn nx-w" style="flex:1;height:44px;padding:0 16px;border-radius:8px;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">أعِد الاقتراح</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  _clear() { (this._t || []).forEach(clearTimeout); this._t = []; }
+  _after(ms, fn) { if (!this._t) this._t = []; this._t.push(setTimeout(fn, ms)); }
+  _focus(key) {
+    const id = 'calm-hero-' + key + ((this.props.compact ?? false) ? '-c' : '');
+    this._after(40, () => {
+      const el = (this._r && this._r[key]) || document.getElementById(id);
+      if (el && el.focus) el.focus({ preventScroll: true });
+    });
+  }
+  // Loop: 3s after a photo shows, Mushammir runs its suggestion by itself; when it is done the small card
+  // above appears with what Salla handled; then the next shop. Reduced motion: no loop, card stays.
+  // auto run looks like a real tap: the «نفّذ» button shrinks a little and back, then it runs
+  _press() {
+    const st = this.state || {};
+    if ((st.m || 'idle') !== 'idle') return;
+    const b = this._r && this._r.run;
+    if (!b || !b.animate || !b.isConnected) { this._run && this._run(true); return; }
+    b.animate([{ transform: 'scale(1)' }, { transform: 'scale(.94)', offset: .4 }, { transform: 'scale(1)' }],
+              { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)' });
+    this._after(520, () => this._run && this._run(true));
+  }
+  _rm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  _next() {
+    if (this._rm()) return;
+    if (document.hidden) { this._after(1500, () => this._next()); return; }
+    const st = this.state || {};
+    this._clear();
+    // the card leaves with the old shop and comes back with the new one, so the change reads clearly
+    const card = this._r && this._r.card;
+    const E = 'cubic-bezier(.16,1,.3,1)';
+    if (card && card.animate && card.isConnected) card.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(16px) scale(.97)', filter: 'blur(6px)' }], { duration: 380, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    this._after(380, () => {
+      this.setState({ ph: ((st.ph || 0) + 1) % 3, m: 'idle', k: 0, tq: false });
+      const c2 = this._r && this._r.card;
+      if (c2 && c2.animate) {
+        c2.getAnimations().forEach((a) => { if (a instanceof CSSAnimation) return; a.cancel(); });
+        c2.animate([{ opacity: 0, transform: 'translateY(-14px) scale(.97)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 700, delay: 250, easing: E, fill: 'backwards' });
+      }
+    });
+    this._after(2380, () => this._press());
+  }
+  componentDidMount() {
+    if (this._rm()) { this.setState({ tq: true }); return; }
+    this._after(3500, () => this._press());   // 2s after the hero has finished coming in
+  }
+  componentWillUnmount() { this._clear(); }
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const s = this.state || {};
+    const m = s.m || 'idle';            // idle | run | done | undone | later
+    const k = s.k || 0;                 // step running now (1..3)
+    // Mushammir's suggestion follows the photo on show (perfume shop, coffee roastery, packing studio)
+    const CD = [
+      { obs: '12 سلة متروكة منذ الأمس', hasAmt: true, sub: c ? 'أرسل كوبون خصم 10%؟' : 'أرسل لأصحابها كوبون خصم 10%؟',
+        steps: c ? ['تحديد 12 عميلًا', 'كوبون 10% لمدة 48 ساعة', 'إرسال رسالة لكل عميل'] : ['تحديد 12 عميلًا تركوا سلّاتهم', 'إنشاء كوبون 10% صالح 48 ساعة', 'إرسال رسالة مع رابط السلّة'],
+        done: c ? 'تم الإرسال إلى 12 عميلًا' : 'تم إرسال الكوبون إلى 12 عميلًا', undo: 'أوقفنا الكوبون، فلن يُطبَّق الخصم.' },
+      { obs: 'البنّ الإثيوبي باقي منه 6 أكياس', hasAmt: false, sub: c ? 'أطلب دفعة جديدة من المورّد؟' : 'يُباع منه 20 كيسًا في الأسبوع. أطلب دفعة جديدة؟',
+        steps: c ? ['حساب الكمية', 'طلب شراء للمورّد', 'تنبيهك عند التأكيد'] : ['حساب الكمية المناسبة لأسبوعين', 'تجهيز طلب شراء للمورّد', 'تنبيهك عند تأكيد المورّد'],
+        done: c ? 'تم إرسال طلب الشراء' : 'تم إرسال طلب الشراء للمورّد', undo: 'ألغينا طلب الشراء قبل أن يصل للمورّد.' },
+      { obs: '18 طلبًا جاهزة للشحن', hasAmt: false, sub: c ? 'أصدر البوالص وأحجز الاستلام؟' : 'المندوب يمر 4:00 عصرًا. أصدر البوالص وأحجز الاستلام؟',
+        steps: c ? ['اختيار شركة الشحن', 'إصدار 18 بوليصة', 'حجز موعد الاستلام'] : ['اختيار شركة الشحن الأنسب لكل طلب', 'إصدار 18 بوليصة شحن', 'حجز موعد الاستلام 4:00 عصرًا'],
+        done: c ? 'تم إصدار 18 بوليصة' : 'تم إصدار 18 بوليصة وحجز الاستلام', undo: 'ألغينا البوالص وموعد الاستلام.' }
+    ];
+    const cd = CD[s.ph || 0];
+    const steps = cd.steps;
+    const mode = () => (this.state || {}).m || 'idle';
+    const ref = (key) => (el) => { if (!this._r) this._r = {}; this._r[key] = el; };
+    const run = (auto) => {
+      if (mode() !== 'idle') return;
+      const byHand = auto !== true;
+      this._clear();
+      this.setState({ m: 'run', k: 1, seen: true, live: 'بدأ التنفيذ' });
+      this._after(900, () => this.setState({ k: 2, live: 'تم: ' + steps[0] }));
+      this._after(1800, () => this.setState({ k: 3, live: 'تم: ' + steps[1] }));
+      this._after(2700, () => { this.setState({ m: 'done', k: 0, live: cd.done }); if (byHand) this._focus('undo'); });
+      this._after(3100, () => this.setState({ tq: true }));
+      this._after(3100 + (byHand ? 6000 : 3600), () => this._next());
+    };
+    this._run = run;
+    const later = () => {
+      if (mode() !== 'idle') return;
+      this._clear();
+      this.setState({ m: 'later', seen: true, live: 'أُجّل الاقتراح إلى الغد' });
+      this._focus('again');
+      this._after(5000, () => this._next());
+    };
+    const undo = () => {
+      if (mode() !== 'done') return;
+      this._clear();
+      this.setState({ m: 'undone', live: 'تم التراجع: ' + cd.undo });
+      this._focus('again');
+      this._after(5000, () => this._next());
+    };
+    const again = () => {
+      this._clear();
+      this.setState({ m: 'idle', k: 0, live: 'عاد الاقتراح' });
+      this._focus('run');
+      this._after(2000, () => this._press());
+    };
+    const running = m === 'run';
+    const SL = [["280c359119fccc6d33264a1e755f5eea", "تاجرة عطور تغلّف زجاجة عطر بورق نعناعي داخل علبة تركوازية في بيتها", "50% 30%"], ["4602e7b823e734f822cb120dd1899f15", "صاحب محمصة قهوة يضحك وابنته تغلق كيس قهوة تركوازيًا", "45% 40%"], ["a983174e02a7ecff209285e1fca50eb2", "شريكان يجهّزان طلبات العملاء في علب تركوازية ونعناعية", "50% 40%"]];
+    const ph = s.ph || 0;
+    const slides = SL.map((x, i) => ({ src: '/_blob/' + x[0], alt: x[1], hid: i === ph ? 'false' : 'true',
+      st: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] + ';opacity:' + (i === ph ? 1 : 0) + ';filter:blur(' + (i === ph ? 0 : 8) + 'px);transform:scale(' + (i === ph ? 1 : 1.14) + ');transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s cubic-bezier(.2,.7,.2,1),transform 1.6s cubic-bezier(.16,1,.3,1)' }));
+    const TQ = [['3 طلبات عطور جديدة', 'مدفوعة، وبوالص شحنها جاهزة'], ['اشتراكات القهوة تجدّدت', '24 عميلًا دفعوا تلقائيًا هذا الصباح'], ['طلبات أمس وصلت كلها', '23 عميلًا استلموا في موعدهم']];
+    const toast = [{ t1: TQ[ph][0], t2: TQ[ph][1], i0: ph === 0, i1: ph === 1, i2: ph === 2, ist: 'flex:none;display:flex;color:#004956;animation:hxTq' + ph + ' .5s cubic-bezier(.16,1,.3,1) both', st: 'display:block;min-width:0;animation:hxTq' + ph + ' .5s cubic-bezier(.16,1,.3,1) both' }];
+    return {
+      slides, toast, cd,
+      toastOuter: 'position:absolute;top:32px;right:-32px;z-index:2;transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.34,1.45,.64,1);' + (s.tq ? 'opacity:1;transform:none' : 'opacity:0;transform:translate(24px,-8px) scale(.94);pointer-events:none'), st0: steps[0], st1: steps[1], st2: steps[2], doneTxt: cd.done,
+      wide: !c,
+      compact: c,
+      isIdle: m === 'idle',
+      isRun: running,
+      isDone: m === 'done',
+      isUndone: m === 'undone',
+      isLater: m === 'later',
+      isBack: m === 'undone' || m === 'later',
+      hasSteps: m !== 'undone' && m !== 'later',
+      showArea: running || m === 'undone' || m === 'later',
+      areaWrap: 'display:grid;grid-template-rows:' + ((running || m === 'undone' || m === 'later') ? '1fr' : '0fr') + ';transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)',
+      areaFade: 'transition:opacity .35s ease ' + ((running || m === 'undone' || m === 'later') ? '.12s' : '0s') + ',transform .5s cubic-bezier(.16,1,.3,1);opacity:' + ((running || m === 'undone' || m === 'later') ? '1' : '0') + ';transform:translateY(' + ((running || m === 'undone' || m === 'later') ? '0' : '6px') + ')',
+      p1: m === 'idle', r1: running && k === 1, d1: m === 'done' || (running && k > 1),
+      p2: m === 'idle' || (running && k < 2), r2: running && k === 2, d2: m === 'done' || (running && k > 2),
+      p3: m === 'idle' || (running && k < 3), r3: running && k === 3, d3: m === 'done',
+      live: s.live || '',
+      idleCls: s.seen ? 'nx-in' : '',
+      run: run,
+      later: later,
+      undo: undo,
+      again: again,
+      refRun: ref('run'),
+      refCard: ref('card'),
+      refUndo: ref('undo'),
+      refAgain: ref('again')
+    };
+  }
+}
+</script>
+</body>
+</html>

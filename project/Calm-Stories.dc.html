@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · الهدوء · قصص التجار</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
+<!-- Quotes below are illustrative category voices (no store or person names). Replace with approved merchant quotes before launch. Photos show categories, not specific stores. -->
+
+<!-- ============ Desktop ============ -->
+<sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="calm-stories-title" style="padding:128px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px">
+    <div style="max-width:60ch">
+      <h2 id="calm-stories-title" style="margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47">تجّار يبيعون كل يوم على&nbsp;سلة</h2>
+      <p style="margin:16px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">من رفّ في محل صغير إلى عملاء في كل مدينة.</p>
+    </div>
+
+    <div style="margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;align-items:start">
+      <figure style="margin:0">
+        <img src="/_blob/7a0c1ea038e282976d01ff945a79b7a8" alt="تاجرة عطور من الخلف تضع زجاجة على رفّ متجرها" width="600" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3 / 4;object-fit:cover;object-position:50% 40%;border-radius:64px;corner-shape:squircle">
+        <figcaption style="margin-top:24px">
+          <span style="display:flex;align-items:center;gap:12px"><span style="display:block;min-width:0"><span style="display:block;font-weight:500;color:#003C47">دار ريحانة</span></span></span>
+          <!-- illustrative quote; fictional store --><blockquote style="margin:16px 0 0;font-size:24px;line-height:32px;font-weight:500;color:#003C47">«صرت أتابع طلباتي من جوّالي وأنا بين الرفوف.»</blockquote>
+        </figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="/_blob/1de5f3b2f6e98426c8207e70ea785136" alt="تاجر عود من الخلف يحمل صندوق عود وبجانبه مبخرة" width="600" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3 / 4;object-fit:cover;object-position:40% 55%;border-radius:64px;corner-shape:squircle">
+        <figcaption style="margin-top:24px">
+          <span style="display:flex;align-items:center;gap:12px"><span style="display:block;min-width:0"><span style="display:block;font-weight:500;color:#003C47">بخور الحجاز</span></span></span>
+          <!-- illustrative quote; fictional store --><blockquote style="margin:16px 0 0;font-size:24px;line-height:32px;font-weight:500;color:#003C47">«عملاؤنا خارج المدينة يطلبون كما يطلب جيراننا.»</blockquote>
+        </figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="/_blob/5a0b2917a9f28c6a2819522b9d7b3e08" alt="مصمّمة عبايات من الخلف تفرز الأقمشة على طاولة مشغلها" width="600" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3 / 4;object-fit:cover;object-position:50% 50%;border-radius:64px;corner-shape:squircle">
+        <figcaption style="margin-top:24px">
+          <span style="display:flex;align-items:center;gap:12px"><span style="display:block;min-width:0"><span style="display:block;font-weight:500;color:#003C47">مشغل لؤلؤة</span></span></span>
+          <!-- illustrative quote; fictional store --><blockquote style="margin:16px 0 0;font-size:24px;line-height:32px;font-weight:500;color:#003C47">«الدفع والشحن يعملان وحدهما، وأنا أركّز على التصميم.»</blockquote>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ============ Compact: horizontal scroll-snap (card 100% − 20px → next card peeks 28px at 390) ============ -->
+<sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="calm-stories-title-c" style="padding:64px 0">
+  <div style="padding:0 20px">
+    <h2 id="calm-stories-title-c" style="margin:0;font-size:24px;line-height:32px;font-weight:700;color:#003C47">تجّار يبيعون كل&nbsp;يوم</h2>
+    <p style="margin:12px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">من رفّ صغير إلى عملاء في كل مدينة.</p>
+  </div>
+  <ul class="nx-scroller" tabindex="0" aria-label="قصص التجار، اسحب لرؤية المزيد" onScroll="{{ onScroll }}" style="margin:32px 0 0;padding:0 20px 8px;list-style:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none">
+    <li style="flex:0 0 calc(100% - 20px);min-width:0">
+      <figure style="margin:0">
+        <img src="/_blob/7a0c1ea038e282976d01ff945a79b7a8" alt="تاجرة عطور من الخلف تضع زجاجة على رفّ متجرها" width="600" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 35%;border-radius:44px;corner-shape:squircle">
+        <figcaption style="margin-top:16px">
+          <span style="display:flex;align-items:center;gap:10px"><span style="min-width:0"><span style="font-weight:500;color:#003C47">دار ريحانة</span></span></span>
+          <!-- illustrative quote; fictional store --><blockquote style="margin:8px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47">«صرت أتابع طلباتي من جوّالي وأنا بين الرفوف.»</blockquote>
+        </figcaption>
+      </figure>
+    </li>
+    <li style="flex:0 0 calc(100% - 20px);min-width:0">
+      <figure style="margin:0">
+        <img src="/_blob/1de5f3b2f6e98426c8207e70ea785136" alt="تاجر عود من الخلف يحمل صندوق عود وبجانبه مبخرة" width="600" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:40% 60%;border-radius:44px;corner-shape:squircle">
+        <figcaption style="margin-top:16px">
+          <span style="display:flex;align-items:center;gap:10px"><span style="min-width:0"><span style="font-weight:500;color:#003C47">بخور الحجاز</span></span></span>
+          <!-- illustrative quote; fictional store --><blockquote style="margin:8px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47">«عملاؤنا خارج المدينة يطلبون كما يطلب جيراننا.»</blockquote>
+        </figcaption>
+      </figure>
+    </li>
+    <li style="flex:0 0 calc(100% - 20px);min-width:0">
+      <figure style="margin:0">
+        <img src="/_blob/5a0b2917a9f28c6a2819522b9d7b3e08" alt="مصمّمة عبايات من الخلف تفرز الأقمشة على طاولة مشغلها" width="600" height="800" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 50%;border-radius:44px;corner-shape:squircle">
+        <figcaption style="margin-top:16px">
+          <span style="display:flex;align-items:center;gap:10px"><span style="min-width:0"><span style="font-weight:500;color:#003C47">مشغل لؤلؤة</span></span></span>
+          <!-- illustrative quote; fictional store --><blockquote style="margin:8px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47">«الدفع والشحن يعملان وحدهما، وأنا أركّز على التصميم.»</blockquote>
+        </figcaption>
+      </figure>
+    </li>
+  </ul>
+  <div aria-hidden="true" style="margin-top:16px;display:flex;justify-content:center;gap:8px"><span style="display:block;height:8px;width:{{dot1.w}};border-radius:9999px;background:{{dot1.bg}};transition:width .24s cubic-bezier(.2,.7,.2,1),background-color .24s cubic-bezier(.2,.7,.2,1)"></span><span style="display:block;height:8px;width:{{dot2.w}};border-radius:9999px;background:{{dot2.bg}};transition:width .24s cubic-bezier(.2,.7,.2,1),background-color .24s cubic-bezier(.2,.7,.2,1)"></span><span style="display:block;height:8px;width:{{dot3.w}};border-radius:9999px;background:{{dot3.bg}};transition:width .24s cubic-bezier(.2,.7,.2,1),background-color .24s cubic-bezier(.2,.7,.2,1)"></span></div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const i = (this.state || {}).i || 0;
+    const dot = (n) => ({ w: i === n ? '24px' : '8px', bg: i === n ? '#004956' : '#DDDDDD' });
+    return {
+      wide: !c,
+      compact: c,
+      dot1: dot(0),
+      dot2: dot(1),
+      dot3: dot(2),
+      onScroll: (e) => {
+        const el = e && (e.currentTarget || e.target);
+        if (!el || !el.firstElementChild) return;
+        const step = el.firstElementChild.getBoundingClientRect().width + 12;
+        const n = Math.max(0, Math.min(2, Math.round(Math.abs(el.scrollLeft) / step)));
+        if (n !== ((this.state || {}).i || 0)) this.setState({ i: n });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

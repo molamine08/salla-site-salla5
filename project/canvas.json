@@ -1,0 +1,314 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Calm-Ask.dc.html": {
+      "expand": "fill",
+      "h": 520,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Calm-Ask",
+      "w": 1440,
+      "x": 0,
+      "y": 37420
+    },
+    "Calm-Desktop.dc.html": {
+      "expand": "fill",
+      "h": 8400,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Calm-Desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Calm-Ecosystem.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "page": "parts",
+      "title": "Calm-Ecosystem",
+      "w": 1440,
+      "x": 0,
+      "y": 15040
+    },
+    "Calm-Faq.dc.html": {
+      "expand": "fill",
+      "h": 880,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Calm-Faq",
+      "w": 1440,
+      "x": 0,
+      "y": 16400
+    },
+    "Calm-FinalCta.dc.html": {
+      "expand": "fill",
+      "h": 720,
+      "page": "parts",
+      "title": "Calm-FinalCta",
+      "w": 1440,
+      "x": 0,
+      "y": 17400
+    },
+    "Calm-Footer.dc.html": {
+      "expand": "fill",
+      "h": 480,
+      "page": "parts",
+      "title": "Calm-Footer",
+      "w": 1440,
+      "x": 0,
+      "y": 18240
+    },
+    "Calm-Hero.dc.html": {
+      "expand": "fill",
+      "h": 920,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Calm-Hero",
+      "w": 1440,
+      "x": 0,
+      "y": 9260
+    },
+    "Calm-Journey.dc.html": {
+      "expand": "fill",
+      "h": 720,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Calm-Journey",
+      "w": 1440,
+      "x": 1990,
+      "y": 11140
+    },
+    "Calm-Mobile.dc.html": {
+      "expand": "fill",
+      "h": 7600,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Calm-Mobile",
+      "w": 390,
+      "x": 1520,
+      "y": 0
+    },
+    "Calm-Mushammir.dc.html": {
+      "expand": "fill",
+      "h": 700,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Calm-Mushammir",
+      "w": 1440,
+      "x": 0,
+      "y": 11140
+    },
+    "Calm-Nav.dc.html": {
+      "expand": "fill",
+      "h": 80,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Calm-Nav",
+      "w": 1440,
+      "x": 0,
+      "y": 9060
+    },
+    "Calm-Plans.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Calm-Plans",
+      "w": 1440,
+      "x": 0,
+      "y": 38000
+    },
+    "Calm-Proof.dc.html": {
+      "expand": "fill",
+      "h": 720,
+      "page": "parts",
+      "title": "Calm-Proof",
+      "w": 1440,
+      "x": 0,
+      "y": 10300
+    },
+    "Calm-Solutions.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "page": "parts",
+      "title": "Calm-Solutions",
+      "w": 1440,
+      "x": 0,
+      "y": 12360
+    },
+    "Calm-Stories.dc.html": {
+      "expand": "fill",
+      "h": 1120,
+      "page": "parts",
+      "title": "Calm-Stories",
+      "w": 1440,
+      "x": 0,
+      "y": 13800
+    },
+    "Journey-Desktop.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Journey-Desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 19240
+    },
+    "Journey-Faq.dc.html": {
+      "expand": "fill",
+      "h": 920,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Journey-Faq",
+      "w": 1440,
+      "x": 0,
+      "y": 35000
+    },
+    "Journey-FinalCta.dc.html": {
+      "expand": "fill",
+      "h": 680,
+      "page": "parts",
+      "title": "Journey-FinalCta",
+      "w": 1440,
+      "x": 0,
+      "y": 36040
+    },
+    "Journey-Footer.dc.html": {
+      "expand": "fill",
+      "h": 520,
+      "page": "parts",
+      "title": "Journey-Footer",
+      "w": 1440,
+      "x": 0,
+      "y": 36840
+    },
+    "Journey-Grow.dc.html": {
+      "expand": "fill",
+      "h": 1320,
+      "page": "parts",
+      "title": "Journey-Grow",
+      "w": 1440,
+      "x": 0,
+      "y": 33560
+    },
+    "Journey-Hero.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Journey-Hero",
+      "w": 1440,
+      "x": 0,
+      "y": 28560
+    },
+    "Journey-Mobile.dc.html": {
+      "expand": "fill",
+      "h": 9000,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Journey-Mobile",
+      "w": 390,
+      "x": 1520,
+      "y": 18960
+    },
+    "Journey-Nav.dc.html": {
+      "expand": "fill",
+      "h": 80,
+      "is_interactive": true,
+      "page": "parts",
+      "title": "Journey-Nav",
+      "w": 1440,
+      "x": 0,
+      "y": 28360
+    },
+    "Journey-Proof.dc.html": {
+      "expand": "fill",
+      "h": 680,
+      "page": "parts",
+      "title": "Journey-Proof",
+      "w": 1440,
+      "x": 0,
+      "y": 29920
+    },
+    "Journey-Sell.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "page": "parts",
+      "title": "Journey-Sell",
+      "w": 1440,
+      "x": 0,
+      "y": 32140
+    },
+    "Journey-Start.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "page": "parts",
+      "title": "Journey-Start",
+      "w": 1440,
+      "x": 0,
+      "y": 30720
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 9000,
+      "is_interactive": true,
+      "page": "preview",
+      "title": "المعاينة: الهدوء ورحلة التاجر",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-12T15:49:44Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
+  },
+  "notes": {},
+  "order": [
+    "Main.dc.html",
+    "Calm-Desktop.dc.html",
+    "Calm-Mobile.dc.html",
+    "Calm-Nav.dc.html",
+    "Calm-Hero.dc.html",
+    "Calm-Proof.dc.html",
+    "Calm-Mushammir.dc.html",
+    "Calm-Journey.dc.html",
+    "Calm-Solutions.dc.html",
+    "Calm-Stories.dc.html",
+    "Calm-Ecosystem.dc.html",
+    "Calm-Faq.dc.html",
+    "Calm-FinalCta.dc.html",
+    "Calm-Footer.dc.html",
+    "Journey-Desktop.dc.html",
+    "Journey-Mobile.dc.html",
+    "Journey-Nav.dc.html",
+    "Journey-Hero.dc.html",
+    "Journey-Proof.dc.html",
+    "Journey-Start.dc.html",
+    "Journey-Sell.dc.html",
+    "Journey-Grow.dc.html",
+    "Journey-Faq.dc.html",
+    "Journey-FinalCta.dc.html",
+    "Journey-Footer.dc.html",
+    "Calm-Ask.dc.html",
+    "Calm-Plans.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "preview",
+      "name": "المعاينة"
+    },
+    {
+      "id": "parts",
+      "name": "الصفحات والأقسام"
+    }
+  ],
+  "title": "salla.com · الهدوء ورحلة التاجر"
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · رحلة التاجر · الأسئلة الشائعة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+#jy-ask-in::placeholder{color:rgba(0,60,71,.45)}
+#jy-ask-in:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){.jy-think{animation:jyThink 1.2s ease-in-out infinite}@keyframes jyThink{50%{opacity:.4}}}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:#333;direction:rtl;background:#fff;font-size:16px;line-height:24px">
+<section aria-labelledby="jy-faq-t" style="{{sec}}">
+<div style="{{grid}}">
+
+  <div style="min-width:0">
+    <h2 id="jy-faq-t" style="{{h2}}">أسئلة قبل أن&nbsp;تبدأ</h2>
+    <p style="{{lead}}">لم تجد إجابتك؟ تصفّح مركز المساعدة، أو اسأل مشمّر&nbsp;هنا.</p>
+    <a href="#" class="nx-btn nx-s" style="{{link}}">زُر مركز المساعدة</a>
+    <!-- Ask Mushammir: a real field. Answers through Claude (sample) when the viewer allows it, else from the FAQ below. -->
+    <div role="group" aria-labelledby="jy-ask-t" style="{{askBox}}">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="24" height="24" style="display:block;width:24px;height:24px;flex:none">
+        <span id="jy-ask-t" style="font-weight:500;color:#003C47">اسأل مشمّر</span>
+      </div>
+      <sc-if value="{{hasMsgs}}" hint-placeholder-val="{{ false }}">
+        <div aria-live="polite" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+          <sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+            <p style="{{m.st}}">{{m.text}}</p>
+          </sc-for>
+          <sc-if value="{{busy}}" hint-placeholder-val="{{ false }}"><p class="jy-think" style="margin:0;color:rgba(0,60,71,.6)">يفكّر…</p></sc-if>
+        </div>
+      </sc-if>
+      <div style="{{askRow}}">
+        <label for="jy-ask-in" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">سؤالك لمشمّر</label>
+        <input id="jy-ask-in" ref="{{ inRef }}" type="text" autocomplete="off" maxlength="200" enterkeyhint="send" onKeyDown="{{ inKey }}" placeholder="اكتب سؤالك عن سلة…" style="{{askIn}}">
+        <button type="button" aria-label="أرسل" aria-disabled="{{busyA}}" onClick="{{ submit }}" class="nx-btn nx-p" style="{{askSend}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      </div>
+      <sc-if value="{{noMsgs}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+          <sc-for list="{{chips}}" as="h" hint-placeholder-count="3">
+            <button type="button" onClick="{{h.go}}" class="nx-btn" style="{{chip}}">{{h.t}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- Accordion: one open at a time (first by default); grid-rows animation; closed panels aria-hidden + inert -->
+  <div style="{{list}}">
+    <div style="{{item}}">
+      <h3 style="margin:0"><button type="button" id="jy-q1" aria-expanded="{{f1.exp}}" aria-controls="jy-a1" onClick="{{f1.toggle}}" class="nx-acc" style="{{q}}"><span style="min-width:0">هل إنشاء المتجر&nbsp;مجاني؟</span><span aria-hidden="true" class="nx-chev" style="{{chev}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button></h3>
+      <div id="jy-a1" role="region" aria-labelledby="jy-q1" aria-hidden="{{f1.hid}}" class="nx-panel" style="display:grid;grid-template-rows:{{f1.rows}};opacity:{{f1.op}}">
+        <div style="overflow:hidden;min-height:0">
+          <sc-if value="{{f1.open}}" hint-placeholder-val="{{ true }}"><p style="{{a}}">نعم، تنشئ متجرك مجانًا وتبدأ التجهيز فورًا، وحين تكون جاهزًا تختار الباقة التي تناسبك. [تفاصيل الباقات والأسعار]</p></sc-if>
+          <sc-if value="{{f1.shut}}" hint-placeholder-val="{{ false }}"><p inert="inert" style="{{a}}">نعم، تنشئ متجرك مجانًا وتبدأ التجهيز فورًا، وحين تكون جاهزًا تختار الباقة التي تناسبك. [تفاصيل الباقات والأسعار]</p></sc-if>
+        </div>
+      </div>
+    </div>
+    <div style="{{item}}">
+      <h3 style="margin:0"><button type="button" id="jy-q2" aria-expanded="{{f2.exp}}" aria-controls="jy-a2" onClick="{{f2.toggle}}" class="nx-acc" style="{{q}}"><span style="min-width:0">متى أستلم مبالغ&nbsp;مبيعاتي؟</span><span aria-hidden="true" class="nx-chev" style="{{chev}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button></h3>
+      <div id="jy-a2" role="region" aria-labelledby="jy-q2" aria-hidden="{{f2.hid}}" class="nx-panel" style="display:grid;grid-template-rows:{{f2.rows}};opacity:{{f2.op}}">
+        <div style="overflow:hidden;min-height:0">
+          <sc-if value="{{f2.open}}" hint-placeholder-val="{{ false }}"><p style="{{a}}">تتفعّل المدفوعات خلال يوم واحد، وتُحصَّل مبالغ طلباتك بعد <span class="nx-num">24</span> ساعة.</p></sc-if>
+          <sc-if value="{{f2.shut}}" hint-placeholder-val="{{ true }}"><p inert="inert" style="{{a}}">تتفعّل المدفوعات خلال يوم واحد، وتُحصَّل مبالغ طلباتك بعد <span class="nx-num">24</span> ساعة.</p></sc-if>
+        </div>
+      </div>
+    </div>
+    <div style="{{item}}">
+      <h3 style="margin:0"><button type="button" id="jy-q3" aria-expanded="{{f3.exp}}" aria-controls="jy-a3" onClick="{{f3.toggle}}" class="nx-acc" style="{{q}}"><span style="min-width:0">ماذا يفعل&nbsp;مشمّر؟</span><span aria-hidden="true" class="nx-chev" style="{{chev}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button></h3>
+      <div id="jy-a3" role="region" aria-labelledby="jy-q3" aria-hidden="{{f3.hid}}" class="nx-panel" style="display:grid;grid-template-rows:{{f3.rows}};opacity:{{f3.op}}">
+        <div style="overflow:hidden;min-height:0">
+          <sc-if value="{{f3.open}}" hint-placeholder-val="{{ false }}"><p style="{{a}}">مساعدك الذكي داخل سلة 5: يجيبك بعربية واضحة من بيانات متجرك، ويقترح عليك في كل مرحلة خطوة تنفّذها بضغطة.</p></sc-if>
+          <sc-if value="{{f3.shut}}" hint-placeholder-val="{{ true }}"><p inert="inert" style="{{a}}">مساعدك الذكي داخل سلة 5: يجيبك بعربية واضحة من بيانات متجرك، ويقترح عليك في كل مرحلة خطوة تنفّذها بضغطة.</p></sc-if>
+        </div>
+      </div>
+    </div>
+    <div style="{{item}}">
+      <h3 style="margin:0"><button type="button" id="jy-q4" aria-expanded="{{f4.exp}}" aria-controls="jy-a4" onClick="{{f4.toggle}}" class="nx-acc" style="{{q}}"><span style="min-width:0">هل ينفّذ مشمّر شيئًا بدون&nbsp;موافقتي؟</span><span aria-hidden="true" class="nx-chev" style="{{chev}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button></h3>
+      <div id="jy-a4" role="region" aria-labelledby="jy-q4" aria-hidden="{{f4.hid}}" class="nx-panel" style="display:grid;grid-template-rows:{{f4.rows}};opacity:{{f4.op}}">
+        <div style="overflow:hidden;min-height:0">
+          <sc-if value="{{f4.open}}" hint-placeholder-val="{{ false }}"><p style="{{a}}">لا. يقترح مشمّر ويشرح السبب، ولا ينفّذ إلا حين تضغط «نفّذ»، ويمكنك التراجع بعدها.</p></sc-if>
+          <sc-if value="{{f4.shut}}" hint-placeholder-val="{{ true }}"><p inert="inert" style="{{a}}">لا. يقترح مشمّر ويشرح السبب، ولا ينفّذ إلا حين تضغط «نفّذ»، ويمكنك التراجع بعدها.</p></sc-if>
+        </div>
+      </div>
+    </div>
+    <div style="{{item}}">
+      <h3 style="margin:0"><button type="button" id="jy-q5" aria-expanded="{{f5.exp}}" aria-controls="jy-a5" onClick="{{f5.toggle}}" class="nx-acc" style="{{q}}"><span style="min-width:0">هل أقدر أشحن لكل مدن&nbsp;المملكة؟</span><span aria-hidden="true" class="nx-chev" style="{{chev}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button></h3>
+      <div id="jy-a5" role="region" aria-labelledby="jy-q5" aria-hidden="{{f5.hid}}" class="nx-panel" style="display:grid;grid-template-rows:{{f5.rows}};opacity:{{f5.op}}">
+        <div style="overflow:hidden;min-height:0">
+          <sc-if value="{{f5.open}}" hint-placeholder-val="{{ false }}"><p style="{{a}}">نعم. معك <span class="nx-num">+307</span> شركة شحن مربوطة بمتجرك، وتتابع كل طلب حتى يصل لعميلك.</p></sc-if>
+          <sc-if value="{{f5.shut}}" hint-placeholder-val="{{ true }}"><p inert="inert" style="{{a}}">نعم. معك <span class="nx-num">+307</span> شركة شحن مربوطة بمتجرك، وتتابع كل طلب حتى يصل لعميلك.</p></sc-if>
+        </div>
+      </div>
+    </div>
+    <div style="{{item}}">
+      <h3 style="margin:0"><button type="button" id="jy-q6" aria-expanded="{{f6.exp}}" aria-controls="jy-a6" onClick="{{f6.toggle}}" class="nx-acc" style="{{q}}"><span style="min-width:0">متجري كبير، فما الذي&nbsp;يناسبني؟</span><span aria-hidden="true" class="nx-chev" style="{{chev}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button></h3>
+      <div id="jy-a6" role="region" aria-labelledby="jy-q6" aria-hidden="{{f6.hid}}" class="nx-panel" style="display:grid;grid-template-rows:{{f6.rows}};opacity:{{f6.op}}">
+        <div style="overflow:hidden;min-height:0">
+          <sc-if value="{{f6.open}}" hint-placeholder-val="{{ false }}"><p style="{{a}}">سلة سبيشل لكبار التجار: فريق مخصّص وحلول على مقاس عملك.</p></sc-if>
+          <sc-if value="{{f6.shut}}" hint-placeholder-val="{{ true }}"><p inert="inert" style="{{a}}">سلة سبيشل لكبار التجار: فريق مخصّص وحلول على مقاس عملك.</p></sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const s = this.state || {};
+    const open = s.open === undefined ? 1 : s.open;
+    const v = {
+      wide: !c,
+      sec: c ? 'padding:64px 0' : 'padding:128px 0;border-top:1px solid #EEE',
+      grid: c ? 'padding:0 20px' : 'max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start',
+      h2: c ? 'margin:0;font-size:24px;line-height:32px;font-weight:700;color:#003C47' : 'margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47',
+      lead: c ? 'margin:12px 0 0;font-size:16px;line-height:24px;color:#666' : 'margin:16px 0 0;max-width:40ch;font-size:18px;line-height:28px;color:#666',
+      link: 'margin-top:' + (c ? '20px' : '32px') + ';height:44px;padding:0 ' + (c ? 16 : 20) + 'px;border-radius:' + (c ? 12 : 14) + 'px;background:#F4F4F4;color:#004956;font-size:14px;font-weight:500;line-height:1;display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box',
+      list: c ? 'margin-top:32px;border-top:1px solid #EEE' : 'min-width:0;border-top:1px solid #EEE',
+      item: 'border-bottom:1px solid #EEE',
+      q: 'width:100%;min-height:' + (c ? '64px' : '72px') + ';display:flex;align-items:center;justify-content:space-between;gap:16px;padding:' + (c ? '20px 0' : '24px 0') + ';margin:0;border:0;background:transparent;text-align:start;font-family:inherit;font-weight:500;color:#003C47;' + (c ? 'font-size:16px;line-height:24px' : 'font-size:18px;line-height:28px'),
+      chev: 'flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#004956',
+      a: 'margin:0;padding:0 0 ' + (c ? '20px' : '24px') + ';padding-inline-end:64px;color:#666;' + (c ? 'font-size:16px;line-height:24px' : 'font-size:18px;line-height:28px;max-width:60ch')
+    };
+    for (let i = 1; i <= 6; i++) {
+      const on = open === i;
+      v['f' + i] = {
+        open: on,
+        shut: !on,
+        exp: on ? 'true' : 'false',
+        hid: on ? 'false' : 'true',
+        rows: on ? '1fr' : '0fr',
+        op: on ? '1' : '0',
+        toggle: () => this.setState(Object.assign({}, this.state || {}, { open: on ? 0 : i }))
+      };
+    }
+    const msgs = s.msgs || [];
+    const busy = !!s.busy;
+    Object.assign(v, {
+      hasMsgs: msgs.length > 0 || busy,
+      noMsgs: msgs.length === 0 && !busy,
+      busy: busy,
+      msgs: msgs.map(m => ({ text: m.text, st: m.me
+        ? 'margin:0;align-self:flex-end;max-width:85%;padding:8px 14px;border-radius:16px;corner-shape:squircle;background:#fff;color:#003C47'
+        : 'margin:0;color:#003C47;white-space:pre-line' })),
+      chips: ASK_CHIPS.map(t => ({ t: t, go: () => this.ask(t) })),
+      submit: () => { const el = this._in; const t = el ? el.value.trim() : ''; if (!t) return; el.value = ''; this.ask(t); },
+      inKey: (e) => { if (e && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); v.submit(); } },
+      busyA: busy ? 'true' : 'false',
+      inRef: (el) => { this._in = el; },
+      askBox: 'margin-top:' + (c ? '32px' : '48px') + ';padding:20px;border-radius:28px;corner-shape:squircle;background:#F2FFFC;max-width:' + (c ? 'none' : '440px') + ';box-sizing:border-box',
+      askRow: 'position:relative;margin:16px 0 0;display:flex;align-items:center;gap:8px;height:52px;padding-inline:16px 8px;border-radius:18px;corner-shape:squircle;background:#fff;box-sizing:border-box',
+      askIn: 'flex:1;min-width:0;height:100%;border:0;background:transparent;font-family:inherit;font-size:16px;line-height:24px;color:#003C47;padding:0',
+      askSend: 'flex:none;width:36px;height:36px;padding:0;border:0;border-radius:12px;background:#A4FFE5;color:#004956;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:' + (busy ? '.5' : '1'),
+      chip: 'height:36px;padding:0 12px;border:0;border-radius:12px;background:rgba(0,60,71,.06);color:#003C47;font-family:inherit;font-size:14px;font-weight:500;line-height:1;cursor:pointer'
+    });
+    return v;
+  }
+  componentDidMount() {
+    try { if (window.claude && window.claude.use) window.claude.use('sample').then(x => { this._sample = x; }, () => {}); } catch (e) {}
+  }
+  componentWillUnmount() { if (this._ab) this._ab.abort(); }
+  ask(q) {
+    const st = this.state || {};
+    if (st.busy) return;
+    const hist = (st.msgs || []).slice(-2);
+    const msgs = hist.concat([{ me: true, text: q }]);
+    this.setState(Object.assign({}, st, { msgs: msgs, busy: true }));
+    const done = (text) => this.setState(Object.assign({}, this.state || {}, { busy: false, msgs: msgs.concat([{ me: false, text: text }]) }));
+    const sample = this._sample;
+    if (!sample) { setTimeout(() => done(askLocal(q)), 700); return; }
+    const ab = new AbortController(); this._ab = ab;
+    let live = false;
+    sample(ASK_PROMPT + '\n\nسؤال الزائر: ' + q, { modelTier: 'quick', cache: false, signal: ab.signal,
+      onText: ({ text }) => { live = true; this.setState(Object.assign({}, this.state || {}, { busy: false, msgs: msgs.concat([{ me: false, text: text }]) })); }
+    }).then(r => done((r && r.text) || askLocal(q)), err => done((err && err.text) || askLocal(q)));
+  }
+}
+const ASK_CHIPS = ['هل فتح المتجر مجاني؟', 'متى أستلم مبيعاتي؟', 'وش يسوي مشمّر؟'];
+const ASK_FAQ = [
+  [/عندي|متجري|سلات|طلباتي|مخزون/, 'هذا أجيبك عليه من داخل لوحة متجرك، لأني أقرأ بياناته هناك. أنشئ متجرك مجانًا وأكون معك من أول يوم.'],
+  [/مجان|سعر|أسعار|باق|تكلف|كم/, 'نعم، تنشئ متجرك مجانًا وتبدأ التجهيز فورًا، وحين تكون جاهزًا تختار الباقة التي تناسبك. تفاصيل الأسعار في صفحة الباقات.'],
+  [/أستلم|استلم|مبالغ|مبيعات|تحويل|فلوس/, 'تصلك مبالغ مبيعاتك إلى حسابك البنكي حسب دورة التحويل في سلة، وتتابعها لحظة بلحظة من لوحة متجرك.'],
+  [/إذن|اذن|موافق|ينفّذ|ينفذ/, 'لا. يقترح مشمّر ويشرح السبب، ولا ينفّذ إلا حين تضغط «نفّذ»، ويمكنك التراجع بعدها.'],
+  [/مشم|ذكي|مساعد/, 'مشمّر مساعدك الذكي داخل سلة: يتابع متجرك، ويجيبك من بياناته، ويقترح عليك خطوة تنفّذها بضغطة.'],
+  [/شحن|توصيل|مدن|مدينة/, 'نعم، تشحن لعملائك في كل مدن المملكة عبر شركات شحن مربوطة بمتجرك، وتتابع كل طلب من لوحتك.'],
+  [/كبير|شرك|سبيشل|مؤسس/, 'لكبار التجار سلة سبيشل: فريق مخصّص وحلول على مقاس عملك.'],
+];
+function askLocal(q) {
+  for (const [re, a] of ASK_FAQ) if (re.test(q)) return a;
+  return 'سؤال جميل. أجيبك عليه بالتفصيل من داخل لوحة متجرك، أو تصفّح مركز المساعدة الآن.';
+}
+const ASK_PROMPT = 'أنت مشمّر، المساعد الذكي في سلة (منصة التجارة الإلكترونية السعودية)، وتجيب زائرًا على صفحة salla.com قبل أن يفتح متجره. أجب بالعربية الفصحى البسيطة القريبة من التجار السعوديين، في جملتين أو ثلاث على الأكثر، بلا عناوين ولا قوائم ولا Markdown. اعتمد فقط على هذه الحقائق: إنشاء المتجر مجاني وتختار الباقة لاحقًا (لا تذكر أرقام أسعار، أحِل إلى صفحة الباقات)؛ الدفع والشحن والمتجر في لوحة واحدة؛ مشمّر يقترح ويشرح السبب ولا ينفّذ إلا حين يضغط التاجر «نفّذ» ويمكن التراجع؛ الشحن لكل مدن المملكة؛ سلة موجّهة للتجارة داخل السعودية فلا تذكر البيع أو الشحن خارجها أبدًا؛ سلة سبيشل لكبار التجار بفريق مخصّص؛ محلي قناة بيع إضافية مربوطة بالمتجر. إن سأل عن بيانات متجره (طلباته أو سلاته أو مبيعاته) فقل إنك تجيبه من داخل لوحة متجره بعد أن ينشئه مجانًا. إن لم تعرف الجواب من هذه الحقائق فقل ذلك بلطف واقترح مركز المساعدة. لا تخرج عن موضوع سلة والتجارة.';
+</script>
+</body>
+</html>

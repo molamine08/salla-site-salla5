@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · الهدوء · مشمّر</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+/* a step's card comes in: three identical copies so the name changes with the step and the animation restarts */
+@keyframes muC0{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes muC1{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes muC2{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes muIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes muPop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08)}to{transform:none}}
+@keyframes muSpin{to{transform:rotate(360deg)}}
+@keyframes muGlow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,14px) scale(1.06)}}
+.mu-in{animation:muIn .5s cubic-bezier(.16,1,.3,1) both}
+.mu-pop{animation:muPop .5s cubic-bezier(.34,1.45,.64,1) both}
+.mu-spin{animation:muSpin .8s linear infinite}
+.mu-glow{animation:muGlow 14s ease-in-out infinite}
+.mu-step{transition:background-color .25s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.mu-step[aria-selected="false"]:hover{background:rgba(0,0,0,.03)!important}}
+@media (prefers-reduced-motion:reduce){.mu-in,.mu-pop,.mu-spin,.mu-glow,.mu-a{animation:none!important}}
+/* Mushammir at work: the star turns a quarter, rests, turns again (the 4-point star looks the same every 90deg) */
+@keyframes muStar{0%{transform:rotate(0)}30%{transform:rotate(90deg)}100%{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:no-preference){.mu-star{transform-origin:50% 50%;animation:muStar 1.6s cubic-bezier(.65,0,.35,1) infinite}}
+</style>
+</helmet>
+<div id="mushammir" dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
+<!-- Mushammir: one day at a perfume and oud store. Text + the day's three moments as steps (right); Mushammir's panel (left) plays the current moment:
+     it notices, suggests, «نفّذ» is pressed, it is done; finished moments stay above as one-line results. Steps play on a timer and can be picked.
+     Pauses off screen and for reduced motion (then each step shows its finished state). -->
+<section aria-labelledby="calm-mush-title" ref="{{ secRef }}" style="{{sec}}">
+  <div style="{{wrap}}">
+    <div style="{{box}}">
+
+      <div style="{{grid}}">
+
+        <!-- text + steps -->
+        <div style="position:relative;min-width:0">
+          <p style="{{eyebrow}}"><img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="24" height="24" decoding="async" style="display:block;width:24px;height:24px">مشمّر، مساعد سلة الذكي</p>
+          <h2 id="calm-mush-title" style="{{h2}}">رفيقك في تجارتك الذكية</h2>
+          <p style="{{lead}}">سلات متروكة، منتجات قاربت تخلص، وطلبات تأخّر شحنها؟<br>مشمّر ينبّهك قبل ما تضيع عليك البيعة.</p>
+
+          <div role="tablist" aria-label="يوم مع مشمّر" style="{{steps}}">
+            <sc-for list="{{stepList}}" as="s" hint-placeholder-count="3">
+              <button type="button" role="tab" id="{{s.id}}" aria-controls="calm-mush-panel" aria-selected="{{s.sel}}" onClick="{{s.go}}" class="mu-step" style="{{s.st}}">
+                <span aria-hidden="true" style="{{rail}}"><span style="{{s.fill}}"></span></span>
+                <span style="display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1">
+                  <span class="nx-num" style="{{s.timeSt}}">{{s.time}}</span>
+                  <span style="{{s.titleSt}}">{{s.title}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="{{cta}}">
+            <a href="#" class="nx-btn nx-p" style="{{ctaP}}">جرّب مشمّر</a>
+            <a href="#" class="nx-btn nx-s" style="{{ctaS}}">اعرف أكثر</a>
+          </div>
+        </div>
+
+        <!-- Mushammir panel (sample) -->
+        <div id="calm-mush-panel" role="tabpanel" aria-labelledby="{{tabId}}" style="{{panel}}">
+          <div style="{{panelHead}}">
+            <span role="img" aria-label="مشمّر" style="flex:none;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 30% 18%,#8FF5EA 0%,rgba(143,245,234,0) 55%),radial-gradient(circle at 75% 85%,#F7B79B 0%,rgba(247,183,155,0) 55%),linear-gradient(165deg,#9BEFE4 0%,#C9EBD2 45%,#F4D49E 78%,#F5BE9C 100%);display:flex;align-items:center;justify-content:center"><svg class="mu-star" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><path d="M12 2.5C12.7 8.4 15.6 11.3 21.5 12C15.6 12.7 12.7 15.6 12 21.5C11.3 15.6 8.4 12.7 2.5 12C8.4 11.3 11.3 8.4 12 2.5Z" fill="#0E3B47"/></svg></span>
+            <span style="flex:1"></span>
+            <span style="{{chip}}">متجر عود ومسك</span>
+          </div>
+
+          <div style="{{feed}}">
+            <!-- finished moments of the day -->
+            <sc-if value="{{hasDone}}" hint-placeholder-val="{{ false }}">
+            <ul style="{{doneUl}}">
+              <sc-for list="{{doneList}}" as="d" hint-placeholder-count="1">
+                <li style="{{doneLi}}">
+                  <span style="{{tickS}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="nx-num" style="flex:none;color:rgba(0,60,71,.6)">{{d.time}}</span>
+                  <span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(0,60,71,.88)">{{d.res}}</span>
+                </li>
+              </sc-for>
+            </ul>
+            </sc-if>
+
+            <!-- the current moment -->
+            <sc-for list="{{cur}}" as="a" hint-placeholder-count="1">
+            <div class="mu-a" style="{{a.cardSt}}">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="nx-num" style="{{timeChip}}">{{a.time}}</span>
+                <span style="color:rgba(0,60,71,.6)">{{a.tag}}</span>
+              </div>
+              <p style="{{obs}}">{{a.obs}}</p>
+              <sc-if value="{{a.showSug}}" hint-placeholder-val="{{ true }}"><p class="mu-in" style="{{sug}}">{{a.sug}}</p></sc-if>
+
+              <sc-if value="{{a.showAct}}" hint-placeholder-val="{{ true }}">
+              <div class="mu-in" style="{{act}}">
+                <sc-if value="{{a.idle}}" hint-placeholder-val="{{ true }}">
+                  <span style="{{a.runSt}}">نفّذ</span>
+                  <span style="{{later}}">ليس الآن</span>
+                </sc-if>
+                <sc-if value="{{a.busy}}" hint-placeholder-val="{{ false }}">
+                  <span style="{{busySt}}"><svg class="mu-spin" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-6.2-8.56" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ينفّذ…</span>
+                </sc-if>
+                <sc-if value="{{a.done}}" hint-placeholder-val="{{ false }}">
+                  <span class="mu-pop" aria-label="تم" style="{{doneSq}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="mu-in" style="{{resSt}}">{{a.res}}</span>
+                  <span style="{{later}}">تراجع</span>
+                </sc-if>
+              </div>
+              </sc-if>
+            </div>
+            </sc-for>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { stage: 0, t: 0 };
+    this.DUR = 6500;                 // ms per moment
+    this.TICK = 50;
+    this.SUG = 700; this.ACT = 1300; this.PRESS = 2800; this.DONE = 3500;
+    this._el = null; this._seen = true; this._timer = 0; this._io = null;
+    this.secRef = (el) => { this._el = el; };
+  }
+  _rm() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
+  componentDidMount() {
+    if (this._rm()) this.setState({ t: this.DONE });
+    if (typeof IntersectionObserver !== 'undefined' && this._el) {
+      this._io = new IntersectionObserver((es) => { this._seen = es[0].isIntersecting; }, { threshold: 0 });
+      this._io.observe(this._el);
+    }
+    this._timer = setInterval(() => {
+      if (!this._seen || this._rm() || document.hidden) return;
+      const t = this.state.t + this.TICK;
+      if (t >= this.DUR) this.setState({ stage: (this.state.stage + 1) % 3, t: 0 });
+      else this.setState({ t });
+    }, this.TICK);
+  }
+  componentWillUnmount() { clearInterval(this._timer); if (this._io) this._io.disconnect(); }
+  _go(i) { this.setState({ stage: i, t: this._rm() ? this.DONE : 0 }); }
+
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const cur = this.state.stage, t = this.state.t;
+    const ease = 'cubic-bezier(.16,1,.3,1)';
+    const raise = '0 0 1px rgba(0,0,0,.04),0 0 4px rgba(0,0,0,.02),inset 0 -1px 6px rgba(0,0,0,.02)';
+
+    const data = [
+      { time: '9:00 صباحًا', title: 'يعيد من ترك سلّته', tag: 'سلات متروكة',
+        obs: '8 زبائن تركوا سلالهم أمس.', sug: 'أذكّرهم برسالة لطيفة مع خصم 10%؟',
+        res: 'أُرسلت التذكيرات، ورجع 3 طلبات' },
+      { time: '12:30 ظهرًا', title: 'يسبق نفاد مخزونك', tag: 'المخزون',
+        obs: 'عطر العود الأكثر طلبًا باقي منه 4 قطع.', sug: 'أطلب كمية جديدة من المورّد؟',
+        res: 'طلب الشراء وصل للمورّد' },
+      { time: '4:00 عصرًا', title: 'يصنع عرض يومك', tag: 'التسويق',
+        obs: 'زبائنك في جدة يشترون أكثر ليلة الخميس.', sug: 'أجهّز لهم عرض الخميس؟',
+        res: 'عرض الخميس جاهز، يبدأ 6 مساءً' }
+    ];
+
+    const prog = Math.min(1, t / this.DUR);
+    const stepList = data.map((d, i) => {
+      const on = i === cur;
+      const f = i < cur ? 1 : on ? prog : 0;
+      return {
+        id: 'calm-mush-tab-' + i, sel: on ? 'true' : 'false', go: () => this._go(i),
+        time: d.time, title: d.title,
+        st: 'display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;min-width:0;margin:0;padding:' + (c ? '8px 4px' : '10px 8px') + ';border:0;border-radius:' + (c ? 16 : 20) + 'px;corner-shape:squircle;font:inherit;text-align:start;cursor:pointer;color:inherit;background:transparent',
+        fill: 'display:block;height:100%;border-radius:9999px;background:#004956;width:' + (f * 100).toFixed(1) + '%;transition:' + (on && f > 0 ? 'width .05s linear' : 'none'),
+        timeSt: 'direction:rtl;text-align:right;unicode-bidi:plaintext;font-size:14px;line-height:20px;color:' + (on ? '#004956' : 'rgba(0,60,71,.6)'),
+        titleSt: 'text-align:right;font-weight:500;color:' + (on ? '#003C47' : 'rgba(0,60,71,.68)')
+      };
+    });
+
+    const d = data[cur];
+    const idle = t < this.PRESS, busy = t >= this.PRESS && t < this.DONE, done = t >= this.DONE;
+    const pressed = t >= this.PRESS - 180 && t < this.PRESS;
+    const curList = [{
+      time: d.time, tag: d.tag, obs: d.obs, sug: d.sug, res: d.res,
+      showSug: t >= this.SUG, showAct: t >= this.ACT, idle, busy, done,
+      cardSt: 'padding:' + (c ? '16px 16px 4px' : '16px 20px 4px') + ';' + (cur > 0 ? 'border-top:1px solid #F0F0F0;' : '') + 'animation:muC' + cur + ' .7s ' + ease + ' both',
+      runSt: 'display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:18px;corner-shape:squircle;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;transition:transform .15s ' + ease + ',background-color .15s;' + (pressed ? 'transform:scale(.94);background:#8CF5D7;' : '')
+    }];
+    const doneList = data.slice(0, cur).map((x) => ({ time: x.time, res: x.res }));
+
+    return {
+      secRef: this.secRef,
+      stepList, cur: curList, doneList, hasDone: cur > 0, tabId: 'calm-mush-tab-' + cur,
+      sec: c ? 'padding:48px 0' : 'padding:64px 0',
+      wrap: c ? 'padding:0 12px' : 'max-width:1264px;margin:0 auto;padding:0 32px;box-sizing:border-box',
+      box: 'position:relative;overflow:hidden;isolation:isolate;border-radius:' + (c ? 44 : 72) + 'px;corner-shape:squircle;background:radial-gradient(60% 80% at 100% 0%,rgba(146,240,255,.5),transparent 70%),radial-gradient(55% 75% at 0% 100%,rgba(255,175,131,.4),transparent 70%),radial-gradient(50% 60% at 35% 20%,rgba(255,232,149,.45),transparent 70%),radial-gradient(60% 70% at 75% 100%,rgba(44,242,199,.25),transparent 70%),#F7FFFD;padding:' + (c ? '24px 12px 12px' : '48px'),
+      glow: 'position:absolute;z-index:-1;pointer-events:none;' + (c ? 'left:-30%;bottom:-10%;width:120%;height:60%;' : 'left:-6%;top:-10%;width:62%;height:120%;') + 'background:radial-gradient(closest-side at 30% 35%,rgba(146,240,255,.55),transparent),radial-gradient(closest-side at 70% 45%,rgba(255,232,149,.5),transparent),radial-gradient(closest-side at 45% 75%,rgba(255,175,131,.35),transparent);filter:blur(24px)',
+      grid: c ? 'display:flex;flex-direction:column;gap:28px' : 'display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:stretch',
+      eyebrow: 'margin:0;display:flex;align-items:center;gap:8px;font-weight:500;color:#004956',
+      h2: c ? 'margin:12px 0 0;font-size:28px;line-height:36px;font-weight:700;color:#003C47' : 'margin:16px 0 0;font-size:36px;line-height:44px;font-weight:700;color:#003C47;white-space:nowrap',
+      lead: c ? 'margin:8px 0 0;color:rgba(0,60,71,.68)' : 'margin:12px 0 0;max-width:40ch;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)',
+      steps: 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:' + (c ? 8 : 12) + 'px;margin:' + (c ? '20px -4px 0' : '28px -8px 0'),
+      rail: 'flex:none;height:1.5px;width:100%;border-radius:9999px;background:#D9EFEA;overflow:hidden;display:flex',
+      cta: 'display:flex;flex-wrap:wrap;gap:12px;margin-top:' + (c ? 20 : 32) + 'px',
+      ctaP: c ? 'height:48px;padding:0 24px;border-radius:12px;background:#A4FFE5;color:#004956;font-weight:500;display:inline-flex;align-items:center;text-decoration:none' : 'height:52px;padding:0 28px;border-radius:16px;font-size:16px;background:#A4FFE5;color:#004956;font-weight:500;display:inline-flex;align-items:center;text-decoration:none',
+      ctaS: c ? 'height:48px;padding:0 24px;border-radius:12px;background:#fff;color:#004956;font-weight:500;display:inline-flex;align-items:center;text-decoration:none' : 'height:52px;padding:0 28px;border-radius:16px;font-size:16px;background:#fff;color:#004956;font-weight:500;display:inline-flex;align-items:center;text-decoration:none',
+      panel: 'position:relative;min-width:0;background:#fff;border-radius:' + (c ? 36 : 48) + 'px;corner-shape:squircle;padding:' + (c ? '16px 12px 12px' : '20px 16px 16px') + ';box-shadow:0 24px 48px rgba(0,60,71,.08);' + (c ? 'min-height:320px' : '') + ';display:flex;flex-direction:column',
+      panelHead: 'display:flex;align-items:center;gap:12px;padding:' + (c ? '4px 16px 16px' : '4px 20px 16px'),
+      tile: 'flex:none;width:40px;height:40px;border-radius:' + (c ? 12 : 12) + 'px;corner-shape:squircle;background:#E6FFF9;display:flex;align-items:center;justify-content:center',
+      chip: 'flex:none;height:28px;padding:0 10px;border-radius:9999px;background:#F4F4F4;color:rgba(0,60,71,.68);font-size:14px;line-height:28px;white-space:nowrap',
+      feed: 'flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:16px',
+      doneUl: 'list-style:none;margin:0 0 4px;padding:0 ' + (c ? 16 : 20) + 'px;display:grid;gap:12px',
+      doneLi: 'display:flex;align-items:center;gap:12px;min-width:0',
+      tickS: 'flex:none;width:24px;height:24px;border-radius:9999px;background:#EFFBF6;color:#008C56;display:flex;align-items:center;justify-content:center',
+      timeChip: 'height:28px;padding:0 10px;border-radius:9999px;background:#E6FFF9;color:#004956;font-size:14px;line-height:28px;font-weight:500;white-space:nowrap',
+      obs: c ? 'margin:12px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47' : 'margin:12px 0 0;font-size:20px;line-height:30px;font-weight:500;color:#003C47',
+      sug: 'margin:4px 0 0;color:rgba(0,60,71,.68)',
+      act: 'display:flex;align-items:center;gap:8px;min-height:36px;margin-top:' + (c ? 16 : 20) + 'px',
+      later: 'display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:18px;corner-shape:squircle;color:rgba(0,60,71,.68);font-size:14px;font-weight:500',
+      busySt: 'display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:18px;corner-shape:squircle;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500',
+      doneSq: 'flex:none;width:36px;height:36px;border-radius:18px;corner-shape:squircle;background:#EFFBF6;box-shadow:inset 0 0 0 1px #97E7C8;color:#008C56;display:flex;align-items:center;justify-content:center',
+      resSt: 'min-width:0;flex:1;margin-inline-start:4px;font-weight:500;color:#005232;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'
+    };
+  }
+}
+</script>
+</body>
+</html>

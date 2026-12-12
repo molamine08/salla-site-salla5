@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · رحلة التاجر · الترويسة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:#333;direction:rtl;background:#fff;border-bottom:1px solid #EEE;font-size:16px;line-height:24px">
+<!-- Constant hairline: a scroll-linked border would need a global scroll listener -->
+<header style="{{bar}}">
+  <a href="#" aria-label="سلة، الصفحة الرئيسية" style="{{logo}}">
+    <img src="/_blob/55dcfea5cf9044c3c1cef6f1cbbdf649" alt="" aria-hidden="true" width="84" height="36" style="display:block;width:84px;height:36px">
+  </a>
+
+  <sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
+    <nav aria-label="القائمة الرئيسية" style="display:flex;align-items:center;gap:4px;flex:1">
+      <a href="#" class="nx-navlink" style="{{link}}">الحلول<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+      <a href="#" class="nx-navlink" style="{{link}}">القطاعات<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+      <a href="#" class="nx-navlink" style="{{link}}">الأسعار</a>
+      <a href="#" class="nx-navlink" style="{{link}}">سلة سبيشل</a>
+      <a href="#" class="nx-navlink" style="{{link}}">الموارد<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="#" class="nx-navlink" style="{{login}}">تسجيل الدخول</a>
+      <a href="#" class="nx-btn nx-p" style="height:44px;padding:0 20px;border-radius:14px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:1;display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box;white-space:nowrap">أنشئ متجرك مجانًا</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
+    <a href="#" class="nx-navlink" style="{{loginC}}">تسجيل الدخول</a>
+    <button type="button" ref="{{refBtn}}" onClick="{{toggle}}" aria-label="القائمة" aria-expanded="{{expanded}}" aria-controls="jy-nav-menu" class="nx-btn nx-s" style="width:44px;height:44px;border-radius:12px;background:#F4F4F4;border:0;padding:0;display:flex;align-items:center;justify-content:center;color:#333;flex:none">
+      <sc-if value="{{closed}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 5L20 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 19L20 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+      <sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18.9991 19L5 5.00098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+    </button>
+  </sc-if>
+</header>
+
+<!-- Compact menu: first link takes focus on open, Escape closes and returns focus to the button -->
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+  <nav id="jy-nav-menu" aria-label="القائمة الرئيسية" onKeyDown="{{menuKey}}" class="nx-in" style="padding:0 20px 24px;border-top:1px solid #EEE">
+    <a href="#" ref="{{refFirst}}" class="nx-navlink" style="{{row}}">الحلول<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+    <a href="#" class="nx-navlink" style="{{row}}">القطاعات<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+    <a href="#" class="nx-navlink" style="{{row}}">الأسعار<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+    <a href="#" class="nx-navlink" style="{{row}}">سلة سبيشل<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+    <a href="#" class="nx-navlink" style="{{row}}">الموارد<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+    <p style="margin:24px 0 0;display:flex;align-items:center;gap:8px;color:#666"><img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="20" height="20" style="display:block;width:20px;height:20px">جديد: سلة 5 ومعها مشمّر.</p>
+  </nav>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":80},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const open = !!(this.state || {}).open && c;
+    const set = (o) => this.setState(Object.assign({}, this.state || {}, o));
+    return {
+      wide: !c,
+      compact: c,
+      open: open,
+      closed: !open,
+      expanded: open ? 'true' : 'false',
+      toggle: () => { this._focusFirst = !open; set({ open: !open }); },
+      // Escape closes the panel and returns focus to the menu button.
+      menuKey: (e) => {
+        if (e.key !== 'Escape') return;
+        e.preventDefault();
+        this._focusFirst = false;
+        set({ open: false });
+        if (this._btn) this._btn.focus({ preventScroll: true });
+      },
+      refBtn: (el) => { if (el) this._btn = el; },
+      refFirst: (el) => { if (el && this._focusFirst) { this._focusFirst = false; el.focus({ preventScroll: true }); } },
+      bar: c
+        ? 'height:64px;padding:0 20px;display:flex;align-items:center;gap:8px'
+        : 'max-width:1200px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;gap:32px',
+      logo: 'display:flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;flex:none',
+      link: 'display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 12px;border-radius:12px;color:#333;white-space:nowrap',
+      login: 'display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:14px;box-sizing:border-box;font-size:14px;line-height:24px;font-weight:500;color:#004956;white-space:nowrap',
+      loginC: 'margin-inline-start:auto;display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:12px;color:#333;white-space:nowrap',
+      row: 'display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #EEE;font-size:18px;line-height:28px;color:#003C47;font-weight:500'
+    };
+  }
+}
+</script>
+</body>
+</html>

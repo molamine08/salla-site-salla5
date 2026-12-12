@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · الهدوء · الترويسة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;border-bottom:1px solid #EEE;font-size:16px;line-height:24px">
+<!-- Constant hairline under the sticky header (scroll-dependent hairline is not feasible in-component). -->
+
+<!-- Desktop header -->
+<sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
+  <header style="max-width:1200px;margin:0 auto;padding:0 32px;height:72px;display:flex;align-items:center;gap:40px">
+    <a href="#" aria-label="سلة، الصفحة الرئيسية" style="display:flex;align-items:center;gap:12px;border-radius:12px">
+      <img src="/_blob/55dcfea5cf9044c3c1cef6f1cbbdf649" alt="" aria-hidden="true" width="84" height="36" style="display:block;width:84px;height:36px">
+    </a>
+    <nav aria-label="القائمة الرئيسية" style="flex:1;min-width:0">
+      <ul style="margin:0;padding:0;list-style:none;display:flex;align-items:center;gap:4px">
+        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;font-weight:500;color:rgba(0,60,71,.88)">الحلول<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.56"><path d="M18 9C18 9 13.58 15 12 15C10.42 15 6 9 6 9"/></svg></a></li>
+        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;font-weight:500;color:rgba(0,60,71,.88)">القطاعات<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.56"><path d="M18 9C18 9 13.58 15 12 15C10.42 15 6 9 6 9"/></svg></a></li>
+        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;font-weight:500;color:rgba(0,60,71,.88)">الأسعار</a></li>
+        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;font-weight:500;color:rgba(0,60,71,.88)">سلة سبيشل</a></li>
+        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;font-weight:500;color:rgba(0,60,71,.88)">الموارد<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.56"><path d="M18 9C18 9 13.58 15 12 15C10.42 15 6 9 6 9"/></svg></a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="#" class="nx-navlink" style="height:44px;padding:0 20px;border-radius:14px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:24px;font-weight:500;color:#004956">تسجيل الدخول</a>
+      <a href="#" class="nx-btn nx-p" style="height:44px;padding:0 20px;border-radius:14px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">أنشئ متجرك مجانًا</a>
+    </div>
+  </header>
+</sc-if>
+
+<!-- Compact header: no create button (the mobile page has a sticky bottom bar) -->
+<sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
+  <header style="height:64px;padding:0 20px;display:flex;align-items:center;gap:8px">
+    <a href="#" aria-label="سلة، الصفحة الرئيسية" style="min-height:44px;display:flex;align-items:center;gap:8px;border-radius:12px">
+      <img src="/_blob/55dcfea5cf9044c3c1cef6f1cbbdf649" alt="" aria-hidden="true" width="84" height="36" style="display:block;width:84px;height:36px">
+    </a>
+    <a href="#" class="nx-navlink" style="margin-inline-start:auto;height:44px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;font-weight:500;color:rgba(0,60,71,.88)">تسجيل الدخول</a>
+    <button type="button" id="calm-nav-btn" ref="{{ refBtn }}" onClick="{{ toggleMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}" aria-controls="calm-nav-menu" class="nx-btn nx-s" style="flex:none;width:44px;height:44px;padding:0;border-radius:12px;background:#F4F4F4;border:0;display:flex;align-items:center;justify-content:center;color:rgba(0,60,71,.88)">
+      <sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 5L20 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 19L20 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+      <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18.9991 19L5 5.00098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+    </button>
+  </header>
+  <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+    <nav id="calm-nav-menu" aria-label="القائمة الرئيسية" onKeyDown="{{ menuKey }}" class="nx-in" style="padding:0 20px 24px;border-top:1px solid #EEE">
+      <ul style="margin:0;padding:0;list-style:none">
+        <li style="border-bottom:1px solid #EEE"><a href="#" id="calm-nav-first" ref="{{ refFirst }}" class="nx-navlink" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:18px;line-height:28px;color:#003C47;font-weight:500">الحلول<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a></li>
+        <li style="border-bottom:1px solid #EEE"><a href="#" class="nx-navlink" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:18px;line-height:28px;color:#003C47;font-weight:500">القطاعات<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a></li>
+        <li style="border-bottom:1px solid #EEE"><a href="#" class="nx-navlink" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:18px;line-height:28px;color:#003C47;font-weight:500">الأسعار<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a></li>
+        <li style="border-bottom:1px solid #EEE"><a href="#" class="nx-navlink" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:18px;line-height:28px;color:#003C47;font-weight:500">سلة سبيشل<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a></li>
+        <li style="border-bottom:1px solid #EEE"><a href="#" class="nx-navlink" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:18px;line-height:28px;color:#003C47;font-weight:500">الموارد<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a></li>
+      </ul>
+      <p style="margin:24px 0 0;color:rgba(0,60,71,.68)">جديد: سلة 5 ومعها مشمّر، مساعدك الذكي.</p>
+    </nav>
+  </sc-if>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":80},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  _clear() { (this._t || []).forEach(clearTimeout); this._t = []; }
+  _focus(key, id) {
+    if (!this._t) this._t = [];
+    this._t.push(setTimeout(() => {
+      const el = (this._r && this._r[key]) || document.getElementById(id);
+      if (el && el.focus) el.focus({ preventScroll: true });
+    }, 40));
+  }
+  componentWillUnmount() { this._clear(); }
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const s = this.state || {};
+    const open = !!s.menu;
+    const ref = (key) => (el) => { if (!this._r) this._r = {}; this._r[key] = el; };
+    const close = () => { this.setState({ menu: false }); this._focus('btn', 'calm-nav-btn'); };
+    return {
+      wide: !c,
+      compact: c,
+      menuOpen: open,
+      menuClosed: !open,
+      menuExpanded: open ? 'true' : 'false',
+      menuLabel: open ? 'أغلق القائمة' : 'افتح القائمة',
+      toggleMenu: () => {
+        if ((this.state || {}).menu) { close(); return; }
+        this.setState({ menu: true });
+        this._focus('first', 'calm-nav-first');
+      },
+      menuKey: (e) => {
+        if (e && e.key === 'Escape') { if (e.preventDefault) e.preventDefault(); close(); }
+      },
+      refBtn: ref('btn'),
+      refFirst: ref('first')
+    };
+  }
+}
+</script>
+</body>
+</html>

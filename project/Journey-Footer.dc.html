@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · رحلة التاجر · التذييل</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:#333;direction:rtl;background:#fff;font-size:16px;line-height:24px">
+<footer style="{{sec}}">
+<div style="{{wrap}}">
+  <div style="{{grid}}">
+
+    <div style="min-width:0">
+      <a href="#" aria-label="سلة، الصفحة الرئيسية" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none">
+        <img src="/_blob/55dcfea5cf9044c3c1cef6f1cbbdf649" alt="" aria-hidden="true" width="84" height="36" style="display:block;width:84px;height:36px">
+      </a>
+      <p style="margin:12px 0 0;max-width:32ch;color:#666">منصة تجارة إلكترونية ترافقك من أول منتج إلى أسواق&nbsp;جديدة.</p>
+      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px">
+        <img src="/_blob/6028235d9cf720d7153dd6db564dd9f8" alt="مدى" width="40" height="24" loading="lazy" decoding="async" style="{{logo}}">
+        <img src="/_blob/1c8dbbdae1d37e3f492196a778308527" alt="Apple Pay" width="40" height="24" loading="lazy" decoding="async" style="{{logo}}">
+        <img src="/_blob/600c8bcfa7be72eb620cde15c5a5b53b" alt="تابي" width="40" height="24" loading="lazy" decoding="async" style="{{logo}}">
+        <img src="/_blob/682a2922ae545c236e939ad88b4fed85" alt="تمارا" width="40" height="24" loading="lazy" decoding="async" style="{{logo}}">
+        <img src="/_blob/4c33eb0726443fed1ce3ac9b804e74db" alt="STC Pay" width="40" height="24" loading="lazy" decoding="async" style="{{logo}}">
+        <img src="/_blob/2e418b13c51512afbe2efc4a26636f12" alt="فيزا وماستركارد" width="40" height="24" loading="lazy" decoding="async" style="{{logo}}">
+      </div>
+    </div>
+
+    <nav aria-label="روابط التذييل" style="{{cols}}">
+      <div>
+        <h2 style="{{head}}">الحلول</h2>
+        <ul style="{{ul}}"><li><a href="#" class="nx-navlink" style="{{a}}">إنشاء المتجر</a></li><li><a href="#" class="nx-navlink" style="{{a}}">تصميم المتجر</a></li><li><a href="#" class="nx-navlink" style="{{a}}">المدفوعات</a></li><li><a href="#" class="nx-navlink" style="{{a}}">الشحن</a></li><li><a href="#" class="nx-navlink" style="{{a}}">أدوات التسويق</a></li><li><a href="#" class="nx-navlink" style="{{a}}">سلة سبيشل</a></li></ul>
+      </div>
+      <div>
+        <h2 style="{{head}}">المنظومة</h2>
+        <ul style="{{ul}}"><li><a href="#" class="nx-navlink" style="{{a}}">متجر التطبيقات</a></li><li><a href="#" class="nx-navlink" style="{{a}}">خدمات التاجر</a></li><li><a href="#" class="nx-navlink" style="{{a}}">محلي</a></li><li><a href="#" class="nx-navlink" style="{{a}}">سلة سبيشل</a></li></ul>
+      </div>
+      <div>
+        <h2 style="{{head}}">الموارد</h2>
+        <ul style="{{ul}}"><li><a href="#" class="nx-navlink" style="{{a}}">مركز المساعدة</a></li><li><a href="#" class="nx-navlink" style="{{a}}">المدوّنة</a></li><li><a href="#" class="nx-navlink" style="{{a}}">المطوّرون</a></li><li><a href="#" class="nx-navlink" style="{{a}}">الأسعار</a></li></ul>
+      </div>
+      <div>
+        <h2 style="{{head}}">سلة</h2>
+        <ul style="{{ul}}"><li><a href="#" class="nx-navlink" style="{{a}}">عن سلة</a></li><li><a href="#" class="nx-navlink" style="{{a}}">الوظائف</a></li><li><a href="#" class="nx-navlink" style="{{a}}">تواصل معنا</a></li></ul>
+      </div>
+    </nav>
+  </div>
+
+  <div style="{{bottom}}">
+    <p style="margin:0;color:#737373">© <span class="nx-num">2026</span> سلة. جميع الحقوق محفوظة.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 16px">
+      <a href="#" class="nx-navlink" style="{{a}}">الخصوصية</a>
+      <a href="#" class="nx-navlink" style="{{a}}">الشروط والأحكام</a>
+      <a href="#" class="nx-navlink" lang="en" style="{{a}}">English</a>
+    </div>
+  </div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":520},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.props.compact ?? false;
+    return {
+      sec: c ? 'padding:64px 0 32px;border-top:1px solid #EEE' : 'padding:96px 0 48px;border-top:1px solid #EEE',
+      wrap: 'max-width:1200px;margin:0 auto;padding:0 ' + (c ? '20px' : '32px'),
+      grid: c ? 'display:grid;gap:40px' : 'display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px',
+      cols: c ? 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px' : 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px',
+      head: 'margin:0;font-size:16px;line-height:24px;font-weight:700;color:#003C47',
+      ul: 'list-style:none;margin:12px 0 0;padding:0;display:grid;gap:' + (c ? '8px' : '4px'),
+      a: 'display:inline-flex;align-items:center;min-height:' + (c ? '44px' : '36px') + ';margin-inline-start:-8px;padding:0 8px;border-radius:8px;color:#666',
+      logo: 'display:block;height:24px;width:auto;border-radius:4px;box-shadow:0 0 0 1px #EEE',
+      bottom: (c ? 'margin-top:40px;display:grid;gap:16px;' : 'margin-top:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;') + 'padding-top:24px;border-top:1px solid #EEE'
+    };
+  }
+}
+</script>
+</body>
+</html>

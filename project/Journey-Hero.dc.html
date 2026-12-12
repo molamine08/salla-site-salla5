@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · رحلة التاجر · الواجهة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:#333;direction:rtl;background:#fff;font-size:16px;line-height:24px">
+<!-- Hero display type: desktop clamp(40px, 4.4vw, 64px)/1.15 · mobile 36/44 -->
+<section aria-labelledby="jy-hero-t" style="{{sec}}">
+<div style="{{wrap}}">
+
+  <!-- Headline block -->
+  <div style="{{head}}">
+    <span style="{{newTag}}"><span dir="ltr">Salla 5.0</span></span>
+    <h1 id="jy-hero-t" style="{{h1}}">متجرك يكبر معك، خطوة&nbsp;بخطوة</h1>
+    <sc-if value="{{wide}}" hint-placeholder-val="{{ true }}"><p style="{{lead}}">سلة 5 ترافقك من أول منتج إلى عملاء في كل مدن المملكة، ومشمّر يقترح خطوتك التالية وينفّذها حين توافق.</p></sc-if>
+    <sc-if value="{{compact}}" hint-placeholder-val="{{ false }}"><p style="{{lead}}">من أول منتج إلى عملاء في كل مدن المملكة، ومشمّر معك في كل&nbsp;خطوة.</p></sc-if>
+    <div style="{{ctas}}">
+      <a href="#" class="nx-btn nx-p" style="{{heroP}}">أنشئ متجرك مجانًا</a>
+      <a href="#" class="nx-btn nx-s" style="{{heroS}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M15.9453 12.3948C15.7686 13.0215 14.9333 13.4644 13.2629 14.3502C11.648 15.2064 10.8406 15.6346 10.1899 15.4625C9.9209 15.3913 9.6758 15.2562 9.47812 15.0701C9 14.6198 9 13.7465 9 12C9 10.2535 9 9.38018 9.47812 8.92995C9.6758 8.74381 9.9209 8.60868 10.1899 8.53753C10.8406 8.36544 11.648 8.79357 13.2629 9.64983C14.9333 10.5356 15.7686 10.9785 15.9453 11.6052C16.0182 11.8639 16.0182 12.1361 15.9453 12.3948Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/></svg>جرّب المنصة</a>
+    </div>
+  </div>
+
+  <!-- Stage picker «وين وصلت؟»: roving tabindex, RTL arrows, one sliding pill -->
+  <div style="{{pickRow}}">
+    <h2 id="jy-pick-t" style="{{pickT}}">وين وصلت؟</h2>
+    <div role="tablist" aria-label="اختر مرحلة متجرك" style="{{well}}">
+      <span aria-hidden="true" style="{{pill}}"></span>
+      <button type="button" role="tab" id="jy-tab-start" aria-controls="jy-hero-panel" aria-selected="{{aStart}}" tabindex="{{iStart}}" onClick="{{pickStart}}" onKeyDown="{{tabKey}}" class="nx-tab" style="{{tStart}}">ابدأ</button>
+      <button type="button" role="tab" id="jy-tab-sell" aria-controls="jy-hero-panel" aria-selected="{{aSell}}" tabindex="{{iSell}}" onClick="{{pickSell}}" onKeyDown="{{tabKey}}" class="nx-tab" style="{{tSell}}">بِع</button>
+      <button type="button" role="tab" id="jy-tab-grow" aria-controls="jy-hero-panel" aria-selected="{{aGrow}}" tabindex="{{iGrow}}" onClick="{{pickGrow}}" onKeyDown="{{tabKey}}" class="nx-tab" style="{{tGrow}}">توسّع</button>
+    </div>
+  </div>
+
+  <!-- Stage panel. Desktop: one fixed 520px row (no jump). Compact order: photo → Mushammir → summary -->
+  <div id="jy-hero-panel" role="tabpanel" aria-labelledby="{{tabId}}" style="{{panel}}">
+
+    <!-- 1 · What Salla gives you here -->
+    <div style="{{sumBox}}">
+      <sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+        <div class="nx-in" style="{{sumIn}}">
+          <span style="{{chip}}">المرحلة 01 · ابدأ</span>
+          <h3 style="{{sumT}}">ماذا تقدّم لك سلة&nbsp;هنا</h3>
+          <ul style="{{list}}">
+            <li style="{{li}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>ثيم جاهز يناسب نشاطك، بدون برمجة</li>
+            <li style="{{li}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>منتجاتك وصفحاتك ونطاقك من لوحة واحدة</li>
+            <li style="{{li}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>مدفوعاتك تتفعّل خلال يوم واحد</li>
+          </ul>
+          <a href="#jy-start" class="nx-link" style="{{more}}">تفاصيل مرحلة البداية<svg class="nx-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.002H19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{isSell}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="{{sumIn}}">
+          <span style="{{chip}}">المرحلة 02 · بِع</span>
+          <h3 style="{{sumT}}">ماذا تقدّم لك سلة&nbsp;هنا</h3>
+          <ul style="{{list}}">
+            <li style="{{li}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>صفحة دفع فيها مدى وApple Pay والتقسيط</li>
+            <li style="{{li}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>شركات شحن تختار منها، وتتبّع يصل إلى عميلك</li>
+            <li style="{{li}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>أدوات تعيد العميل: كوبونات وسلات متروكة</li>
+          </ul>
+          <a href="#jy-sell" class="nx-link" style="{{more}}">تفاصيل مرحلة البيع<svg class="nx-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.002H19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{isGrow}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="{{sumIn}}">
+          <span style="{{chip}}">المرحلة 03 · توسّع</span>
+          <h3 style="{{sumT}}">ماذا تقدّم لك سلة&nbsp;هنا</h3>
+          <ul style="{{list}}">
+            <li style="{{li}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>بيع لعملاء في كل مدن المملكة</li>
+            <li style="{{li}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>فريق مخصّص لكبار التجار مع سلة سبيشل</li>
+            <li style="{{li}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>تطبيقات وخدمات تكمّل متجرك</li>
+          </ul>
+          <a href="#jy-grow" class="nx-link" style="{{more}}">تفاصيل مرحلة التوسّع<svg class="nx-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.002H19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+        </div>
+      </sc-if>
+    </div>
+
+    <!-- 2 · Stage photo + Nasij isometric accent -->
+    <div style="{{photoBox}}">
+      <sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+        <div class="nx-in" style="position:absolute;inset:0">
+          <img src="/_blob/967766d455a754311c22f14375b7c575" alt="يدان تكتبان على حاسوب محمول في مكتب منزلي، بجانبه صناديق كرتونية وشموع" width="600" height="800" fetchpriority="high" decoding="async" style="{{photoA}}">
+          <span style="{{iso}}"><img src="/_blob/decbd629d6b029b895a99b886d2d5c47" alt="" aria-hidden="true" width="96" height="96" decoding="async" style="{{isoImg}}"></span>
+          <span style="{{cap}}">متجر شموع منزلي · الرياض</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{isSell}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="position:absolute;inset:0">
+          <img src="/_blob/9f27c0f71c5814ada07b30c33de1709c" alt="يدان تغلّفان طلبًا في صندوق كرتوني بورق نعناعي، وبجانبه جوال" width="1024" height="683" decoding="async" style="{{photoB}}">
+          <span style="{{iso}}"><img src="/_blob/5a826412a896674d3d712bdb377401eb" alt="" aria-hidden="true" width="96" height="96" decoding="async" style="{{isoImg}}"></span>
+          <span style="{{cap}}">متجر هدايا · جدة</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{isGrow}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="position:absolute;inset:0">
+          <img src="/_blob/e33b12a543026980e808d6a5caeb0f0c" alt="تاجر من الخلف يمسح شحنة بين رفوف مستودع صغير ومرتّب" width="600" height="800" decoding="async" style="{{photoC}}">
+          <span style="{{iso}}"><img src="/_blob/12dc01005eeaa1ab8ce4d23cf61d3b35" alt="" aria-hidden="true" width="96" height="96" decoding="async" style="{{isoImg}}"></span>
+          <span style="{{cap}}">مستودع متجر · الدمام</span>
+        </div>
+      </sc-if>
+    </div>
+
+    <!-- 3 · Mushammir, adapted to the stage.
+         ابدأ: static launch checklist.
+         بِع / توسّع: idle → running(step 1..3, 650ms each) → done → undone | later; undone / later → idle via «أعِد الاقتراح». -->
+    <div role="region" aria-label="اقتراح من مشمّر" style="{{mush}}">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="width:40px;height:40px;border-radius:{{tileR}};background:#E6FFF9;display:flex;align-items:center;justify-content:center;flex:none"><img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="24" height="24" style="display:block;width:24px;height:24px"></span>
+        <span style="font-weight:500;color:#003C47">مشمّر</span>
+        <span style="{{tag}}">{{tagText}}</span>
+      </div>
+
+      <!-- ابدأ: launch checklist -->
+      <sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+        <div class="nx-in" style="{{mBody}}">
+          <p style="{{mTitle}}">جهّزت لك <span class="nx-num">6</span> خطوات لإطلاق متجرك</p>
+          <div style="margin-top:12px;display:flex;align-items:center;gap:12px">
+            <div role="progressbar" aria-label="تقدّم الإطلاق" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2" style="flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px"><span style="{{segOn}}"></span><span style="{{segOn}}"></span><span style="{{segOff}}"></span><span style="{{segOff}}"></span><span style="{{segOff}}"></span><span style="{{segOff}}"></span></div>
+            <span style="flex:none;color:#666"><span class="nx-num">2</span> من <span class="nx-num">6</span></span>
+          </div>
+          <ol style="{{steps}}">
+            <sc-for list="{{stepList}}" as="s" hint-placeholder-count="4">
+              <li style="{{stepRow}}">
+                <sc-if value="{{s.pend}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{ringPend}}"></span></sc-if>
+                <sc-if value="{{s.act}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{ringAct}}"></span></sc-if>
+                <sc-if value="{{s.done}}" hint-placeholder-val="{{ true }}"><svg class="nx-pop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="display:block;flex:none"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" fill="#008C56" stroke="#008C56" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+                <span style="{{s.txt}}">{{s.a}}</span>
+                <sc-if value="{{s.hasAside}}" hint-placeholder-val="{{ false }}"><span style="margin-inline-start:auto;color:#666;white-space:nowrap">{{s.aside}}</span></sc-if>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+      </sc-if>
+
+      <!-- بِع: abandoned carts -->
+      <sc-if value="{{isSell}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="{{mBody}}">
+          <sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+            <p style="{{mTitle}}"><span class="nx-num">12</span> سلة متروكة اليوم</p>
+            <!-- internal figure: 12 carts × average order ≈ 222 SAR (Salla Payments) ≈ 2,664 -->
+            <p style="{{mDesc}}">قيمتها <span class="nx-num" style="{{sar}}"><img src="/_blob/50476eae6b42f0b94778bfcd63ee50ad" alt="ريال سعودي" width="14" height="16" style="{{sarImg}}"><span>2,664</span></span>. أرسل لأصحابها كوبون <span class="nx-num">10%</span>؟</p>
+            <ol style="{{steps}}">
+              <sc-for list="{{stepList}}" as="s" hint-placeholder-count="3">
+                <li style="{{stepRow}}">
+                  <sc-if value="{{s.pend}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="{{ringPend}}"></span></sc-if>
+                  <sc-if value="{{s.run}}" hint-placeholder-val="{{ false }}"><svg class="nx-spin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block;flex:none"><circle cx="12" cy="12" r="9" stroke="#DBFFF6" stroke-width="1.5"/><path d="M21 12a9 9 0 0 0-9-9" stroke="#004956" stroke-width="1.5" stroke-linecap="round"/></svg></sc-if>
+                  <sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><svg class="nx-pop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="display:block;flex:none"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" fill="#008C56" stroke="#008C56" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+                  <span style="{{s.txt}}">{{s.a}} <sc-if value="{{s.hasN}}" hint-placeholder-val="{{ false }}"><span class="nx-num">{{s.n}}</span></sc-if> {{s.b}}</span>
+                </li>
+              </sc-for>
+            </ol>
+          </sc-if>
+          <sc-if value="{{showTray}}" hint-placeholder-val="{{ false }}">
+            <div class="nx-in" style="{{tray}}">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004956" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{trayIcon}}"/></svg>
+              <p style="margin:0;max-width:32ch">{{trayText}}</p>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- توسّع: a new market -->
+      <sc-if value="{{isGrow}}" hint-placeholder-val="{{ false }}">
+        <div class="nx-in" style="{{mBody}}">
+          <sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+            <p style="{{mTitle}}">طلبات جدة تزيد هذا الشهر</p>
+            <!-- sample -->
+            <p style="{{mDesc}}"><span class="nx-num">38</span> طلبًا خلال <span class="nx-num">30</span> يومًا. أجهّز متجرك لتوصيل أسرع هناك؟</p>
+            <ol style="{{steps}}">
+              <sc-for list="{{stepList}}" as="s" hint-placeholder-count="3">
+                <li style="{{stepRow}}">
+                  <sc-if value="{{s.pend}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="{{ringPend}}"></span></sc-if>
+                  <sc-if value="{{s.run}}" hint-placeholder-val="{{ false }}"><svg class="nx-spin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block;flex:none"><circle cx="12" cy="12" r="9" stroke="#DBFFF6" stroke-width="1.5"/><path d="M21 12a9 9 0 0 0-9-9" stroke="#004956" stroke-width="1.5" stroke-linecap="round"/></svg></sc-if>
+                  <sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><svg class="nx-pop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="display:block;flex:none"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12Z" fill="#008C56" stroke="#008C56" stroke-width="1.5"/><path d="M8 12.5L10.5 15L16 9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
+                  <span style="{{s.txt}}">{{s.a}}</span>
+                </li>
+              </sc-for>
+            </ol>
+          </sc-if>
+          <sc-if value="{{showTray}}" hint-placeholder-val="{{ false }}">
+            <div class="nx-in" style="{{tray}}">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004956" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{trayIcon}}"/></svg>
+              <p style="margin:0;max-width:32ch">{{trayText}}</p>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- Footer: the card's one primary control, pinned to the bottom in every state -->
+      <div style="{{foot}}">
+        <sc-if value="{{footStart}}" hint-placeholder-val="{{ true }}">
+          <a href="#jy-start" class="nx-btn nx-w" style="{{btnW}}">اعرض كل الخطوات</a>
+        </sc-if>
+        <sc-if value="{{footIdle}}" hint-placeholder-val="{{ false }}">
+          <div style="{{actRow}}">
+            <button type="button" ref="{{refExec}}" onClick="{{exec}}" class="nx-btn nx-p" style="{{btnP}}">نفّذ</button>
+            <button type="button" onClick="{{later}}" class="nx-btn nx-w" style="{{btnWa}}">لاحقًا</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{footBusy}}" hint-placeholder-val="{{ false }}">
+          <div style="{{actRow}}">
+            <button type="button" disabled="disabled" aria-busy="true" class="nx-btn nx-p" style="{{btnP}}"><svg class="nx-spin" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:block;flex:none"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><path d="M21 12a9 9 0 0 0-9-9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>جارٍ التنفيذ…</button>
+            <button type="button" disabled="disabled" class="nx-btn nx-w" style="{{btnWa}}">لاحقًا</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{footDone}}" hint-placeholder-val="{{ false }}">
+          <div class="nx-in" style="{{doneRow}}">
+            <span style="{{okTag}}">تم</span>
+            <span style="flex:1;min-width:0;color:#333">{{doneText}}</span>
+            <button type="button" ref="{{refUndo}}" onClick="{{undo}}" class="nx-btn nx-w" style="{{btnW}}">تراجع</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{footRedo}}" hint-placeholder-val="{{ false }}">
+          <div class="nx-in" style="{{actRow}}">
+            <button type="button" ref="{{refRedo}}" onClick="{{redo}}" class="nx-btn nx-w" style="{{btnWa}}">أعِد الاقتراح</button>
+          </div>
+        </sc-if>
+      </div>
+
+      <div aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{live}}</div>
+    </div>
+
+  </div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  componentWillUnmount() {
+    (this._t || []).forEach(clearTimeout);
+    this._t = [];
+  }
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const s = this.state || {};
+    const stage = s.stage || 'start';
+    const phase = s.phase || 'idle';          // idle | running | done | undone | later
+    const step = s.step || 0;                 // running: 1..3 = the step in progress
+    const order = ['start', 'sell', 'grow'];
+    const idx = order.indexOf(stage);
+    const gap = c ? 8 : 4;
+    const set = (o) => this.setState(Object.assign({}, this.state || {}, o));
+    const clear = () => { (this._t || []).forEach(clearTimeout); this._t = []; };
+    const T = 650;
+    const DONE = { sell: 'وصل الكوبون إلى أصحاب السلات', grow: 'متجرك جاهز لعملاء جدة' };
+    const UNDONE = {
+      sell: 'تراجعت: ألغيت الكوبون، فلن يعمل الرابط عند من وصله.',
+      grow: 'تراجعت: أُلغي الشحن السريع والدفع عند الاستلام، وعاد التوصيل كما كان.'
+    };
+
+    // A stage switch cancels any run and resets the new stage to idle.
+    const select = (k) => {
+      if (k === ((this.state || {}).stage || 'start')) return;
+      clear();
+      this._focus = null;
+      set({ stage: k, phase: 'idle', step: 0, live: '' });
+    };
+    // RTL: ArrowRight = previous tab, ArrowLeft = next tab, Home / End. Selection follows focus.
+    const tabKey = (e) => {
+      const tabs = e.currentTarget.parentElement.querySelectorAll('[role="tab"]');
+      const i = Array.prototype.indexOf.call(tabs, e.currentTarget);
+      let n = -1;
+      if (e.key === 'ArrowLeft') n = (i + 1) % 3;
+      else if (e.key === 'ArrowRight') n = (i + 2) % 3;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = 2;
+      if (n < 0) return;
+      e.preventDefault();
+      select(order[n]);
+      if (tabs[n]) tabs[n].focus({ preventScroll: true });
+    };
+    const exec = () => {
+      const cur = this.state || {};
+      const st = cur.stage || 'start';
+      if (st === 'start' || (cur.phase || 'idle') !== 'idle') return;   // never fires twice
+      clear();
+      set({ phase: 'running', step: 1, live: 'بدأ التنفيذ' });
+      this._t = [
+        setTimeout(() => set({ step: 2 }), T),
+        setTimeout(() => set({ step: 3 }), T * 2),
+        setTimeout(() => { this._focus = 'undo'; set({ phase: 'done', step: 4, live: 'تم: ' + DONE[st] }); }, T * 3)
+      ];
+    };
+    const undo = () => { clear(); this._focus = 'redo'; set({ phase: 'undone', step: 0, live: 'تم التراجع' }); };
+    const later = () => { clear(); this._focus = 'redo'; set({ phase: 'later', step: 0, live: 'أُجّل الاقتراح إلى الغد' }); };
+    const redo = () => { clear(); this._focus = 'exec'; set({ phase: 'idle', step: 0, live: 'عاد الاقتراح' }); };
+    // Focus moves only after a state change (flag set by a handler), never on first render.
+    const focusRef = (key) => (el) => {
+      if (el && this._focus === key) { this._focus = null; el.focus({ preventScroll: true }); }
+    };
+
+    const raise = '0 0 1px rgba(0,0,0,.04),0 0 4px rgba(0,0,0,.02),inset 0 -1px 6px rgba(0,0,0,.02)';
+    const wellSh = 'inset 0 0 1px rgba(0,0,0,.04),inset 0 -1px 6px rgba(0,0,0,.02),inset 0 0 4px rgba(0,0,0,.02)';
+    const bh = c ? '44px' : '40px';
+    const btn = 'height:' + bh + ';padding:0 16px;border-radius:12px;font-family:inherit;font-size:14px;font-weight:500;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box;white-space:nowrap;';
+    // Buttons pinned to the Mushammir card's bottom padding edge: concentric with the card (36 | 28) − padding 20.
+    const btnIn = btn.replace('border-radius:12px;', 'border-radius:' + (c ? 8 : 16) + 'px;');
+    const tab = 'position:relative;z-index:1;height:' + bh + ';padding:0 16px;border:0;border-radius:9999px;background:transparent;font-family:inherit;font-size:14px;font-weight:500;line-height:1;min-width:0;';
+    const tOn = tab + 'color:#003C47';
+    const tOff = tab + 'color:#666';
+    const ring = 'flex:none;width:20px;height:20px;box-sizing:border-box;border-radius:9999px;';
+    const TXT = { done: 'color:#333', act: 'color:#003C47;font-weight:500', run: 'color:#003C47;font-weight:500', pend: 'color:#666' };
+    const mk = (a, n, b, st, aside) => ({
+      a: a, n: n || '', b: b || '', hasN: !!n, aside: aside || '', hasAside: !!aside,
+      pend: st === 'pend', act: st === 'act', run: st === 'run', done: st === 'done', txt: TXT[st]
+    });
+    const st = (i) => (phase === 'done' ? 'done' : phase === 'running' ? (step > i ? 'done' : step === i ? 'run' : 'pend') : 'pend');
+    const stepList = stage === 'start'
+      ? [mk('اختر الثيم', '', '', 'done'), mk('أضف أول منتج', '', '', 'done'), mk('فعّل المدفوعات', '', '', 'act', 'خلال يوم'), mk('اربط شركة الشحن', '', '', 'pend')]
+      : stage === 'sell'
+        ? [mk('تحديد', '12', 'عميلًا تركوا سلّاتهم', st(1)), mk('إنشاء كوبون', '10%', 'لمدة يومين', st(2)), mk('إرسال تذكير مع رابط السلة', '', '', st(3))]
+        : [mk('إضافة شحن سريع لجدة', '', '', st(1)), mk('تفعيل الدفع عند الاستلام', '', '', st(2)), mk('إظهار «يصلك خلال يومين»', '', '', st(3))];
+    const acts = stage !== 'start';
+    const tagBase = 'margin-inline-start:auto;height:24px;padding:0 8px;border-radius:9999px;font-size:12px;line-height:24px;font-weight:500;white-space:nowrap;';
+
+    return {
+      wide: !c, compact: c,
+      isStart: stage === 'start', isSell: stage === 'sell', isGrow: stage === 'grow',
+      aStart: String(stage === 'start'), aSell: String(stage === 'sell'), aGrow: String(stage === 'grow'),
+      iStart: stage === 'start' ? '0' : '-1', iSell: stage === 'sell' ? '0' : '-1', iGrow: stage === 'grow' ? '0' : '-1',
+      tStart: stage === 'start' ? tOn : tOff, tSell: stage === 'sell' ? tOn : tOff, tGrow: stage === 'grow' ? tOn : tOff,
+      pickStart: () => select('start'), pickSell: () => select('sell'), pickGrow: () => select('grow'),
+      tabKey: tabKey,
+      tabId: 'jy-tab-' + stage,
+      tagText: { start: 'خطة الإطلاق', sell: 'اقتراح اليوم', grow: 'فرصة جديدة' }[stage],
+      tag: tagBase + (stage === 'grow' ? 'background:#ECF3FE;color:#204374' : 'background:#EFFBF6;color:#005232'),
+
+      stepList: stepList,
+      showList: phase === 'running',
+      showTray: acts && (phase === 'undone' || phase === 'later'),
+      trayText: phase === 'later' ? 'أجّلته، وأذكّرك به غدًا صباحًا.' : (UNDONE[stage] || ''),
+      trayIcon: phase === 'later' ? 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM12 8V12L14 14' : 'M3 8H15C18.3137 8 21 10.6863 21 14C21 17.3137 18.3137 20 15 20H11M7 4L5.8462 4.87652C3.94873 6.31801 3 7.03875 3 8C3 8.96125 3.94873 9.68199 5.8462 11.1235L7 12',
+      footStart: !acts,
+      footIdle: acts && phase === 'idle',
+      footBusy: acts && phase === 'running',
+      footDone: acts && phase === 'done',
+      footRedo: acts && (phase === 'undone' || phase === 'later'),
+      doneText: DONE[stage] || '',
+      live: s.live || '',
+      exec: exec, later: later, undo: undo, redo: redo,
+      refExec: focusRef('exec'), refUndo: focusRef('undo'), refRedo: focusRef('redo'),
+
+      sec: c ? 'padding:32px 0 64px' : 'padding:64px 0 128px',
+      wrap: 'max-width:1200px;margin:0 auto;padding:0 ' + (c ? '20px' : '32px'),
+      head: c ? 'display:block' : 'text-align:center;max-width:1000px;margin:0 auto',
+      newTag: 'display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 8px;box-sizing:border-box;border-radius:9999px;background:#E6FFF9;color:#003C47;font-size:12px;line-height:24px;font-weight:500',
+      h1: c ? 'margin:16px 0 0;font-size:36px;line-height:44px;font-weight:700;color:#003C47;letter-spacing:0'
+            : 'margin:24px 0 0;font-size:clamp(40px, 4.4vw, 64px);line-height:1.15;font-weight:700;color:#003C47;letter-spacing:0',
+      lead: c ? 'margin:16px 0 0;font-size:16px;line-height:24px;color:#666'
+              : 'margin:24px auto 0;max-width:56ch;font-size:18px;line-height:28px;color:#666',
+      ctas: c ? 'margin-top:24px;display:flex;gap:12px' : 'margin-top:32px;display:flex;gap:12px;justify-content:center',
+      heroP: btn + 'height:48px;border:0;background:#A4FFE5;color:#004956;' + (c ? 'flex:1;min-width:0;' : 'padding:0 28px;height:52px;border-radius:16px;font-size:16px;'),
+      heroS: btn + 'height:48px;border:0;background:#F4F4F4;color:#004956;' + (c ? 'flex:1;min-width:0;' : 'padding:0 28px;height:52px;border-radius:16px;font-size:16px;'),
+
+      pickRow: c ? 'margin-top:32px;display:grid;gap:12px' : 'margin-top:48px;display:flex;align-items:center;justify-content:center;gap:16px',
+      pickT: 'margin:0;font-size:18px;line-height:28px;font-weight:700;color:#003C47',
+      // Equal-width tabs; the one white pill slides by its own width + the gap (8px between touch targets on compact).
+      well: (c ? 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;' : 'display:inline-grid;grid-template-columns:repeat(3,112px);gap:4px;')
+        + 'position:relative;padding:4px;border-radius:9999px;background:#F4F4F4;box-shadow:' + wellSh,
+      pill: 'position:absolute;top:4px;bottom:4px;right:4px;width:calc((100% - ' + (8 + 2 * gap) + 'px) / 3);border-radius:9999px;background:#fff;'
+        + 'box-shadow:0 0 1px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.05);transition:transform .32s cubic-bezier(.2,.7,.2,1);'
+        + 'transform:translateX(calc(' + (-100 * idx) + '% - ' + (gap * idx) + 'px))',
+
+      panel: c ? 'margin-top:24px;display:flex;flex-direction:column'
+               : 'margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:520px;gap:24px',   // no tray: three cards side by side
+      sumBox: c ? 'order:3;margin-top:32px;display:flex;flex-direction:column'
+                : 'order:1;display:flex;flex-direction:column;min-width:0;padding:24px;border-radius:40px;corner-shape:squircle;background:#F6F6F6',   // info card: grey, flat
+      sumIn: 'display:flex;flex-direction:column;flex:1',
+      chip: 'align-self:flex-start;height:24px;padding:0 12px;border-radius:9999px;background:#A4FFE5;color:#003C47;font-size:12px;line-height:24px;font-weight:500',
+      sumT: c ? 'margin:16px 0 0;font-size:18px;line-height:28px;font-weight:700;color:#003C47' : 'margin:16px 0 0;font-size:24px;line-height:32px;font-weight:700;color:#003C47',
+      list: 'list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px',
+      li: 'display:flex;gap:12px;align-items:flex-start',
+      more: (c ? 'margin-top:16px;min-height:44px;' : 'margin-top:auto;min-height:40px;') + 'align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:500;color:#004956',
+
+      photoBox: c ? 'order:1;position:relative;aspect-ratio:4 / 3;border-radius:32px;corner-shape:squircle;overflow:hidden;background:#F4F4F4'
+                  : 'order:2;position:relative;min-width:0;border-radius:48px;corner-shape:squircle;overflow:hidden;background:#F4F4F4',
+      photoA: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:35% 60%',
+      photoB: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:38% 55%',
+      photoC: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:50% 55%',
+      iso: 'position:absolute;top:16px;left:16px;width:' + (c ? '88px;height:88px' : '120px;height:120px') + ';border-radius:' + (c ? 16 : 32) + 'px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:' + raise,
+      isoImg: 'display:block;width:80%;height:80%;object-fit:contain',
+      cap: 'position:absolute;bottom:' + (c ? '80px' : '16px') + ';right:16px;display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;box-sizing:border-box;border-radius:9999px;background:#fff;color:#333;font-size:16px;line-height:24px;font-weight:500',
+
+      mush: c ? 'order:2;position:relative;z-index:1;display:flex;flex-direction:column;box-sizing:border-box;margin:-64px 8px 0;padding:20px;border-radius:28px;background:#fff;box-shadow:' + raise + ',0 8px 24px rgba(0,60,71,.08)'
+              : 'order:3;position:relative;display:flex;flex-direction:column;min-width:0;padding:20px;border-radius:36px;corner-shape:squircle;background:#fff;box-shadow:' + raise,   // interactive card: white + raise
+      tileR: (c ? 8 : 16) + 'px',   // header tile, concentric: card radius (28 | 36) − padding 20
+      mBody: 'display:flex;flex-direction:column;flex:1',
+      mTitle: 'margin:16px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47',
+      mDesc: 'margin:4px 0 0;color:#666',
+      segOn: 'height:4px;border-radius:9999px;background:#004956',
+      segOff: 'height:4px;border-radius:9999px;background:#DBFFF6',
+      steps: 'list-style:none;margin:16px 0 0;padding:16px 0 0;display:grid;gap:12px;border-top:1px solid #EEE',   // unboxed list under a hairline
+      stepRow: 'display:flex;align-items:center;gap:12px;min-height:24px',
+      ringPend: ring + 'border:1.5px solid #DDD',
+      ringAct: ring + 'border:1.5px solid #004956;background:#E6FFF9',
+      tray: 'flex:1;margin-top:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 0 0;border-top:1px solid #EEE;text-align:center;color:#333',   // unboxed message under a hairline
+      foot: 'margin-top:auto;padding-top:20px',
+      actRow: 'display:flex;gap:8px',
+      doneRow: 'display:flex;align-items:center;gap:12px',
+      okTag: 'flex:none;height:24px;padding:0 8px;border-radius:9999px;background:#EFFBF6;color:#005232;font-size:12px;line-height:24px;font-weight:500',
+      btnP: btnIn + 'border:0;background:#A4FFE5;color:#004956;' + (c ? 'flex:1;' : ''),
+      btnW: btnIn + 'flex:none;border:1px solid #EEE;background:#fff;color:#333;',
+      btnWa: btnIn + 'border:1px solid #EEE;background:#fff;color:#333;' + (c ? 'flex:1;' : ''),
+      sar: 'display:inline-flex;direction:ltr;align-items:center;gap:4px;unicode-bidi:isolate;color:#333;font-weight:500',
+      sarImg: 'display:block;height:0.8em;width:auto'
+    };
+  }
+}
+</script>
+</body>
+</html>

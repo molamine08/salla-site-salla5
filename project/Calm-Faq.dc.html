@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سلة · الهدوء · الأسئلة الشائعة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
+@font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
+@font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
+<!-- Accordion: one item open at a time, first open by default. Panels stay in the DOM (grid-rows 0fr/1fr);
+     closed panels are aria-hidden and visibility:hidden (same effect as inert for their content). -->
+
+<!-- ============ Desktop ============ -->
+<sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="calm-faq-title" style="padding:128px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:96px;align-items:start">
+    <div>
+      <h2 id="calm-faq-title" style="margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47">أسئلة قبل أن&nbsp;تبدأ</h2>
+      <p style="margin:16px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">لم تجد جوابًا؟ اسأل مشمّر</p>
+      <div style="margin-top:16px"><dc-import name="Calm-Ask" inline="{{ true }}" hint-size="440px,52px"></dc-import></div>
+    </div>
+    <div style="border-top:1px solid #EEE">
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q1" onClick="{{ q1.toggle }}" aria-expanded="{{ q1.exp }}" aria-controls="calm-faq-a1" style="width:100%;min-height:72px;display:flex;align-items:center;gap:16px;padding:24px 16px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">هل أحتاج خبرة تقنية لإنشاء متجر؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a1" role="region" aria-labelledby="calm-faq-q1" aria-hidden="{{ q1.hidden }}" style="display:grid;grid-template-rows:{{q1.rows}};opacity:{{q1.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q1.vis}};transition:visibility .32s"><p style="margin:0;padding:0 16px 24px;font-size:18px;line-height:28px;max-width:60ch;color:rgba(0,60,71,.68)">لا. تختار ثيمًا، وتضيف منتجاتك، وتفعّل الدفع والشحن من لوحة واحدة، ومشمّر يرشدك في كل خطوة.</p></div>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q2" onClick="{{ q2.toggle }}" aria-expanded="{{ q2.exp }}" aria-controls="calm-faq-a2" style="width:100%;min-height:72px;display:flex;align-items:center;gap:16px;padding:24px 16px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">متى تصلني أموال مبيعاتي؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a2" role="region" aria-labelledby="calm-faq-q2" aria-hidden="{{ q2.hidden }}" style="display:grid;grid-template-rows:{{q2.rows}};opacity:{{q2.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q2.vis}};transition:visibility .32s"><p style="margin:0;padding:0 16px 24px;font-size:18px;line-height:28px;max-width:60ch;color:rgba(0,60,71,.68)">تُفعَّل المدفوعات خلال يوم واحد، وتُحصَّل مبيعاتك بعد <span class="nx-num">24</span> ساعة.</p></div>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q3" onClick="{{ q3.toggle }}" aria-expanded="{{ q3.exp }}" aria-controls="calm-faq-a3" style="width:100%;min-height:72px;display:flex;align-items:center;gap:16px;padding:24px 16px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">هل ينفّذ مشمّر شيئًا دون إذني؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a3" role="region" aria-labelledby="calm-faq-q3" aria-hidden="{{ q3.hidden }}" style="display:grid;grid-template-rows:{{q3.rows}};opacity:{{q3.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q3.vis}};transition:visibility .32s"><p style="margin:0;padding:0 16px 24px;font-size:18px;line-height:28px;max-width:60ch;color:rgba(0,60,71,.68)">لا. يقترح فقط، ولا ينفّذ إلا حين تضغط «نفّذ»، وتستطيع التراجع في أي وقت.</p></div>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q4" onClick="{{ q4.toggle }}" aria-expanded="{{ q4.exp }}" aria-controls="calm-faq-a4" style="width:100%;min-height:72px;display:flex;align-items:center;gap:16px;padding:24px 16px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">هل يحتاج عملائي إلى إنشاء حساب للشراء؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a4" role="region" aria-labelledby="calm-faq-q4" aria-hidden="{{ q4.hidden }}" style="display:grid;grid-template-rows:{{q4.rows}};opacity:{{q4.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q4.vis}};transition:visibility .32s"><p style="margin:0;padding:0 16px 24px;font-size:18px;line-height:28px;max-width:60ch;color:rgba(0,60,71,.68)">لا. يشتري عملاؤك مباشرة بدون إنشاء حساب، فتقلّ خطوات الدفع.</p></div>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q5" onClick="{{ q5.toggle }}" aria-expanded="{{ q5.exp }}" aria-controls="calm-faq-a5" style="width:100%;min-height:72px;display:flex;align-items:center;gap:16px;padding:24px 16px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">كم تكلفة الباقات؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a5" role="region" aria-labelledby="calm-faq-q5" aria-hidden="{{ q5.hidden }}" style="display:grid;grid-template-rows:{{q5.rows}};opacity:{{q5.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q5.vis}};transition:visibility .32s"><p style="margin:0;padding:0 16px 24px;font-size:18px;line-height:28px;max-width:60ch;color:rgba(0,60,71,.68)">تبدأ مجانًا، والباقات المدفوعة تبدأ من <span class="nx-num" style="display:inline-flex;direction:ltr;unicode-bidi:isolate;align-items:center;gap:4px;color:rgba(0,60,71,.88);font-weight:500;vertical-align:-2px"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;height:0.8em;aspect-ratio:9 / 10;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span><span>[السعر]</span></span> شهريًا.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ============ Compact ============ -->
+<sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="calm-faq-title-c" style="padding:64px 20px">
+  <h2 id="calm-faq-title-c" style="margin:0;font-size:24px;line-height:32px;font-weight:700;color:#003C47">أسئلة قبل أن&nbsp;تبدأ</h2>
+  <div style="margin-top:24px;border-top:1px solid #EEE">
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q1c" onClick="{{ q1.toggle }}" aria-expanded="{{ q1.exp }}" aria-controls="calm-faq-a1c" style="width:100%;min-height:56px;display:flex;align-items:center;gap:16px;padding:16px 12px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">هل أحتاج خبرة تقنية؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a1c" role="region" aria-labelledby="calm-faq-q1c" aria-hidden="{{ q1.hidden }}" style="display:grid;grid-template-rows:{{q1.rows}};opacity:{{q1.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q1.vis}};transition:visibility .32s"><p style="margin:0;padding:0 12px 16px;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">لا. تختار ثيمًا وتضيف منتجاتك وتفعّل الدفع والشحن، ومشمّر يرشدك.</p></div>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q2c" onClick="{{ q2.toggle }}" aria-expanded="{{ q2.exp }}" aria-controls="calm-faq-a2c" style="width:100%;min-height:56px;display:flex;align-items:center;gap:16px;padding:16px 12px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">متى تصلني أموالي؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a2c" role="region" aria-labelledby="calm-faq-q2c" aria-hidden="{{ q2.hidden }}" style="display:grid;grid-template-rows:{{q2.rows}};opacity:{{q2.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q2.vis}};transition:visibility .32s"><p style="margin:0;padding:0 12px 16px;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">تُفعَّل المدفوعات خلال يوم، وتُحصَّل مبيعاتك بعد <span class="nx-num">24</span> ساعة.</p></div>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q3c" onClick="{{ q3.toggle }}" aria-expanded="{{ q3.exp }}" aria-controls="calm-faq-a3c" style="width:100%;min-height:56px;display:flex;align-items:center;gap:16px;padding:16px 12px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">هل ينفّذ مشمّر دون إذني؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a3c" role="region" aria-labelledby="calm-faq-q3c" aria-hidden="{{ q3.hidden }}" style="display:grid;grid-template-rows:{{q3.rows}};opacity:{{q3.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q3.vis}};transition:visibility .32s"><p style="margin:0;padding:0 12px 16px;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">لا. يقترح فقط، ولا ينفّذ إلا حين تضغط «نفّذ»، ويمكنك التراجع.</p></div>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q4c" onClick="{{ q4.toggle }}" aria-expanded="{{ q4.exp }}" aria-controls="calm-faq-a4c" style="width:100%;min-height:56px;display:flex;align-items:center;gap:16px;padding:16px 12px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">هل يحتاج عملائي إلى حساب؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a4c" role="region" aria-labelledby="calm-faq-q4c" aria-hidden="{{ q4.hidden }}" style="display:grid;grid-template-rows:{{q4.rows}};opacity:{{q4.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q4.vis}};transition:visibility .32s"><p style="margin:0;padding:0 12px 16px;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">لا. يشترون مباشرة بدون إنشاء حساب.</p></div>
+        </div>
+      </div>
+      <div style="border-bottom:1px solid #EEE">
+        <h3 style="margin:0">
+          <button type="button" class="nx-acc" id="calm-faq-q5c" onClick="{{ q5.toggle }}" aria-expanded="{{ q5.exp }}" aria-controls="calm-faq-a5c" style="width:100%;min-height:56px;display:flex;align-items:center;gap:16px;padding:16px 12px;background:#fff;border:0;text-align:right;font:500 18px/28px 'Salla Ping',system-ui,sans-serif;color:#003C47;box-sizing:border-box"><span style="flex:1;min-width:0">كم تكلفة الباقات؟</span><span style="flex:none;width:40px;height:40px;border-radius:12px;background:#F4F4F4;display:flex;align-items:center;justify-content:center;color:#004956"><svg class="nx-chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span></button>
+        </h3>
+        <div class="nx-panel" id="calm-faq-a5c" role="region" aria-labelledby="calm-faq-q5c" aria-hidden="{{ q5.hidden }}" style="display:grid;grid-template-rows:{{q5.rows}};opacity:{{q5.op}}">
+          <div style="overflow:hidden;min-height:0;visibility:{{q5.vis}};transition:visibility .32s"><p style="margin:0;padding:0 12px 16px;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">تبدأ مجانًا، والمدفوعة من <span class="nx-num" style="display:inline-flex;direction:ltr;unicode-bidi:isolate;align-items:center;gap:4px;color:rgba(0,60,71,.88);font-weight:500;vertical-align:-2px"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;height:0.8em;aspect-ratio:9 / 10;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span><span>[السعر]</span></span> شهريًا.</p></div>
+        </div>
+      </div>
+  </div>
+  <p style="margin:24px 0 0;color:rgba(0,60,71,.68)">لم تجد جوابًا؟ اسأل مشمّر</p>
+  <div style="margin-top:12px"><dc-import name="Calm-Ask" inline="{{ true }}" compact="{{ true }}" hint-size="100%,52px"></dc-import></div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":880},"compact":{"editor":"boolean","default":false}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.props.compact ?? false;
+    const s = this.state || {};
+    const open = s.open === undefined ? 1 : s.open;
+    const item = (i) => {
+      const on = open === i;
+      return {
+        exp: on ? 'true' : 'false',
+        hidden: on ? 'false' : 'true',
+        rows: on ? '1fr' : '0fr',
+        op: on ? '1' : '0',
+        vis: on ? 'visible' : 'hidden',
+        toggle: () => this.setState({ open: ((this.state || {}).open === undefined ? 1 : this.state.open) === i ? 0 : i })
+      };
+    };
+    return { wide: !c, compact: c, q1: item(1), q2: item(2), q3: item(3), q4: item(4), q5: item(5) };
+  }
+}
+</script>
+</body>
+</html>
