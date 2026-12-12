@@ -63,7 +63,7 @@ body{margin:0}
       </ul>
       <div style="{{foot}}">
         <p style="margin:0;flex:1;min-width:0;color:rgba(0,60,71,.72)"><span><span style="font-weight:700;color:#003C47;direction:ltr;unicode-bidi:isolate">+68</span> <span style="font-weight:700;color:#003C47">ألف متجر</span> نشط يبيعون على سلة. الاشتراك السنوي يوفّر عليك شهرين، وتقدر ترقّي باقتك متى احتجت من لوحة متجرك.</span></p>
-        <a href="#" class="nx-btn" style="{{compare}}">قارن الباقات<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18"/></svg></a>
+        <a href="#" class="nx-btn nx-s" style="{{compare}}">قارن الباقات</a>
       </div>
       </div>
     </div>
@@ -103,7 +103,7 @@ class Component extends DCLogic {
       big: c ? 'font-size:26px;line-height:36px;font-weight:700;color:#003C47' : 'font-size:32px;line-height:44px;font-weight:700;color:#003C47',
       foot: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:' + (c ? '10px 16px' : '12px 32px') + ';padding:' + (c ? '14px 14px 12px' : '16px 24px 14px'),
       featList: 'margin:' + (c ? 16 : 24) + 'px 0 0;padding:' + (c ? 16 : 24) + 'px 0 0;border-top:1px solid #F0F0F0;list-style:none;display:flex;flex-direction:column;gap:' + (c ? 10 : 14) + 'px;flex:1',
-      compare: 'flex:none;height:40px;padding:0 16px;border-radius:20px;corner-shape:squircle;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#004956;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px #EEE,0 1px 2px rgba(0,60,71,.06)',
+      compare: 'flex:none;height:40px;padding:0 16px;border-radius:20px;corner-shape:squircle;display:inline-flex;align-items:center;background:#EEEEEE;color:#004956;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap',
       popTag: 'height:24px;padding:0 10px;border-radius:9999px;background:#E6FFF9;color:#004956;font-size:12px;line-height:24px;font-weight:500;white-space:nowrap',
       note: 'margin:16px 0 0;padding:0 ' + (c ? 8 : 16) + 'px;font-size:14px;line-height:20px;color:rgba(0,60,71,.5)',
       plans: PLANS.map((p, i) => {
