@@ -57,7 +57,7 @@ body{margin:0}
       <div style="{{grid}}">
 
         <!-- text + steps -->
-        <div style="position:relative;min-width:0">
+        <div style="{{txtCol}}">
           <p style="{{eyebrow}}"><img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="24" height="24" decoding="async" style="display:block;width:24px;height:24px">مساعد سلة الذكي</p>
           <h2 id="calm-mush-title" style="{{h2}}">مشمّر، رفيقك في تجارتك الذكية</h2>
           <p style="{{lead}}">سلات متروكة، منتجات قاربت تخلص، وطلبات تأخّر شحنها؟<br>مشمّر ينبّهك قبل ما تضيع عليك البيعة.</p>
@@ -217,6 +217,7 @@ class Component extends DCLogic {
       wrap: c ? 'padding:0 12px' : 'max-width:1264px;margin:0 auto;padding:0 32px;box-sizing:border-box',
       box: 'position:relative;overflow:hidden;isolation:isolate;border-radius:' + (c ? 44 : 72) + 'px;corner-shape:squircle;background:#F7FFFD;padding:' + (c ? '24px 12px 12px' : '48px'),
       glow: 'position:absolute;z-index:-1;pointer-events:none;' + (c ? 'left:-30%;bottom:-10%;width:120%;height:60%;' : 'left:-6%;top:-10%;width:62%;height:120%;') + 'background:radial-gradient(closest-side at 30% 35%,rgba(146,240,255,.55),transparent),radial-gradient(closest-side at 70% 45%,rgba(255,232,149,.5),transparent),radial-gradient(closest-side at 45% 75%,rgba(255,175,131,.35),transparent);filter:blur(24px)',
+      txtCol: 'position:relative;min-width:0' + (c ? ';padding:0 8px' : ''),
       grid: c ? 'display:flex;flex-direction:column;gap:28px' : 'display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:stretch',
       eyebrow: 'margin:0;display:flex;align-items:center;gap:8px;font-weight:500;color:#004956',
       h2: c ? 'margin:12px 0 0;font-size:28px;line-height:36px;font-weight:700;color:#003C47' : 'margin:16px 0 0;font-size:36px;line-height:44px;font-weight:700;color:#003C47;white-space:nowrap',

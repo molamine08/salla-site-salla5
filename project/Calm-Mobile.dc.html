@@ -96,6 +96,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .nx-scroller::-webkit-scrollbar{display:none}
 .nx-scroller>*{scroll-snap-align:start}
 
+/* sticky bar slides in once the hero's own create button has scrolled away */
+.mb-bar{transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.mb-bar.off{transform:translateY(110%)}
+@media (prefers-reduced-motion:reduce){.mb-bar{transition:none}}
 /* sticky mobile bar respects the home indicator */
 .nx-safe-bottom{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
 
@@ -139,7 +143,7 @@ input::placeholder{color:rgba(0,60,71,.64)}
 
   <!-- Mobile-only create-store bar. It is position:sticky and stays in flow at the very end of the page,
        so its own 72px box is the spacer: the footer is never hidden behind it. -->
-  <div class="nx-safe-bottom" style="position:sticky;bottom:0;z-index:20;background:#fff;border-top:1px solid #EEE;padding:12px 20px;box-shadow:0 -1px 6px rgba(0,0,0,.02)">
+  <div class="{{ barCls }}" style="position:sticky;bottom:0;z-index:20;background:#fff;border-top:1px solid #EEE;padding:12px 20px;box-shadow:0 -1px 6px rgba(0,0,0,.02)">
     <a href="#" class="nx-btn nx-p" style="height:48px;padding:0 24px;border-radius:12px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box">أنشئ متجرك مجانًا</a>
   </div>
 </div>
@@ -149,7 +153,7 @@ class Component extends DCLogic {
   // Section entrances: each section (not the hero) rises in the first time it reaches the screen,
   // its title blurs in and its cards follow one by one. Web Animations held at frame 0 until seen,
   // so nothing in the markup changes; reduced motion = no entrance.
-  constructor(p) { super(p); this._m = null; this._seen = new WeakSet(); this._io = null; this._t = 0; this._n = 0; }
+  constructor(p) { super(p); this._m = null; this._seen = new WeakSet(); this._io = null; this._t = 0; this._n = 0; this._bn = 0; }
   _all(root, sel, out) {
     if (!root) return out;
     if (root.querySelectorAll) root.querySelectorAll(sel).forEach((e) => out.push(e));
@@ -176,7 +180,19 @@ class Component extends DCLogic {
       this._io.observe(s);
     });
   }
+  _barWatch() {
+    if (this._bio || !this._m || !('IntersectionObserver' in window)) return;
+    const cta = this._m.querySelector('a.nx-btn.nx-p');
+    if (!cta) return;
+    this._bio = new IntersectionObserver((es) => {
+      const e = es[es.length - 1];
+      const on = !e.isIntersecting && e.boundingClientRect.top < 0;
+      if (on !== !!(this.state || {}).bar) this.setState({ bar: on });
+    }, { threshold: 0 });
+    this._bio.observe(cta);
+  }
   componentDidMount() {
+    this._bt = setInterval(() => { this._barWatch(); if (this._bio || ++this._bn > 40) clearInterval(this._bt); }, 150);
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this._io = new IntersectionObserver((es) => {
@@ -190,8 +206,8 @@ class Component extends DCLogic {
     // sections arrive as their imports load: look again a few times
     this._t = setInterval(() => { this._scan(); if (++this._n > 20) clearInterval(this._t); }, 250);
   }
-  componentWillUnmount() { clearInterval(this._t); if (this._io) this._io.disconnect(); }
-  renderVals() { return { mainRef: (el) => { this._m = el; } }; }
+  componentWillUnmount() { clearInterval(this._t); clearInterval(this._bt); if (this._io) this._io.disconnect(); if (this._bio) this._bio.disconnect(); }
+  renderVals() { return { mainRef: (el) => { this._m = el; }, barCls: 'nx-safe-bottom mb-bar' + ((this.state || {}).bar ? '' : ' off') }; }
 }
 </script>
 </body>
