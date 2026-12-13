@@ -84,7 +84,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .nx-skip:focus{clip-path:none;width:auto;height:auto;overflow:visible}
 
 /* horizontal scrollers on mobile */
-.nx-scroller{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}.nx-scroller{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
 .nx-scroller::-webkit-scrollbar{display:none}
 .nx-scroller>*{scroll-snap-align:start}
 
