@@ -88,8 +88,8 @@ p,li,dd{text-wrap:pretty}
 /* focus: one ring everywhere; mint on dark surfaces */
 a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid #004956;outline-offset:2px}
 .nx-on-dark a:focus-visible,.nx-on-dark button:focus-visible,.nx-inv:focus-visible{outline-color:#A4FFE5}
-.nx-skip{position:absolute;top:8px;right:8px;z-index:100;transform:translateY(-200%);background:#A4FFE5;color:#004956!important;padding:8px 16px;border-radius:12px;font:500 14px/24px "Salla Ping",sans-serif}
-.nx-skip:focus{transform:none}
+.nx-skip{position:absolute;top:8px;right:8px;z-index:100;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;background:#A4FFE5;color:#004956!important;padding:8px 16px;border-radius:12px;font:500 14px/24px "Salla Ping",sans-serif}
+.nx-skip:focus{clip-path:none;width:auto;height:auto;overflow:visible}
 
 /* horizontal scrollers on mobile */
 .nx-scroller{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
