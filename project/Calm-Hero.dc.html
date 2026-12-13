@@ -310,11 +310,12 @@ class Component extends DCLogic {
       const ph = (this.state || {}).ph || 0;
       Array.from(box.children).forEach((d, i) => {
         const f = d.firstElementChild; if (!f || !f.animate || !f.getAnimations) return;
-        let cur = 0;
-        if (i === ph && !fresh) { try { cur = new DOMMatrix(getComputedStyle(f).transform).a || 0; } catch (e) {} }
+        // the fill is a full pill that starts as a circle (8px) and grows to the track's width
+        let cur = 8;
+        if (i === ph && !fresh) cur = Math.max(8, f.getBoundingClientRect().width || 8);
         f.getAnimations().forEach((a) => a.cancel());
         if (i !== ph) return;
-        f.animate([{ transform: 'scaleX(' + cur + ')' }, { transform: 'scaleX(1)' }], { duration: Math.max(ms, 200), easing: 'linear', fill: 'forwards' });
+        f.animate([{ width: cur + 'px' }, { width: '100%' }], { duration: Math.max(ms, 200), easing: 'linear', fill: 'forwards' });
       });
     });
   }
@@ -427,7 +428,7 @@ class Component extends DCLogic {
     return {
       toPlans: (e) => this._toPlans(e),
       slides, toast, cd,
-      heroDots: SL.map((_, k) => ({ st: 'display:block;height:8px;border-radius:9999px;overflow:hidden;background:#DDDDDD;transition:width .32s cubic-bezier(.2,.7,.2,1);width:' + (k === ph ? '24px' : '8px'), fs: 'display:block;width:100%;height:100%;border-radius:inherit;background:#004956;transform-origin:right center;transform:scaleX(' + (k === ph && this._rm() ? 1 : 0) + ')' })),
+      heroDots: SL.map((_, k) => ({ st: 'display:block;height:8px;border-radius:9999px;overflow:hidden;background:#DDDDDD;transition:width .32s cubic-bezier(.2,.7,.2,1);width:' + (k === ph ? '24px' : '8px'), fs: 'display:block;height:100%;border-radius:9999px;background:#004956;margin-inline-start:0;width:' + (k === ph ? (this._rm() ? '100%' : '8px') : '0') })),
       dotsRef: ref('dots'),
       toastOuter: 'position:absolute;top:32px;right:-32px;z-index:2;transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.34,1.45,.64,1);' + (s.tq ? 'opacity:1;transform:none' : 'opacity:0;transform:translate(24px,-8px) scale(.94);pointer-events:none'), st0: steps[0], st1: steps[1], st2: steps[2], doneTxt: cd.done,
       wide: !c,
