@@ -177,7 +177,9 @@ body{margin:0}
   </div>
 
   <!-- Mushammir card overlapping the photo's bottom -->
-  <div class="hx hx-card" ref="{{ refCard }}" role="region" aria-label="اقتراح من مشمّر" style="position:relative;z-index:1;margin:-168px 32px 0;background:#fff;border-radius:40px;corner-shape:squircle;padding:20px;box-shadow:0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,60,71,.04),0 10px 28px rgba(0,60,71,.07),0 20px 48px rgba(0,60,71,.05)">
+  <!-- Fixed-height slot: the card is pinned to the slot's bottom, so any growth goes upward over the photo and never pushes the sections below -->
+  <div style="position:relative;z-index:1;margin:-168px 32px 0;height:204px">
+  <div class="hx hx-card" ref="{{ refCard }}" role="region" aria-label="اقتراح من مشمّر" style="position:absolute;left:0;right:0;bottom:0;z-index:1;background:#fff;border-radius:40px;corner-shape:squircle;padding:20px;box-shadow:0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,60,71,.04),0 10px 28px rgba(0,60,71,.07),0 20px 48px rgba(0,60,71,.05)">
     <div aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{live}}</div>
     <div style="display:flex;align-items:center;gap:12px">
       <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="32" height="32" style="display:block;flex:none;width:32px;height:32px">
@@ -258,6 +260,7 @@ body{margin:0}
         </div>
       </sc-if>
     </div>
+  </div>
   </div>
 
   <div style="padding:40px 20px 0">
@@ -348,21 +351,8 @@ class Component extends DCLogic {
     this._prog(11100, true);
   }
   componentWillUnmount() { this._clear(); if (this._ro) { this._ro.disconnect(); this._ro = null; } }
-  // Mobile: the card's bottom edge is anchored. Any change in the card's height (steps, done row, a different suggestion)
-  // is absorbed by its top margin, so it grows or shrinks upward over the photo and the content below never moves.
-  _areaRef = (el) => {
-    if (el && el === this._roEl) return;
-    this._roEl = el;
-    if (this._ro) { this._ro.disconnect(); this._ro = null; }
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    const card = el.closest('.hx-card'); if (!card) return;
-    let base = 0, w = 0;
-    const fit = () => {
-      const h = card.offsetHeight, cw = card.offsetWidth;
-      if (!h) return;
-      if (!base || cw !== w) { base = h - el.offsetHeight; w = cw; }
-      card.style.marginTop = (-168 - (h - base)) + 'px';
-    };
+  _areaRef = () => {};
+
     this._ro = new ResizeObserver(fit); this._ro.observe(card); fit();
   };
 
