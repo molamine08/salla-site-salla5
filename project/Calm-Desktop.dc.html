@@ -135,7 +135,7 @@ input::placeholder{color:rgba(0,60,71,.64)}
   </main>
 
   <!-- Calm-Footer provides the <footer> landmark -->
-  <div style="position:sticky;bottom:0;z-index:0;margin-top:-56px;padding-top:56px;background:#FCFCFC"><div ref="{{ footRef }}" style="transform-origin:50% 100%;will-change:transform"><dc-import name="Calm-Footer" compact="{{ false }}" hint-size="100%,480px"></dc-import></div></div>
+  <div style="position:sticky;bottom:0;z-index:0;margin-top:-56px;padding-top:56px;background:#FCFCFC"><div ref="{{ footRef }}" style="will-change:transform"><dc-import name="Calm-Footer" compact="{{ false }}" hint-size="100%,480px"></dc-import></div></div>
 
 </div>
 </x-dc>
@@ -183,21 +183,11 @@ class Component extends DCLogic {
     };
     let sc = find(), cur = sc.scrollTop, vel = 0, raf = 0;
     const max = () => sc.scrollHeight - sc.clientHeight;
-    // rubber band at the end of the page: scrolling past the end lifts the page a little more off the footer,
-    // and it springs back once the wheel lets go
-    let ov = 0, ovv = 0, ovRaf = 0, lastW = 0;
-    const setOv = () => { if (this._m) this._m.style.transform = ov > 0.05 ? 'translateY(' + (-ov).toFixed(2) + 'px)' : ''; };
-    const ovStep = () => {
-      if (performance.now() - lastW > 110) { ovv = (ovv + (0 - ov) * 0.14) * 0.7; ov += ovv; if (ov < 0) { ov = 0; ovv = 0; } }
-      setOv();
-      ovRaf = (ov < 0.05 && Math.abs(ovv) < 0.05 && performance.now() - lastW > 110) ? 0 : requestAnimationFrame(ovStep);
-    };
-    const pull = (d) => { ov = Math.max(0, Math.min(140, ov + d * (1 - ov / 160) * 0.35)); lastW = performance.now(); setOv(); if (!ovRaf) ovRaf = requestAnimationFrame(ovStep); };
     // momentum: each wheel tick adds speed, and the page keeps gliding after the wheel stops, slowing down like it has weight
     const step = () => {
       cur += vel; vel *= 0.95;
       const m = max();
-      if (cur <= 0 || cur >= m) { if (cur >= m && vel > 0) pull(vel * 3); cur = Math.max(0, Math.min(m, cur)); vel = 0; }
+      if (cur <= 0 || cur >= m) { cur = Math.max(0, Math.min(m, cur)); vel = 0; }
       sc.scrollTo({ top: cur, behavior: 'instant' });
       raf = Math.abs(vel) < 0.1 ? 0 : requestAnimationFrame(step);
     };
@@ -214,39 +204,33 @@ class Component extends DCLogic {
       e.preventDefault();
       if (!raf) { sc = find(); cur = sc.scrollTop; vel = 0; }
       const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? sc.clientHeight : 1);
-      if ((d > 0 && sc.scrollTop >= max() - 1) || (d < 0 && ov > 0.5)) { pull(d); return; }
       vel += d * 0.08;
       if (!raf) raf = requestAnimationFrame(step);
     };
     window.addEventListener('wheel', onWheel, { passive: false });
-    this._unSmooth = () => { window.removeEventListener('wheel', onWheel); cancelAnimationFrame(raf); cancelAnimationFrame(ovRaf); };
+    this._unSmooth = () => { window.removeEventListener('wheel', onWheel); cancelAnimationFrame(raf); };
   }
-  // Footer reveal with give: as the page lifts off the pinned footer, the footer rises into place on a spring,
-  // lagging a little and settling with a slight overshoot. Reduced motion = static.
+  // Footer reveal, slowed: the footer is pinned behind the page, and while the page lifts off it the footer
+  // also rises from 45% of its height below, so it uncovers at a calmer pace. Tied to scroll, no spring.
   _foot() {
     if (!this._f || !this._m) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let y = 0, v = 0, sc = 0, sv = 0, raf = 0, tY = 0, tS = 0;
-    const target = () => {
+    let raf = 0;
+    const set = () => {
+      raf = 0;
       const vh = window.innerHeight || 800, fh = this._f.offsetHeight || 480;
       const p = Math.max(0, Math.min(1, (vh - this._m.getBoundingClientRect().bottom) / fh));
-      tY = (1 - p) * 96; tS = (1 - p) * 0.05;
+      this._f.style.transform = p >= 1 ? '' : 'translateY(' + ((1 - p) * fh * 0.45).toFixed(1) + 'px)';
     };
-    const step = () => {
-      target();
-      v = (v + (tY - y) * 0.09) * 0.78; y += v;
-      sv = (sv + (tS - sc) * 0.09) * 0.78; sc += sv;
-      this._f.style.transform = 'translateY(' + y.toFixed(2) + 'px) scale(' + (1 - sc).toFixed(4) + ')';
-      raf = (Math.abs(v) + Math.abs(tY - y) < 0.05 && Math.abs(sv) + Math.abs(tS - sc) < 0.0005) ? 0 : requestAnimationFrame(step);
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
-    target(); y = tY; sc = tS; this._f.style.transform = 'translateY(' + y + 'px) scale(' + (1 - sc) + ')';
+    const kick = () => { if (!raf) raf = requestAnimationFrame(set); };
+    set();
     document.addEventListener('scroll', kick, { capture: true, passive: true });
     window.addEventListener('resize', kick);
     this._unFoot = () => { document.removeEventListener('scroll', kick, { capture: true }); window.removeEventListener('resize', kick); cancelAnimationFrame(raf); };
   }
   componentDidMount() {
     setTimeout(() => this._smooth(), 300);
+    setTimeout(() => this._foot(), 300);
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this._io = new IntersectionObserver((es) => {

@@ -125,7 +125,7 @@ input::placeholder{color:rgba(0,60,71,.64)}
     <dc-import name="Calm-Nav" compact="{{ true }}" hint-size="100%,64px"></dc-import>
   </div>
 
-  <main id="main" ref="{{ mainRef }}">
+  <main id="main" ref="{{ mainRef }}" style="position:relative;z-index:1;background:#fff;border-radius:0 0 32px 32px;corner-shape:squircle;overflow:clip;box-shadow:0 12px 24px -18px rgba(0,40,48,.07)">
     <dc-import name="Calm-Hero" compact="{{ true }}" hint-size="100%,1080px"></dc-import>
     <dc-import name="Calm-Proof" compact="{{ true }}" hint-size="100%,560px"></dc-import>
     <dc-import name="Calm-Mushammir" compact="{{ true }}" hint-size="100%,1000px"></dc-import>
@@ -139,12 +139,15 @@ input::placeholder{color:rgba(0,60,71,.64)}
   </main>
 
   <!-- Calm-Footer provides the <footer> landmark -->
-  <dc-import name="Calm-Footer" compact="{{ true }}" hint-size="100%,720px"></dc-import>
+  <div ref="{{ footRef }}" style="position:relative;z-index:0;margin-top:-32px;padding-top:32px;background:#FCFCFC;will-change:transform"><dc-import name="Calm-Footer" compact="{{ true }}" hint-size="100%,720px"></dc-import></div>
 
   <!-- Mobile-only create-store bar. It is position:sticky and stays in flow at the very end of the page,
        so its own 72px box is the spacer: the footer is never hidden behind it. -->
   <div class="{{ barCls }}" style="position:sticky;bottom:0;z-index:20;background:#fff;border-top:1px solid #EEE;padding:12px 20px;box-shadow:0 -1px 6px rgba(0,0,0,.02)">
-    <a href="#" class="nx-btn nx-p" style="height:48px;padding:0 24px;border-radius:12px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box">أنشئ متجرك مجانًا</a>
+    <div style="display:flex;gap:8px">
+      <a href="#" class="nx-btn nx-p" style="flex:1;min-width:0;height:48px;padding:0 16px;border-radius:12px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap">أنشئ متجرك</a>
+      <a href="#calm-plans" onClick="{{ toPlans }}" class="nx-btn nx-s" style="flex:1;min-width:0;height:48px;padding:0 16px;border-radius:12px;background:#F4F4F4;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap">عرض الباقات</a>
+    </div>
   </div>
 </div>
 </x-dc>
@@ -198,7 +201,26 @@ class Component extends DCLogic {
     }, { threshold: 0 });
     this._bio.observe(hero); this._bio.observe(last);
   }
+  // Footer reveal (phone): the page sits above the footer, and the footer trails behind it while it scrolls in,
+  // so the page seems to lift off it. Tied to scroll; reduced motion = static.
+  _foot() {
+    if (!this._f || !this._m) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const set = () => {
+      raf = 0;
+      const vh = window.innerHeight || 800, span = Math.min(this._f.offsetHeight || 600, vh);
+      const p = Math.max(0, Math.min(1, (vh - this._m.getBoundingClientRect().bottom) / span));
+      this._f.style.transform = p >= 1 ? '' : 'translateY(' + (-(1 - p) * span * 0.45).toFixed(1) + 'px)';
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(set); };
+    set();
+    document.addEventListener('scroll', kick, { capture: true, passive: true });
+    window.addEventListener('resize', kick);
+    this._unFoot = () => { document.removeEventListener('scroll', kick, { capture: true }); window.removeEventListener('resize', kick); cancelAnimationFrame(raf); };
+  }
   componentDidMount() {
+    setTimeout(() => this._foot(), 300);
     this._bt = setInterval(() => { this._barWatch(); if (this._bio || ++this._bn > 40) clearInterval(this._bt); }, 150);
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -213,8 +235,19 @@ class Component extends DCLogic {
     // sections arrive as their imports load: look again a few times
     this._t = setInterval(() => { this._scan(); if (++this._n > 20) clearInterval(this._t); }, 250);
   }
-  componentWillUnmount() { clearInterval(this._t); clearInterval(this._bt); if (this._io) this._io.disconnect(); if (this._bio) this._bio.disconnect(); }
-  renderVals() { return { mainRef: (el) => { this._m = el; }, barCls: 'nx-safe-bottom mb-bar' + ((this.state || {}).bar ? '' : ' off') }; }
+  componentWillUnmount() { if (this._unFoot) this._unFoot(); clearInterval(this._t); clearInterval(this._bt); if (this._io) this._io.disconnect(); if (this._bio) this._bio.disconnect(); }
+  _toPlans(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const find = (root) => {
+      if (!root || !root.querySelector) return null;
+      const hit = root.querySelector('#calm-plans'); if (hit) return hit;
+      for (const el of root.querySelectorAll('*')) { if (el.shadowRoot) { const f = find(el.shadowRoot); if (f) return f; } }
+      return null;
+    };
+    const t = find(this._m) || find(document);
+    if (t) t.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+  renderVals() { return { toPlans: (e) => this._toPlans(e), footRef: (el) => { this._f = el; }, mainRef: (el) => { this._m = el; }, barCls: 'nx-safe-bottom mb-bar' + ((this.state || {}).bar ? '' : ' off') }; }
 }
 </script>
 </body>

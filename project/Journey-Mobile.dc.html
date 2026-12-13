@@ -120,7 +120,7 @@ html{scroll-behavior:auto}
     <dc-import name="Journey-Nav" compact="{{ true }}" hint-size="100%,65px"></dc-import>
   </div>
 
-  <main id="main" ref="{{ mainRef }}">
+  <main id="main" ref="{{ mainRef }}" style="position:relative;z-index:1;background:#fff;border-radius:0 0 32px 32px;corner-shape:squircle;overflow:clip;box-shadow:0 12px 24px -18px rgba(0,40,48,.07)">
     <dc-import name="Journey-Hero" compact="{{ true }}" hint-size="100%,1480px"></dc-import>
     <dc-import name="Journey-Proof" compact="{{ true }}" hint-size="100%,800px"></dc-import>
     <!-- The three stages read as one vertical timeline -->
@@ -131,7 +131,7 @@ html{scroll-behavior:auto}
     <dc-import name="Journey-FinalCta" compact="{{ true }}" hint-size="100%,500px"></dc-import>
   </main>
 
-  <dc-import name="Journey-Footer" compact="{{ true }}" hint-size="100%,1120px"></dc-import>
+  <div ref="{{ footRef }}" style="position:relative;z-index:0;margin-top:-32px;padding-top:32px;background:#FCFCFC;will-change:transform"><dc-import name="Journey-Footer" compact="{{ true }}" hint-size="100%,1120px"></dc-import></div>
 
   <!-- Mobile-only sticky create-store bar. It is the last in-flow element, so at the end of the page
        it rests below the footer and reserves its own height (acts as its own spacer). -->
@@ -173,7 +173,26 @@ class Component extends DCLogic {
       this._io.observe(s);
     });
   }
+  // Footer reveal (phone): the page sits above the footer, and the footer trails behind it while it scrolls in,
+  // so the page seems to lift off it. Tied to scroll; reduced motion = static.
+  _foot() {
+    if (!this._f || !this._m) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const set = () => {
+      raf = 0;
+      const vh = window.innerHeight || 800, span = Math.min(this._f.offsetHeight || 600, vh);
+      const p = Math.max(0, Math.min(1, (vh - this._m.getBoundingClientRect().bottom) / span));
+      this._f.style.transform = p >= 1 ? '' : 'translateY(' + (-(1 - p) * span * 0.45).toFixed(1) + 'px)';
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(set); };
+    set();
+    document.addEventListener('scroll', kick, { capture: true, passive: true });
+    window.addEventListener('resize', kick);
+    this._unFoot = () => { document.removeEventListener('scroll', kick, { capture: true }); window.removeEventListener('resize', kick); cancelAnimationFrame(raf); };
+  }
   componentDidMount() {
+    setTimeout(() => this._foot(), 300);
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this._io = new IntersectionObserver((es) => {
@@ -187,7 +206,7 @@ class Component extends DCLogic {
     // sections arrive as their imports load: look again a few times
     this._t = setInterval(() => { this._scan(); if (++this._n > 20) clearInterval(this._t); }, 250);
   }
-  componentWillUnmount() { clearInterval(this._t); if (this._io) this._io.disconnect(); }
+  componentWillUnmount() { if (this._unFoot) this._unFoot(); clearInterval(this._t); if (this._io) this._io.disconnect(); }
   renderVals() { return { mainRef: (el) => { this._m = el; } }; }
 }
 </script>
