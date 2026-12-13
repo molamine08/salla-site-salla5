@@ -19,6 +19,9 @@ body{margin:0}
 @keyframes jyBar0{from{transform:scaleX(0)}to{transform:none}}
 @keyframes jyBar1{from{transform:scaleX(0)}to{transform:none}}
 @keyframes jyBar2{from{transform:scaleX(0)}to{transform:none}}
+@keyframes jyD0{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes jyD1{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes jyD2{from{transform:translateY(-100%)}to{transform:none}}
 @keyframes jyT0{from{opacity:0;transform:translateY(28px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @keyframes jyL0{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
 @keyframes jyP0{from{transform:scale(1.35) rotate(4deg);filter:blur(10px) saturate(.4)}to{transform:none;filter:none}}
@@ -102,7 +105,7 @@ body{margin:0}
               </sc-for>
             </ul>
             </div>
-            <div style="{{mush}}">
+            <div class="jy-a" style="{{a.mushSt}}">
               <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async" style="display:block;width:24px;height:24px;flex:none">
               <p style="margin:0;display:grid;color:#003C47"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{a.mush}}</span><span aria-hidden="true" style="grid-area:1/1;visibility:hidden">{{a.mush}}</span><span aria-hidden="true" style="grid-area:1/1">{{a.typed}}<sc-if value="{{a.caret}}" hint-placeholder-val="{{ false }}"><span class="jy-caret"></span></sc-if><sc-if value="{{a.dots}}" hint-placeholder-val="{{ false }}"><span class="jy-dots"><i></i><i></i><i></i></span></sc-if></span></p>
             </div>
@@ -151,7 +154,7 @@ body{margin:0}
                 </sc-for>
               </ul>
               </div>
-              <div style="{{mush}}">
+              <div class="jy-a" style="{{a.mushSt}}">
                 <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async" style="display:block;width:24px;height:24px;flex:none">
                 <p style="margin:0;display:grid;color:#003C47"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{a.mush}}</span><span aria-hidden="true" style="grid-area:1/1;visibility:hidden">{{a.mush}}</span><span aria-hidden="true" style="grid-area:1/1">{{a.typed}}<sc-if value="{{a.caret}}" hint-placeholder-val="{{ false }}"><span class="jy-caret"></span></sc-if><sc-if value="{{a.dots}}" hint-placeholder-val="{{ false }}"><span class="jy-dots"><i></i><i></i><i></i></span></sc-if></span></p>
               </div>
@@ -334,7 +337,7 @@ class Component extends DCLogic {
     const H3 = c ? 'margin:0;font-size:22px;line-height:32px;font-weight:700;color:#003C47' : 'margin:0;font-size:28px;line-height:36px;font-weight:700;color:#003C47';
     const LEAD = c ? 'margin:8px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)' : 'margin:8px 0 0;max-width:46ch;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)';
     const PT = 'display:flex;gap:12px;align-items:' + (c ? 'center' : 'flex-start');
-    const UI = (c ? 'position:relative;z-index:1;margin:-40px 8px 0;' : 'position:absolute;left:-40px;bottom:0;width:380px;') + 'background:#F6F6F6;border-radius:' + (c ? 24 : 32) + 'px;corner-shape:squircle;box-shadow:0 8px 24px rgba(0,60,71,.08)';
+    const UI = (c ? 'position:relative;z-index:1;margin:-40px 8px 0;' : 'position:absolute;left:-40px;bottom:0;width:380px;') + 'border-radius:' + (c ? 24 : 32) + 'px;corner-shape:squircle';
     const LINK = 'margin-top:' + (c ? '20px' : '24px') + ';height:44px;padding:0 ' + (c ? 16 : 20) + 'px;border-radius:' + (c ? 12 : 14) + 'px;background:#F4F4F4;color:#004956;font-size:14px;font-weight:500;line-height:1;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-sizing:border-box';
     const mk = (cur, tt) => { const a = data[cur]; return {
       tabId: 'calm-jy-tab-' + cur,
@@ -346,15 +349,16 @@ class Component extends DCLogic {
       s3: LEAD + ';animation:jyT' + cur + ' .8s ' + easeOut + ' 140ms both',
       points: a.points.map((pt, k) => ({ t: pt.t, d: pt.d, hasD: !!pt.d, logos: pt.logos || [], hasLogos: !!pt.logos, style: PT + ';animation:jyL' + cur + ' .7s ' + easeOut + ' ' + (240 + k * 90) + 'ms both' })),
       uiStyle: UI + ';animation:jyC' + cur + ' .9s ' + spring + ' 280ms both',
+      mushSt: 'position:relative;z-index:0;display:flex;gap:12px;align-items:flex-start;margin-top:-' + (c ? 24 : 32) + 'px;padding:' + ((c ? 24 : 32) + 14) + 'px ' + (c ? '16px' : '20px') + ' 16px;background:#F6F6F6;border-radius:0 0 ' + (c ? 24 : 32) + 'px ' + (c ? 24 : 32) + 'px;corner-shape:squircle;box-shadow:0 8px 24px rgba(0,60,71,.08);animation:jyD' + cur + ' .8s cubic-bezier(.22,1,.36,1) 900ms both',
       photo: a.photo, photoAlt: a.photoAlt, place: a.place,
       wrapSt: PW + ';animation:' + (c ? 'jyWc' : 'jyW') + cur + ' 1.2s cubic-bezier(.22,1.15,.36,1) both',
       photoStyle: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + a.pos + ';animation:jyP' + cur + ' 1.3s cubic-bezier(.16,1,.3,1) both',
       uiLabel: a.uiLabel, uiTitle: a.uiTitle, uiTag: a.uiTag, mush: a.mush,
       ...(() => {   // Mushammir types its line like a reply: dots, then letters, caret while typing
         const full = Array.from(a.mush), ms = tt * this.DUR;
-        const T0 = 1100, CH = 32;
+        const T0 = 1900, CH = 32;
         const n = this._rm() ? full.length : Math.max(0, Math.min(full.length, Math.floor((ms - T0) / CH)));
-        return { typed: full.slice(0, n).join(''), dots: !this._rm() && ms >= 500 && ms < T0, caret: !this._rm() && ms >= T0 && n < full.length };
+        return { typed: full.slice(0, n).join(''), dots: !this._rm() && ms >= 1450 && ms < T0, caret: !this._rm() && ms >= T0 && n < full.length };
       })(),
       rows: a.rows.map((r, i) => {
         const last = i === a.rows.length - 1;
@@ -409,7 +413,7 @@ class Component extends DCLogic {
                    : 'position:absolute;top:0;right:0;width:64%;height:88%;border-radius:48px;corner-shape:squircle;overflow:hidden;isolation:isolate',
       cap: 'position:absolute;right:16px;' + (c ? 'top:16px' : 'bottom:16px') + ';display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;box-sizing:border-box;border-radius:9999px;background:#fff;color:rgba(0,60,71,.88);font-size:14px;line-height:20px;font-weight:500',
       ui: (c ? 'position:relative;z-index:1;margin:-40px 8px 0;' : 'position:absolute;left:-40px;bottom:0;width:380px;') + 'background:#F6F6F6;border-radius:' + (c ? 24 : 32) + 'px;corner-shape:squircle;box-shadow:0 8px 24px rgba(0,60,71,.08)',
-      uiIn: 'background:#fff;border-radius:inherit;corner-shape:squircle;overflow:hidden;box-shadow:0 0 0 1px #EEE,0 1px 4px rgba(0,0,0,.03)',
+      uiIn: 'position:relative;z-index:1;background:#fff;border-radius:inherit;corner-shape:squircle;overflow:hidden;box-shadow:0 0 0 1px #EEE,0 8px 24px rgba(0,60,71,.08)',
       uiHead: 'display:flex;align-items:center;gap:8px;padding:16px ' + (c ? '16px' : '20px') + ';border-bottom:1px solid #F4F4F4',
       tagInfo: tag + 'margin-inline-start:auto;background:#ECF3FE;color:#204374',
       tagHead: tag + 'margin-inline-start:auto;background:#F4F4F4;color:rgba(0,60,71,.72)',
