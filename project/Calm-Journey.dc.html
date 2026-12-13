@@ -13,6 +13,8 @@
 @font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
 @font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
 body{margin:0}
+/* until the section is revealed its stage animations wait at their first frame */
+.jy-hold *{animation-play-state:paused!important}
 /* stage change: three identical copies of each keyframe so the name changes with the stage and the animation restarts */
 @keyframes jyBar0{from{transform:scaleX(0)}to{transform:none}}
 @keyframes jyBar1{from{transform:scaleX(0)}to{transform:none}}
@@ -48,7 +50,7 @@ body{margin:0}
 <div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
 
 <!-- Merchant journey in ONE section. The stages play on a timer (strips under the title fill up, then the next stage); a strip is a tab you can tap. Pauses off screen and for reduced motion. -->
-<section id="calm-journey" aria-labelledby="calm-jy-title" ref="{{ secRef }}" style="{{sec}}">
+<section id="calm-journey" data-reveal="self" class="{{holdCls}}" aria-labelledby="calm-jy-title" ref="{{ secRef }}" style="{{sec}}">
   <div style="{{inner}}">
     <div style="{{grid}}">
 
@@ -125,7 +127,7 @@ body{margin:0}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { stage: 0, t: 0 };
+    this.state = { stage: 0, t: 0, shown: false };
     this.DUR = 7000;            // ms per stage
     this.TICK = 50;
     this._el = null; this._timer = 0; this._seen = true; this._hover = false; this._io = null;
@@ -138,9 +140,19 @@ class Component extends DCLogic {
     if ('IntersectionObserver' in window && this._el) {
       this._io = new IntersectionObserver((es) => { this._seen = es[0].isIntersecting; }, { threshold: 0 });
       this._io.observe(this._el);
+      // reveal: the section stays hidden until about 80% of it is on screen (or as much as the screen can hold), then it plays in
+      const th = []; for (let i = 0; i <= 20; i++) th.push(i / 20);
+      this._rv = new IntersectionObserver((es) => {
+        const e = es[0]; if (this.state.shown) return;
+        const h = e.boundingClientRect.height || 1, vh = (e.rootBounds && e.rootBounds.height) || window.innerHeight || 800;
+        const need = Math.min(0.8, (vh * 0.85) / h);
+        if (e.intersectionRatio >= need - 0.001) { this.setState({ shown: true, stage: 0, t: 0 }); this._rv.disconnect(); }
+      }, { threshold: th });
+      this._rv.observe(this._el);
     } else { this._seen = true; }
+    if (this._rm() || !('IntersectionObserver' in window)) this.setState({ shown: true });
     this._timer = setInterval(() => {
-      if (!this._seen || this._rm() || document.hidden) return;
+      if (!this._seen || !this.state.shown || this._rm() || document.hidden) return;
       const t = this.state.t + this.TICK / this.DUR;
       if (t >= 1) this.setState({ stage: (this.state.stage + 1) % 3, t: 0 });
       else this.setState({ t });
@@ -149,6 +161,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     clearInterval(this._timer);
     if (this._io) this._io.disconnect();
+    if (this._rv) this._rv.disconnect();
   }
   _compact() { return this.props.compact ?? false; }
   _go(i) { this.setState({ stage: i, t: 0 }); }
@@ -298,7 +311,8 @@ class Component extends DCLogic {
       stages, active,
       hoverOn: this.hoverOn, hoverOff: this.hoverOff,
       sec: c ? 'position:relative;padding:64px 0' : 'position:relative;padding:64px 0',
-      inner: c ? 'padding:0 20px' : 'width:100%;max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box',
+      holdCls: this.state.shown ? '' : 'jy-hold',
+      inner: (c ? 'padding:0 20px' : 'width:100%;max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box') + (this.state.shown ? ';opacity:1;transform:none;filter:none;transition:opacity .9s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1),filter .9s cubic-bezier(.16,1,.3,1)' : ';opacity:0;transform:translateY(56px);filter:blur(8px)'),
       grid: c ? 'display:flex;flex-direction:column' : 'display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center',
       h2: c ? 'margin:0;font-size:28px;line-height:36px;font-weight:700;color:#003C47' : 'margin:0;font-size:36px;line-height:44px;font-weight:700;color:#003C47;white-space:nowrap',
       strips: 'display:flex;gap:' + (c ? 12 : 16) + 'px;margin-top:' + (c ? 16 : 24) + 'px;max-width:' + (c ? '100%' : '360px'),

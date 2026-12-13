@@ -164,6 +164,7 @@ class Component extends DCLogic {
       if (this._seen.has(s)) return;
       const l = s.getAttribute('aria-labelledby') || '';
       if (/hero/.test(l)) { this._seen.add(s); return; }
+      if (s.getAttribute('data-reveal') === 'self') { this._seen.add(s); return; }   // the section runs its own reveal
       this._seen.add(s);
       if (s.getBoundingClientRect().top < vh * 0.9) return;   // already on screen: leave it as is
       const E = 'cubic-bezier(.16,1,.3,1)';
