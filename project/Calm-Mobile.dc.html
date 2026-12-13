@@ -121,7 +121,7 @@ input::placeholder{color:rgba(0,60,71,.64)}
   <a class="nx-skip" href="#main">تخطَّ إلى المحتوى</a>
 
   <!-- Sticky header: the wrapper sticks; Calm-Nav provides the <header> landmark -->
-  <div style="position:sticky;top:0;z-index:20">
+  <div ref="{{ navRef }}" style="position:sticky;top:0;z-index:20;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform">
     <dc-import name="Calm-Nav" compact="{{ true }}" hint-size="100%,64px"></dc-import>
   </div>
 
@@ -219,7 +219,25 @@ class Component extends DCLogic {
     window.addEventListener('resize', kick);
     this._unFoot = () => { document.removeEventListener('scroll', kick, { capture: true }); window.removeEventListener('resize', kick); cancelAnimationFrame(raf); };
   }
+  // Header hides while scrolling down and glides back as soon as you scroll up (always shown near the top).
+  _navAuto() {
+    if (!this._nv || !this._m) return;
+    let last = -this._m.getBoundingClientRect().top, hid = false, raf = 0;
+    const set = (h) => { if (h === hid) return; hid = h; this._nv.style.transform = h ? 'translateY(-110%)' : ''; };
+    const tick = () => {
+      raf = 0;
+      const y = -this._m.getBoundingClientRect().top, d = y - last;
+      if (y < 120) set(false);
+      else if (d > 6) set(true);
+      else if (d < -6) set(false);
+      if (Math.abs(d) > 6 || y < 120) last = y;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    document.addEventListener('scroll', kick, { capture: true, passive: true });
+    this._unNav = () => { document.removeEventListener('scroll', kick, { capture: true }); cancelAnimationFrame(raf); };
+  }
   componentDidMount() {
+    setTimeout(() => this._navAuto(), 300);
     setTimeout(() => this._foot(), 300);
     this._bt = setInterval(() => { this._barWatch(); if (this._bio || ++this._bn > 40) clearInterval(this._bt); }, 150);
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
@@ -235,7 +253,7 @@ class Component extends DCLogic {
     // sections arrive as their imports load: look again a few times
     this._t = setInterval(() => { this._scan(); if (++this._n > 20) clearInterval(this._t); }, 250);
   }
-  componentWillUnmount() { if (this._unFoot) this._unFoot(); clearInterval(this._t); clearInterval(this._bt); if (this._io) this._io.disconnect(); if (this._bio) this._bio.disconnect(); }
+  componentWillUnmount() { if (this._unNav) this._unNav(); if (this._unFoot) this._unFoot(); clearInterval(this._t); clearInterval(this._bt); if (this._io) this._io.disconnect(); if (this._bio) this._bio.disconnect(); }
   _toPlans(e) {
     if (e && e.preventDefault) e.preventDefault();
     const find = (root) => {
@@ -247,7 +265,7 @@ class Component extends DCLogic {
     const t = find(this._m) || find(document);
     if (t) t.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
-  renderVals() { return { toPlans: (e) => this._toPlans(e), footRef: (el) => { this._f = el; }, mainRef: (el) => { this._m = el; }, barCls: 'nx-safe-bottom mb-bar' + ((this.state || {}).bar ? '' : ' off') }; }
+  renderVals() { return { navRef: (el) => { this._nv = el; }, toPlans: (e) => this._toPlans(e), footRef: (el) => { this._f = el; }, mainRef: (el) => { this._m = el; }, barCls: 'nx-safe-bottom mb-bar' + ((this.state || {}).bar ? '' : ' off') }; }
 }
 </script>
 </body>

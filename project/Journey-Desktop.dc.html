@@ -116,7 +116,7 @@ html{scroll-behavior:auto}
   <a class="nx-skip" href="#main">تخطَّ إلى المحتوى</a>
 
   <!-- Sticky header: the wrapper sticks; the Nav section owns the <header> landmark -->
-  <div style="position:sticky;top:0;z-index:20">
+  <div ref="{{ navRef }}" style="position:sticky;top:0;z-index:20;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform">
     <dc-import name="Journey-Nav" compact="{{ false }}" hint-size="100%,73px"></dc-import>
   </div>
 
@@ -224,7 +224,25 @@ class Component extends DCLogic {
     window.addEventListener('resize', kick);
     this._unFoot = () => { document.removeEventListener('scroll', kick, { capture: true }); window.removeEventListener('resize', kick); cancelAnimationFrame(raf); };
   }
+  // Header hides while scrolling down and glides back as soon as you scroll up (always shown near the top).
+  _navAuto() {
+    if (!this._nv || !this._m) return;
+    let last = -this._m.getBoundingClientRect().top, hid = false, raf = 0;
+    const set = (h) => { if (h === hid) return; hid = h; this._nv.style.transform = h ? 'translateY(-110%)' : ''; };
+    const tick = () => {
+      raf = 0;
+      const y = -this._m.getBoundingClientRect().top, d = y - last;
+      if (y < 120) set(false);
+      else if (d > 6) set(true);
+      else if (d < -6) set(false);
+      if (Math.abs(d) > 6 || y < 120) last = y;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    document.addEventListener('scroll', kick, { capture: true, passive: true });
+    this._unNav = () => { document.removeEventListener('scroll', kick, { capture: true }); cancelAnimationFrame(raf); };
+  }
   componentDidMount() {
+    setTimeout(() => this._navAuto(), 300);
     setTimeout(() => this._smooth(), 300);
     setTimeout(() => this._foot(), 300);
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
@@ -240,8 +258,8 @@ class Component extends DCLogic {
     // sections arrive as their imports load: look again a few times
     this._t = setInterval(() => { this._scan(); if (++this._n > 20) clearInterval(this._t); }, 250);
   }
-  componentWillUnmount() { if (this._unFoot) this._unFoot(); if (this._unSmooth) this._unSmooth(); clearInterval(this._t); if (this._io) this._io.disconnect(); }
-  renderVals() { return { mainRef: (el) => { this._m = el; }, footRef: (el) => { this._f = el; } }; }
+  componentWillUnmount() { if (this._unNav) this._unNav(); if (this._unFoot) this._unFoot(); if (this._unSmooth) this._unSmooth(); clearInterval(this._t); if (this._io) this._io.disconnect(); }
+  renderVals() { return { navRef: (el) => { this._nv = el; }, mainRef: (el) => { this._m = el; }, footRef: (el) => { this._f = el; } }; }
 }
 </script>
 </body>
