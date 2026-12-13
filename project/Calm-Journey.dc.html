@@ -50,8 +50,9 @@ body{margin:0}
 <div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
 
 <!-- Merchant journey in ONE section. The stages play on a timer (strips under the title fill up, then the next stage); a strip is a tab you can tap. Pauses off screen and for reduced motion. -->
-<section id="calm-journey" data-reveal="self" class="{{holdCls}}" aria-labelledby="calm-jy-title" ref="{{ secRef }}" style="{{sec}}">
+<section id="calm-journey" data-reveal="self" class="{{holdCls}}" aria-labelledby="{{ titleId }}" ref="{{ secRef }}" style="{{sec}}">
   <div style="{{inner}}">
+    <sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
     <div style="{{grid}}">
 
       <!-- Text: title, stage strips, active stage -->
@@ -118,6 +119,63 @@ body{margin:0}
       </sc-for>
 
     </div>
+    </sc-if>
+    <sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
+      <h2 id="calm-jy-title-c" style="{{h2}}">سلة ترافقك في كل خطواتك</h2>
+      <!-- mobile: the three stages are separate blocks one under another; each plays in as it reaches the screen -->
+      <sc-for list="{{blocks}}" as="a" hint-placeholder-count="3">
+        <div ref="{{a.ref}}" class="{{a.holdCls}}" style="{{a.blockSt}}">
+        <div style="{{a.bodyStyle}}">
+            <p class="jy-a" style="{{a.s1}}"><span style="{{kick}}">{{a.num}}</span>{{a.kicker}}</p>
+            <h3 class="jy-a" style="{{a.s2}}">{{a.title}}</h3>
+            <p class="jy-a" style="{{a.s3}}">{{a.lead}}</p>
+            <ul style="{{points}}">
+              <sc-for list="{{a.points}}" as="p" hint-placeholder-count="3">
+                <li class="jy-a" style="{{p.style}}">
+                  <span style="{{ico}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>
+                  <span style="min-width:0"><span style="display:block;font-weight:500;color:#003C47">{{p.t}}</span><sc-if value="{{p.hasD}}" hint-placeholder-val="{{ true }}"><span style="{{ptD}}">{{p.d}}</span></sc-if><sc-if value="{{p.hasLogos}}" hint-placeholder-val="{{ false }}"><span style="{{logoRow}}"><sc-for list="{{p.logos}}" as="g" hint-placeholder-count="6"><img src="{{g.src}}" alt="{{g.alt}}" height="20" loading="lazy" decoding="async" style="{{logoImg}}"></sc-for></span></sc-if></span>
+                </li>
+              </sc-for>
+            </ul>
+            <a href="#" class="nx-btn nx-s jy-a" style="{{a.linkSt}}">{{a.cta}}<svg class="nx-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
+          </div>
+        <div style="{{vis}}">
+            <div class="jy-a" style="{{a.wrapSt}}">
+              <img src="{{a.photo}}" alt="{{a.photoAlt}}" width="600" height="800" loading="lazy" decoding="async" class="jy-a" style="{{a.photoStyle}}">
+              <span style="{{cap}}">{{a.place}}</span>
+            </div>
+            <div role="group" aria-label="{{a.uiLabel}}" class="jy-a" style="{{a.uiStyle}}">
+              <div style="{{uiIn}}">
+              <div style="{{uiHead}}">
+                <span style="font-weight:500;color:#003C47">{{a.uiTitle}}</span>
+                <span style="{{tagHead}}">{{a.uiTag}}</span>
+              </div>
+              <ul style="{{rows}}">
+                <sc-for list="{{a.rows}}" as="r" hint-placeholder-count="4">
+                  <li style="{{r.style}}">
+                    <span style="{{r.kSt}}">{{r.k}}</span>
+                    <sc-if value="{{r.isBar}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{barTrack}}"><span class="jy-bar" style="{{r.barFill}}"></span></span></sc-if>
+                    <sc-if value="{{r.isText}}" hint-placeholder-val="{{ true }}"><span style="{{rowMid}}">
+                      <sc-if value="{{r.hasV}}" hint-placeholder-val="{{ true }}"><span style="{{rowV}}">{{r.v}}</span></sc-if>
+                      <sc-if value="{{r.amtMid}}" hint-placeholder-val="{{ false }}"><span class="nx-num" style="{{amtSt}}"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span>{{r.amt}}</span></sc-if>
+                      <sc-for list="{{r.logos}}" as="g" hint-placeholder-count="0"><img src="{{g.src}}" alt="{{g.alt}}" height="20" loading="lazy" decoding="async" style="{{logoImg}}"></sc-for>
+                    </span></sc-if>
+                    <sc-if value="{{r.hasTag}}" hint-placeholder-val="{{ true }}"><span style="{{r.tagStyle}}">{{r.tag}}</span></sc-if>
+                    <sc-if value="{{r.amtEnd}}" hint-placeholder-val="{{ false }}"><span class="nx-num" style="{{amtSt}}"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span>{{r.amt}}</span></sc-if>
+                    <sc-if value="{{r.hasNum}}" hint-placeholder-val="{{ false }}"><span class="nx-num" style="{{r.nSt}}">{{r.n}}</span></sc-if>
+                  </li>
+                </sc-for>
+              </ul>
+              </div>
+              <div style="{{mush}}">
+                <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async" style="display:block;width:24px;height:24px;flex:none">
+                <p style="margin:0;display:grid;color:#003C47"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{a.mush}}</span><span aria-hidden="true" style="grid-area:1/1;visibility:hidden">{{a.mush}}</span><span aria-hidden="true" style="grid-area:1/1">{{a.typed}}<sc-if value="{{a.caret}}" hint-placeholder-val="{{ false }}"><span class="jy-caret"></span></sc-if><sc-if value="{{a.dots}}" hint-placeholder-val="{{ false }}"><span class="jy-dots"><i></i><i></i><i></i></span></sc-if></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </sc-if>
   </div>
 </section>
 
@@ -127,7 +185,8 @@ body{margin:0}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { stage: 0, t: 0, shown: false };
+    this.state = { stage: 0, t: 0, shown: false, seen: [0, 0, 0], now: 0 };
+    this._bEl = [];
     this.DUR = 7000;            // ms per stage
     this.TICK = 50;
     this._el = null; this._timer = 0; this._seen = true; this._hover = false; this._io = null;
@@ -151,7 +210,30 @@ class Component extends DCLogic {
       this._rv.observe(this._el);
     } else { this._seen = true; }
     if (this._rm() || !('IntersectionObserver' in window)) this.setState({ shown: true });
+    if (this._compact()) {
+      // mobile: no tabs or timer; the section is shown and each stage block plays in when about a quarter of it is on screen
+      if (this._rv) this._rv.disconnect();
+      this.setState({ shown: true });
+      const now = Date.now();
+      if (this._rm() || !('IntersectionObserver' in window)) this.setState({ seen: [now - 1e5, now - 1e5, now - 1e5] });
+      else {
+        this._bio = new IntersectionObserver((es) => {
+          es.forEach((e) => {
+            const i = this._bEl.indexOf(e.target);
+            if (i < 0 || this.state.seen[i] || e.intersectionRatio < 0.25) return;
+            const seen = this.state.seen.slice(); seen[i] = Date.now();
+            this.setState({ seen, now: Date.now() }); this._bio.unobserve(e.target);
+          });
+        }, { threshold: [0, 0.25, 0.5] });
+        this._bEl.forEach((el) => el && this._bio.observe(el));
+      }
+    }
     this._timer = setInterval(() => {
+      if (this._compact()) {
+        const now = Date.now();
+        if (this.state.seen.some((v) => v && now - v < this.DUR)) this.setState({ now });
+        return;
+      }
       if (!this._seen || !this.state.shown || this._rm() || document.hidden) return;
       const t = this.state.t + this.TICK / this.DUR;
       if (t >= 1) this.setState({ stage: (this.state.stage + 1) % 3, t: 0 });
@@ -162,6 +244,7 @@ class Component extends DCLogic {
     clearInterval(this._timer);
     if (this._io) this._io.disconnect();
     if (this._rv) this._rv.disconnect();
+    if (this._bio) this._bio.disconnect();
   }
   _compact() { return this.props.compact ?? false; }
   _go(i) { this.setState({ stage: i, t: 0 }); }
@@ -269,13 +352,12 @@ class Component extends DCLogic {
     const PT = 'display:flex;gap:12px;align-items:' + (c ? 'center' : 'flex-start');
     const UI = (c ? 'position:relative;z-index:1;margin:-40px 8px 0;' : 'position:absolute;left:-40px;bottom:0;width:380px;') + 'background:#F6F6F6;border-radius:' + (c ? 24 : 32) + 'px;corner-shape:squircle;box-shadow:0 8px 24px rgba(0,60,71,.08)';
     const LINK = 'margin-top:' + (c ? '20px' : '24px') + ';height:44px;padding:0 ' + (c ? 16 : 20) + 'px;border-radius:' + (c ? 12 : 14) + 'px;background:#F4F4F4;color:#004956;font-size:14px;font-weight:500;line-height:1;display:inline-flex;align-items:center;gap:8px;text-decoration:none;box-sizing:border-box';
-    const a = data[cur];
-    const active = [{
+    const mk = (cur, tt) => { const a = data[cur]; return {
       tabId: 'calm-jy-tab-' + cur,
       num: a.num, kicker: a.kicker, title: a.title, lead: a.lead, cta: a.cta,
       linkSt: LINK + ';animation:jyT' + cur + ' .8s ' + easeOut + ' ' + (300 + a.points.length * 90) + 'ms both',
-      bodyStyle: BODY,
-      s1: 'display:inline-flex;align-items:center;font-weight:500;color:#004956;animation:jyT' + cur + ' .7s ' + easeOut + ' both',
+      bodyStyle: c ? 'margin:0' : BODY,
+      s1: 'margin:0 0 8px;display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;color:#004956;animation:jyT' + cur + ' .7s ' + easeOut + ' both',
       s2: H3 + ';animation:jyT' + cur + ' .8s ' + easeOut + ' 70ms both',
       s3: LEAD + ';animation:jyT' + cur + ' .8s ' + easeOut + ' 140ms both',
       points: a.points.map((pt, k) => ({ t: pt.t, d: pt.d, hasD: !!pt.d, logos: pt.logos || [], hasLogos: !!pt.logos, style: PT + ';animation:jyL' + cur + ' .7s ' + easeOut + ' ' + (240 + k * 90) + 'ms both' })),
@@ -285,7 +367,7 @@ class Component extends DCLogic {
       photoStyle: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + a.pos + ';animation:jyP' + cur + ' 1.3s cubic-bezier(.16,1,.3,1) both',
       uiLabel: a.uiLabel, uiTitle: a.uiTitle, uiTag: a.uiTag, mush: a.mush,
       ...(() => {   // Mushammir types its line like a reply: dots, then letters, caret while typing
-        const full = Array.from(a.mush), ms = this.state.t * this.DUR;
+        const full = Array.from(a.mush), ms = tt * this.DUR;
         const T0 = 1100, CH = 32;
         const n = this._rm() ? full.length : Math.max(0, Math.min(full.length, Math.floor((ms - T0) / CH)));
         return { typed: full.slice(0, n).join(''), dots: !this._rm() && ms >= 500 && ms < T0, caret: !this._rm() && ms >= T0 && n < full.length };
@@ -303,12 +385,24 @@ class Component extends DCLogic {
           style: (a.wideK ? rowWide : isBar ? rowBar : rowBase) + (last ? '' : 'border-bottom:1px solid #F4F4F4')
         };
       })
-    }];
+    }; };
+    const active = [mk(cur, this.state.t)];
+    const nowT = this.state.now || Date.now();
+    const blocks = c ? data.map((d, i) => {
+      const at = this.state.seen[i];
+      const it = mk(i, at ? Math.min(1, (nowT - at) / this.DUR) : 0);
+      it.ref = (el) => { this._bEl[i] = el; if (el && this._bio && !this.state.seen[i]) this._bio.observe(el); };
+      it.holdCls = at ? '' : 'jy-hold';
+      it.blockSt = 'margin-top:' + (i === 0 ? 28 : 64) + 'px;' + (at ? 'opacity:1;transform:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)' : 'opacity:0;transform:translateY(40px)');
+      return it;
+    }) : [];
 
     const a0wide = !!data[cur].wideK;
     return {
       secRef: this.secRef,
-      stages, active,
+      stages, active, blocks, wide: !c, compact: c,
+      titleId: c ? 'calm-jy-title-c' : 'calm-jy-title',
+      kick: 'display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 8px;box-sizing:border-box;border-radius:9999px;background:#E6FFF9;color:#004956;font-size:12px;font-weight:500',
       hoverOn: this.hoverOn, hoverOff: this.hoverOff,
       sec: c ? 'position:relative;padding:64px 0' : 'position:relative;padding:64px 0',
       holdCls: this.state.shown ? '' : 'jy-hold',

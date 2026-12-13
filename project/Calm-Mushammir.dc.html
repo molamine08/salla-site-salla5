@@ -43,6 +43,7 @@ body{margin:0}
 /* Mushammir at work: the star turns a quarter, rests, turns again (the 4-point star looks the same every 90deg) */
 @keyframes muStar{0%{transform:rotate(0)}30%{transform:rotate(90deg)}100%{transform:rotate(90deg)}}
 @media (prefers-reduced-motion:no-preference){.mu-star{transform-origin:50% 50%;animation:muStar 1.6s cubic-bezier(.65,0,.35,1) infinite}}
+@supports (corner-shape:squircle){:root{--mu-br:22px}}
 </style>
 </helmet>
 <div id="mushammir" dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
@@ -206,7 +207,7 @@ class Component extends DCLogic {
       time: d.time, tag: d.tag, obs: d.obs, sug: d.sug, res: d.res,
       showSug: t >= this.SUG, showAct: t >= this.ACT, idle, busy, done,
       cardSt: 'padding:' + (c ? '16px 16px 4px' : '16px 20px 4px') + ';' + (cur > 0 ? 'border-top:1px solid #F0F0F0;' : '') + 'animation:muC' + cur + ' .7s ' + ease + ' both',
-      runSt: 'display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:22px;corner-shape:squircle;background:#A4FFE5;color:#004956;font-size:14px;font-weight:600;transition:transform .15s ' + ease + ',background-color .15s;' + (pressed ? 'transform:scale(.94);background:#8CF5D7;' : '')
+      runSt: 'display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:var(--mu-br,16px);corner-shape:squircle;background:#A4FFE5;color:#004956;font-size:14px;font-weight:600;transition:transform .15s ' + ease + ',background-color .15s;' + (pressed ? 'transform:scale(.94);background:#8CF5D7;' : '')
     }];
     const doneList = data.slice(0, cur).map((x) => ({ time: x.time, res: x.res }));
 
@@ -239,9 +240,9 @@ class Component extends DCLogic {
       obs: c ? 'margin:12px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47' : 'margin:12px 0 0;font-size:20px;line-height:30px;font-weight:500;color:#003C47',
       sug: 'margin:4px 0 0;color:rgba(0,60,71,.68)',
       act: 'display:flex;align-items:center;gap:8px;min-height:44px;margin-top:' + (c ? 16 : 20) + 'px',
-      later: 'display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;corner-shape:squircle;color:rgba(0,60,71,.68);font-size:14px;font-weight:600',
-      busySt: 'display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:22px;corner-shape:squircle;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500',
-      doneSq: 'flex:none;width:44px;height:44px;border-radius:22px;corner-shape:squircle;background:#EFFBF6;box-shadow:inset 0 0 0 1px #97E7C8;color:#008C56;display:flex;align-items:center;justify-content:center',
+      later: 'display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:var(--mu-br,16px);corner-shape:squircle;color:rgba(0,60,71,.68);font-size:14px;font-weight:600',
+      busySt: 'display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:var(--mu-br,16px);corner-shape:squircle;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500',
+      doneSq: 'flex:none;width:44px;height:44px;border-radius:var(--mu-br,16px);corner-shape:squircle;background:#EFFBF6;box-shadow:inset 0 0 0 1px #97E7C8;color:#008C56;display:flex;align-items:center;justify-content:center',
       resSt: 'min-width:0;flex:1;margin-inline-start:4px;font-weight:500;color:#005232;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'
     };
   }
