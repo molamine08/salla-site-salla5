@@ -140,12 +140,12 @@ class Component extends DCLogic {
     if ('IntersectionObserver' in window && this._el) {
       this._io = new IntersectionObserver((es) => { this._seen = es[0].isIntersecting; }, { threshold: 0 });
       this._io.observe(this._el);
-      // reveal: the section stays hidden until about 80% of it is on screen (or as much as the screen can hold), then it plays in
+      // reveal: the section stays hidden until about 50% of it is on screen (or as much as the screen can hold), then it plays in
       const th = []; for (let i = 0; i <= 20; i++) th.push(i / 20);
       this._rv = new IntersectionObserver((es) => {
         const e = es[0]; if (this.state.shown) return;
         const h = e.boundingClientRect.height || 1, vh = (e.rootBounds && e.rootBounds.height) || window.innerHeight || 800;
-        const need = Math.min(0.8, (vh * 0.85) / h);
+        const need = Math.min(0.5, (vh * 0.85) / h);
         if (e.intersectionRatio >= need - 0.001) { this.setState({ shown: true, stage: 0, t: 0 }); this._rv.disconnect(); }
       }, { threshold: th });
       this._rv.observe(this._el);

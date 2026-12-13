@@ -13,9 +13,27 @@
 @font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
 @font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
 body{margin:0}
+.mm-trig{cursor:pointer;border:0;background:transparent;font:inherit}
+.mm-trig svg{transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.mm-trig[aria-expanded="true"]{background:#F4F4F4!important;color:#003C47!important}
+.mm-trig[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mm{position:absolute;left:0;right:0;top:100%;z-index:5;pointer-events:none}
+.mm-scrim{position:absolute;left:0;right:0;top:0;height:100vh;background:rgba(0,40,48,.14);opacity:0;transition:opacity .28s cubic-bezier(.4,0,.2,1)}
+.mm-panel{position:relative;background:#fff;border-radius:0 0 36px 36px;corner-shape:squircle;clip-path:inset(0 0 100% 0);transition:clip-path .3s cubic-bezier(.4,0,.2,1)}
+.mm-col,.mm-foot{opacity:0;transform:translateY(-10px);transition:opacity .18s ease,transform .3s cubic-bezier(.4,0,.2,1)}
+.mm.on{pointer-events:auto}
+.mm.on .mm-scrim{opacity:1;transition-duration:.4s}
+.mm.on .mm-panel{clip-path:inset(0 0 0 0);transition:clip-path .55s cubic-bezier(.22,1,.36,1)}
+.mm.on .mm-col,.mm.on .mm-foot{opacity:1;transform:none;transition:opacity .4s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.mm.on .mm-col:nth-child(1){transition-delay:.06s}.mm.on .mm-col:nth-child(2){transition-delay:.1s}.mm.on .mm-col:nth-child(3){transition-delay:.14s}.mm.on .mm-col:nth-child(4){transition-delay:.18s}.mm.on .mm-foot{transition-delay:.24s}
+.mm-it{display:flex;align-items:flex-start;gap:12px;padding:8px;border-radius:20px;corner-shape:squircle;text-decoration:none!important;transition:background-color .18s cubic-bezier(.2,.7,.2,1)}
+.mm-ic{flex:none;width:40px;height:40px;border-radius:12px;corner-shape:squircle;background:#F4F4F4;color:#004956;display:flex;align-items:center;justify-content:center;transition:background-color .18s cubic-bezier(.2,.7,.2,1),transform .25s cubic-bezier(.22,1,.36,1)}
+.mm-it:focus-visible{outline:2px solid #004956;outline-offset:2px}
+@media (hover:hover){.mm-it:hover{background:#F7F7F7}.mm-it:hover .mm-ic{background:#A4FFE5;transform:scale(1.04)}.mm-more:hover{background:#EEEEEE!important}}
+@media (prefers-reduced-motion:reduce){.mm-panel,.mm.on .mm-panel{transition:none}.mm-col,.mm-foot,.mm.on .mm-col,.mm.on .mm-foot{transform:none;transition:opacity .15s linear}}
 </style>
 </helmet>
-<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;border-bottom:1px solid #EEE;font-size:16px;line-height:24px">
+<div dir="rtl" onMouseLeave="{{ mmRootLeave }}" onKeyDown="{{ mmKey }}" style="position:relative;font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;border-bottom:1px solid #EEE;font-size:16px;line-height:24px">
 <!-- Constant hairline under the sticky header (scroll-dependent hairline is not feasible in-component). -->
 
 <!-- Desktop header -->
@@ -26,11 +44,11 @@ body{margin:0}
     </a>
     <nav aria-label="القائمة الرئيسية" style="flex:1;min-width:0">
       <ul style="margin:0;padding:0;list-style:none;display:flex;align-items:center;gap:4px">
-        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;font-weight:500;color:rgba(0,60,71,.88)">الحلول<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.56"><path d="M18 9C18 9 13.58 15 12 15C10.42 15 6 9 6 9"/></svg></a></li>
-        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;font-weight:500;color:rgba(0,60,71,.88)">القطاعات<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.56"><path d="M18 9C18 9 13.58 15 12 15C10.42 15 6 9 6 9"/></svg></a></li>
-        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;font-weight:500;color:rgba(0,60,71,.88)">الأسعار</a></li>
-        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;font-weight:500;color:rgba(0,60,71,.88)">سلة سبيشل</a></li>
-        <li><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;font-weight:500;color:rgba(0,60,71,.88)">الموارد<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.56"><path d="M18 9C18 9 13.58 15 12 15C10.42 15 6 9 6 9"/></svg></a></li>
+        <li onMouseEnter="{{ mmEnter }}" onMouseLeave="{{ mmLeave }}"><button type="button" id="calm-mm-trig" ref="{{ refTrig }}" class="nx-navlink mm-trig" onClick="{{ mmToggle }}" aria-expanded="{{ mmExpanded }}" aria-controls="calm-mm" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;font-weight:500;color:rgba(0,60,71,.88)">الحلول<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.56"><path d="M18 9C18 9 13.58 15 12 15C10.42 15 6 9 6 9"/></svg></button></li>
+        <li onMouseEnter="{{ mmCloseNow }}"><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;font-weight:500;color:rgba(0,60,71,.88)">القطاعات<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.56"><path d="M18 9C18 9 13.58 15 12 15C10.42 15 6 9 6 9"/></svg></a></li>
+        <li onMouseEnter="{{ mmCloseNow }}"><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;font-weight:500;color:rgba(0,60,71,.88)">الأسعار</a></li>
+        <li onMouseEnter="{{ mmCloseNow }}"><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;font-weight:500;color:rgba(0,60,71,.88)">سلة سبيشل</a></li>
+        <li onMouseEnter="{{ mmCloseNow }}"><a href="#" class="nx-navlink" style="height:40px;padding:0 12px;border-radius:12px;display:inline-flex;align-items:center;gap:4px;font-weight:500;color:rgba(0,60,71,.88)">الموارد<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.56"><path d="M18 9C18 9 13.58 15 12 15C10.42 15 6 9 6 9"/></svg></a></li>
       </ul>
     </nav>
     <div style="display:flex;align-items:center;gap:8px">
@@ -38,6 +56,37 @@ body{margin:0}
       <a href="#" class="nx-btn nx-p" style="height:44px;padding:0 20px;border-radius:14px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">أنشئ متجرك مجانًا</a>
     </div>
   </header>
+  <!-- Solutions drawer: drops from under the bar (hover or click) -->
+  <div id="calm-mm" class="{{ mmCls }}" aria-hidden="{{ mmHidden }}">
+    <div class="mm-scrim" onClick="{{ mmCloseNow }}"></div>
+    <div class="mm-panel" role="region" aria-label="الحلول" onMouseEnter="{{ mmEnter }}" onMouseLeave="{{ mmLeave }}">
+      <div style="max-width:1200px;margin:0 auto;padding:24px 24px 0;box-sizing:border-box">
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+          <sc-for list="{{ mmGroups }}" as="g" hint-placeholder-count="4">
+            <div class="mm-col">
+              <p style="margin:0 0 8px;padding:0 8px;font-size:13px;line-height:20px;font-weight:500;color:rgba(0,60,71,.52)">{{ g.h }}</p>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px">
+                <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+                  <li><a href="#" class="mm-it" tabindex="{{ mmTab }}">
+                    <span class="mm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ it.ic }}"/></svg></span>
+                    <span style="display:flex;flex-direction:column;min-width:0;padding-top:1px">
+                      <span style="font-size:15px;line-height:22px;font-weight:500;color:#003C47">{{ it.t }}</span>
+                      <span style="font-size:13px;line-height:20px;color:rgba(0,60,71,.6)">{{ it.d }}</span>
+                    </span>
+                  </a></li>
+                </sc-for>
+              </ul>
+            </div>
+          </sc-for>
+        </div>
+        <div class="mm-foot" style="margin-top:20px;padding:16px 8px 24px;border-top:1px solid #EEE;display:flex;align-items:center;gap:12px">
+          <span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:50%;background:conic-gradient(from 200deg,#A4FFE5,#F9E7B5,#F4C3B0,#BFE9FF,#A4FFE5);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#003C47"><path d="M12 3c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8Z"/></svg></span>
+          <p style="margin:0;font-size:14px;line-height:22px;color:rgba(0,60,71,.72)">جديد في سلة 5: <span style="color:#003C47;font-weight:500">مشمّر</span> يقترح عليك الخطوة الجاية، وينفّذها بإذنك.</p>
+          <a href="#" class="nx-btn nx-s mm-more" tabindex="{{ mmTab }}" style="margin-inline-start:auto;height:40px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#F4F4F4;color:#004956;font-size:14px;line-height:24px;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box">تصفّح كل الحلول<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6C9 6 15 10.4 15 12C15 13.6 9 18 9 18"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </sc-if>
 
 <!-- Compact header: no create button (the mobile page has a sticky bottom bar) -->
@@ -69,6 +118,7 @@ body{margin:0}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":80},"compact":{"editor":"boolean","default":false}}'>
+const MM_GROUPS = [{"h": "الانطلاق", "items": [{"t": "تصميم المتجر", "d": "صمّم متجرك بسهولة، وبالشكل اللي تحبه", "ic": "M12 21a9 9 0 1 1 9-9c0 1.7-1.3 2.5-3 2.5h-2.4a1.6 1.6 0 0 0-1.1 2.7c.7.7.5 2-.4 2.6-.6.5-1.3 1.2-2.1 1.2Z M7.5 11.5h.01 M10.5 7.5h.01 M15.5 8h.01"}, {"t": "المتاجر الجاهزة", "d": "ابدأ البيع من أول يوم بمتجر جاهز بالكامل", "ic": "M3 9.5 4.5 4h15L21 9.5c0 1.4-1.1 2.5-2.5 2.5S16 10.9 16 9.5c0 1.4-1.1 2.5-2.5 2.5h-3C9.1 12 8 10.9 8 9.5 8 10.9 6.9 12 5.5 12S3 10.9 3 9.5Z M4.5 12v8h15v-8 M9.5 16.2l1.8 1.8 3.2-3.5"}, {"t": "متجر الثيمات", "d": "ثيمات تبرز منتجاتك وتحسّن تجربة عملائك", "ic": "M4 5.5A1.5 1.5 0 0 1 5.5 4h4A1.5 1.5 0 0 1 11 5.5v6A1.5 1.5 0 0 1 9.5 13h-4A1.5 1.5 0 0 1 4 11.5Z M13 5.5A1.5 1.5 0 0 1 14.5 4h4A1.5 1.5 0 0 1 20 5.5v1A1.5 1.5 0 0 1 18.5 8h-4A1.5 1.5 0 0 1 13 6.5Z M13 12.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5Z M4 17.5A1.5 1.5 0 0 1 5.5 16h4a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 9.5 20h-4A1.5 1.5 0 0 1 4 18.5Z"}, {"t": "نطاقات سلة", "d": "سجّل نطاقك السعودي لمتجرك", "ic": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M3.5 9h17 M3.5 15h17 M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9s1.1-6.5 3.5-9Z"}]}, {"h": "البيع والتشغيل", "items": [{"t": "المدفوعات", "d": "استقبل مدفوعاتك وأدِرها بأمان", "ic": "M2.5 7.5A2.5 2.5 0 0 1 5 5h14a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 19 19H5a2.5 2.5 0 0 1-2.5-2.5Z M2.5 10h19 M6 15h4"}, {"t": "بوليصات سلة", "d": "اشحن لعملائك في أي مكان", "ic": "M2.5 6.5A1.5 1.5 0 0 1 4 5h8a1.5 1.5 0 0 1 1.5 1.5V16h-11Z M13.5 9h3.6a1 1 0 0 1 .8.4l2.4 3.1a1 1 0 0 1 .2.6V16h-7 M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"}, {"t": "سلة بوينت", "d": "نظام نقاط بيع متكامل في جوالك", "ic": "M7.5 3h9A1.5 1.5 0 0 1 18 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.5v-15A1.5 1.5 0 0 1 7.5 3Z M10.5 18h3 M9 7h6v5H9Z"}, {"t": "محلّي", "d": "منصة تجمع التاجر المحلي بالعميل المحلي", "ic": "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"}, {"t": "صانع التطبيقات", "d": "اصنع تطبيقًا خاصًا لمتجرك", "ic": "M8.5 8.5 5 12l3.5 3.5 M15.5 8.5 19 12l-3.5 3.5 M13.2 6.5l-2.4 11"}]}, {"h": "التسويق والنمو", "items": [{"t": "أدوات التسويق", "d": "ارفع مبيعاتك بحلول تسويقية متعددة", "ic": "M3.5 10v4a1 1 0 0 0 1 1H7l7 4V5L7 9H4.5a1 1 0 0 0-1 1Z M7 15l1.2 5 M18 9.5c.9.7 1.5 1.5 1.5 2.5s-.6 1.8-1.5 2.5"}, {"t": "إعلانات سلة", "d": "أطلق حملتك الإعلانية من متجرك", "ic": "M3.5 20.5h17 M6 16l4-4.5 3 3 5.5-6.5 M14.5 8h4v4"}, {"t": "الشركاء المؤثرين", "d": "أعلن عن منتجك مع أشهر المؤثرين في قطاعك", "ic": "M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M3 20.5c0-3.6 3.1-6 7-6 1 0 1.9.1 2.8.4 M17.5 14l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3Z"}, {"t": "التسويق بالعمولة", "d": "آلاف المسوّقين جاهزون للتسويق لمتجرك", "ic": "M9 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z M2.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5 M16 3.8a3.5 3.5 0 0 1 0 6.4 M18.5 14.8c1.8.8 3 2.6 3 5.2"}]}, {"h": "منظومة سلة", "items": [{"t": "متجر التطبيقات", "d": "أدوات تعزّز نمو تجارتك", "ic": "M4 5.5A1.5 1.5 0 0 1 5.5 4h3A1.5 1.5 0 0 1 10 5.5v3A1.5 1.5 0 0 1 8.5 10h-3A1.5 1.5 0 0 1 4 8.5Z M14 5.5A1.5 1.5 0 0 1 15.5 4h3A1.5 1.5 0 0 1 20 5.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 14 8.5Z M4 15.5A1.5 1.5 0 0 1 5.5 14h3a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 8.5 20h-3A1.5 1.5 0 0 1 4 18.5Z M17 14v6 M14 17h6"}, {"t": "خدمات التاجر", "d": "خدمات احترافية لنجاح متجرك", "ic": "M3 8.5A1.5 1.5 0 0 1 4.5 7h15A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5Z M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7 M3 12.5h18"}, {"t": "شركاء سلة", "d": "استثمر مهاراتك ووسّع دخلك مع سلة", "ic": "M12 12.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M6.5 19c.9-2.4 3-3.7 5.5-3.7s4.6 1.3 5.5 3.7 M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"}, {"t": "الشراكات الاستراتيجية", "d": "قصص نجاح نصنعها معًا", "ic": "M9.5 14.5l5-5 M8 11l-2.5 2.5a3.5 3.5 0 0 0 5 5L13 16 M16 13l2.5-2.5a3.5 3.5 0 0 0-5-5L11 8"}]}];
 class Component extends DCLogic {
   _clear() { (this._t || []).forEach(clearTimeout); this._t = []; }
   _focus(key, id) {
@@ -78,7 +128,12 @@ class Component extends DCLogic {
       if (el && el.focus) el.focus({ preventScroll: true });
     }, 40));
   }
-  componentWillUnmount() { this._clear(); }
+  componentWillUnmount() { this._clear(); clearTimeout(this._mmT); }
+  _mm(on, delay) {
+    clearTimeout(this._mmT);
+    const go = () => { if (!!(this.state || {}).mm !== on) { if (on) this._mmAt = Date.now(); this.setState({ mm: on }); } };
+    if (delay) this._mmT = setTimeout(go, delay); else go();
+  }
   renderVals() {
     const c = this.props.compact ?? false;
     const s = this.state || {};
@@ -100,6 +155,26 @@ class Component extends DCLogic {
       menuKey: (e) => {
         if (e && e.key === 'Escape') { if (e.preventDefault) e.preventDefault(); close(); }
       },
+      mmGroups: MM_GROUPS,
+      mmCls: s.mm ? 'mm on' : 'mm',
+      mmHidden: s.mm ? 'false' : 'true',
+      mmExpanded: s.mm ? 'true' : 'false',
+      mmTab: s.mm ? '0' : '-1',
+      mmEnter: () => this._mm(true, (this.state || {}).mm ? 0 : 70),
+      mmLeave: () => this._mm(false, 160),
+      mmRootLeave: () => this._mm(false, 160),
+      mmCloseNow: () => this._mm(false, 0),
+      mmToggle: () => {
+        const on = !!(this.state || {}).mm;
+        if (on && Date.now() - (this._mmAt || 0) < 400) return; // just opened by hover: a tap keeps it open
+        this._mm(!on, 0);
+      },
+      mmKey: (e) => {
+        if (e && e.key === 'Escape' && (this.state || {}).mm) {
+          this._mm(false, 0); this._focus('trig', 'calm-mm-trig');
+        }
+      },
+      refTrig: ref('trig'),
       refBtn: ref('btn'),
       refFirst: ref('first')
     };
