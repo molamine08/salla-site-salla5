@@ -39,5 +39,8 @@ with open(os.path.join(out, 'app.js'), 'w', encoding='utf-8') as fh:
     fh.write('window.__DC_FILES=' + json.dumps(files) + ';\n')
     fh.write("window.__blob=function(id){return 'assets/'+(window.__DC_FILES[id]||id);};\n")
     fh.write(runtime)
-shutil.copy(os.path.join(ROOT, 'build', 'index.html'), os.path.join(out, 'index.html'))
+import hashlib
+_v = hashlib.sha1(open(os.path.join(out, 'app.js'), 'rb').read()).hexdigest()[:10]
+_ix = open(os.path.join(ROOT, 'build', 'index.html'), encoding='utf-8').read().replace('src="app.js"', 'src="app.js?v=' + _v + '"')
+open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(_ix)
 print('built', out, len(src), 'components')
