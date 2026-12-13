@@ -310,12 +310,13 @@ class Component extends DCLogic {
       const ph = (this.state || {}).ph || 0;
       Array.from(box.children).forEach((d, i) => {
         const f = d.firstElementChild; if (!f || !f.animate || !f.getAnimations) return;
-        // the fill is a full pill that starts as a circle (8px) and grows to the track's width
-        let cur = 8;
-        if (i === ph && !fresh) cur = Math.max(8, f.getBoundingClientRect().width || 8);
+        // the fill is a full pill (round both ends) that slides in from a circle: transform only, so it runs smoothly
+        const W = 24, start = W - 8;
+        let x = start;
+        if (i === ph && !fresh) { try { x = Math.min(start, Math.max(0, new DOMMatrix(getComputedStyle(f).transform).m41)); } catch (e) {} }
         f.getAnimations().forEach((a) => a.cancel());
         if (i !== ph) return;
-        f.animate([{ width: cur + 'px' }, { width: '100%' }], { duration: Math.max(ms, 200), easing: 'linear', fill: 'forwards' });
+        f.animate([{ transform: 'translateX(' + x + 'px)' }, { transform: 'translateX(0px)' }], { duration: Math.max(ms - (fresh ? 320 : 0), 200), delay: fresh ? 320 : 0, easing: 'linear', fill: 'both' });
       });
     });
   }
@@ -389,7 +390,7 @@ class Component extends DCLogic {
       this._after(2700, () => { this.setState({ m: 'done', k: 0, live: cd.done }); if (byHand) this._focus('undo'); });
       this._after(3100, () => this.setState({ tq: true }));
       this._after(3100 + (byHand ? 6000 : 3600), () => this._next());
-      this._prog(3100 + (byHand ? 6000 : 3600) + 380);
+      if (byHand) this._prog(3100 + 6000 + 380);
     };
     this._run = run;
     const later = () => {
@@ -428,7 +429,7 @@ class Component extends DCLogic {
     return {
       toPlans: (e) => this._toPlans(e),
       slides, toast, cd,
-      heroDots: SL.map((_, k) => ({ st: 'display:block;height:8px;border-radius:9999px;overflow:hidden;background:#DDDDDD;transition:width .32s cubic-bezier(.2,.7,.2,1);width:' + (k === ph ? '24px' : '8px'), fs: 'display:block;height:100%;border-radius:9999px;background:#004956;margin-inline-start:0;width:' + (k === ph ? (this._rm() ? '100%' : '8px') : '0') })),
+      heroDots: SL.map((_, k) => ({ st: 'display:block;height:8px;border-radius:9999px;overflow:hidden;background:#DDDDDD;transition:width .32s cubic-bezier(.2,.7,.2,1);width:' + (k === ph ? '24px' : '8px'), fs: 'display:block;width:100%;height:100%;border-radius:9999px;background:#004956;will-change:transform;transform:translateX(' + (k === ph && this._rm() ? '0' : 'calc(100% - 8px)') + ');opacity:' + (k === ph ? 1 : 0) })),
       dotsRef: ref('dots'),
       toastOuter: 'position:absolute;top:32px;right:-32px;z-index:2;transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.34,1.45,.64,1);' + (s.tq ? 'opacity:1;transform:none' : 'opacity:0;transform:translate(24px,-8px) scale(.94);pointer-events:none'), st0: steps[0], st1: steps[1], st2: steps[2], doneTxt: cd.done,
       wide: !c,
