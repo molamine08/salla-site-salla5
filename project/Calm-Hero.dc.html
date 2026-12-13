@@ -51,7 +51,7 @@ body{margin:0}
       <p class="hx hx-up hx-d3" style="margin:20px 0 0;max-width:44ch;font-size:20px;line-height:32px;color:rgba(0,60,71,.68)">التجارة لم تكن أسهل من اليوم. كل ما يحتاجه متجرك في لوحة واحدة، وأدوات ذكية تساعدك ترفع أرباحك.</p>
       <div class="hx hx-up hx-d4" style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
         <a href="#" class="nx-btn nx-p" style="height:52px;padding:0 28px;border-radius:16px;background:#A4FFE5;color:#004956;font-size:16px;font-weight:500;line-height:24px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">أنشئ متجرك مجانًا</a>
-        <a href="#" class="nx-btn nx-s" style="height:52px;padding:0 28px;border-radius:16px;background:#F4F4F4;color:#004956;font-size:16px;font-weight:500;line-height:24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box">عرض الباقات</a>
+        <a href="#calm-plans" onClick="{{ toPlans }}" class="nx-btn nx-s" style="height:52px;padding:0 28px;border-radius:16px;background:#F4F4F4;color:#004956;font-size:16px;font-weight:500;line-height:24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box">عرض الباقات</a>
       </div>
       <ul class="hx hx-up hx-d5" style="margin:24px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px 24px;color:rgba(0,60,71,.68)">
         <li style="display:flex;align-items:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#008C56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="#008C56" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><span>تفتح متجرك خلال ثوانٍ</span></li>
@@ -173,7 +173,7 @@ body{margin:0}
     <p class="hx hx-up hx-d3" style="margin:16px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">التجارة لم تكن أسهل من اليوم. كل ما يحتاجه متجرك في لوحة واحدة، وأدوات ذكية تساعدك ترفع أرباحك.</p>
     <div class="hx hx-up hx-d4" style="margin-top:32px;display:flex;gap:12px">
       <a href="#" class="nx-btn nx-p" style="flex:1;min-width:0;height:48px;padding:0 16px;border-radius:12px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap">أنشئ متجرك مجانًا</a>
-      <a href="#" class="nx-btn nx-s" style="flex:1;min-width:0;height:48px;padding:0 16px;border-radius:12px;background:#F4F4F4;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap">عرض الباقات</a>
+      <a href="#calm-plans" onClick="{{ toPlans }}" class="nx-btn nx-s" style="flex:1;min-width:0;height:48px;padding:0 16px;border-radius:12px;background:#F4F4F4;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap">عرض الباقات</a>
     </div>
   </div>
 
@@ -325,6 +325,17 @@ class Component extends DCLogic {
     this._after(3500, () => this._press());   // 2s after the hero has finished coming in
   }
   componentWillUnmount() { this._clear(); }
+  _toPlans(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const find = (root) => {
+      if (!root || !root.querySelector) return null;
+      const hit = root.querySelector('#calm-plans'); if (hit) return hit;
+      for (const el of root.querySelectorAll('*')) { if (el.shadowRoot) { const f = find(el.shadowRoot); if (f) return f; } }
+      return null;
+    };
+    const t = find(document);
+    if (t) t.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
   renderVals() {
     const c = this.props.compact ?? false;
     const s = this.state || {};
@@ -386,6 +397,7 @@ class Component extends DCLogic {
     const TQ = [['3 طلبات عطور جديدة', 'مدفوعة، وبوالص شحنها جاهزة'], ['اشتراكات القهوة تجدّدت', '24 عميلًا دفعوا تلقائيًا هذا الصباح'], ['طلبات أمس وصلت كلها', '23 عميلًا استلموا في موعدهم']];
     const toast = [{ t1: TQ[ph][0], t2: TQ[ph][1], i0: ph === 0, i1: ph === 1, i2: ph === 2, ist: 'flex:none;display:flex;color:#004956;animation:hxTq' + ph + ' .5s cubic-bezier(.16,1,.3,1) both', st: 'display:block;min-width:0;animation:hxTq' + ph + ' .5s cubic-bezier(.16,1,.3,1) both' }];
     return {
+      toPlans: (e) => this._toPlans(e),
       slides, toast, cd,
       toastOuter: 'position:absolute;top:32px;right:-32px;z-index:2;transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.34,1.45,.64,1);' + (s.tq ? 'opacity:1;transform:none' : 'opacity:0;transform:translate(24px,-8px) scale(.94);pointer-events:none'), st0: steps[0], st1: steps[1], st2: steps[2], doneTxt: cd.done,
       wide: !c,
