@@ -30,6 +30,11 @@ for m in manifest:
     shutil.copy(os.path.join(ROOT, 'assets', m['file']), os.path.join(out, 'assets', m['file']))
 runtime = open(os.path.join(ROOT, 'build', 'runtime.js'), encoding='utf-8').read()
 with open(os.path.join(out, 'app.js'), 'w', encoding='utf-8') as fh:
+    fh.write('window.__DC_CLS={\n')
+    for name, text in src.items():
+        m = re.search(r'<script type="text/x-dc" data-dc-script[^>]*>(.*?)</script>', text, re.S)
+        fh.write(json.dumps(name) + ':function(DCLogic){\n' + m.group(1) + '\n;return Component;},\n')
+    fh.write('};\n')
     fh.write('window.__DC_SRC=' + json.dumps(src, ensure_ascii=False) + ';\n')
     fh.write('window.__DC_FILES=' + json.dumps(files) + ';\n')
     fh.write("window.__blob=function(id){return 'assets/'+(window.__DC_FILES[id]||id);};\n")

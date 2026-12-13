@@ -50,7 +50,8 @@
       var dp = JSON.parse(script.getAttribute('data-props') || '{}');
       Object.keys(dp).forEach(function (k) { if (k[0] !== '$' && dp[k] && 'default' in dp[k]) defaults[k] = dp[k]['default']; });
     } catch (e) {}
-    var Cls = new Function('DCLogic', script.textContent + '\n;return Component;')(DCLogic);
+    var pre = window.__DC_CLS && window.__DC_CLS[name];
+    var Cls = pre ? pre(DCLogic) : new Function('DCLogic', script.textContent + '\n;return Component;')(DCLogic);
     return { name: name, css: css, cls: Cls, defaults: defaults, tpl: compileChildren(xdc) };
   }
   function getDef(name) { return defs[name] || (defs[name] = parseFile(name)); }
