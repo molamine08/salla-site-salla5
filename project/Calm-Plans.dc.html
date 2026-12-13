@@ -17,7 +17,7 @@ body{margin:0}
 .pl-chip{transition:background-color .2s,color .2s}
 @media (prefers-reduced-motion:no-preference){.pl-num{animation:plNum .45s cubic-bezier(.16,1,.3,1)}@keyframes plNum{from{opacity:0;transform:translateY(8px)}}}
 .nx-aur{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.nx-aur>span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.03}.nx-aur>.a{animation:nxAurA 18s ease-in-out infinite alternate}.nx-aur>.b{animation:nxAurB 23s ease-in-out infinite alternate}.nx-aur>.c{animation:nxAurA 27s ease-in-out infinite alternate-reverse}@keyframes nxAurA{to{transform:translate(8%,6%) scale(1.15)}}@keyframes nxAurB{to{transform:translate(-7%,-5%) scale(.9)}}@media (prefers-reduced-motion:reduce){.nx-aur>span{animation:none!important}}
-@supports (corner-shape:squircle){:root{--pl-br:24px;--pl-brs:22px}}
+@supports (corner-shape:squircle){:root{--pl-br:32px;--pl-tr:48px;--pl-cd:44px;--pl-ci:40px}}
 .pl-dr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s cubic-bezier(.22,1,.36,1)}.pl-dr.on{grid-template-rows:1fr}.pl-dr>div{overflow:hidden;min-height:0}.pl-dr>div>div{transform:translateY(-100%);transition:transform .9s cubic-bezier(.22,1,.36,1)}.pl-dr.on>div>div{transform:none}
 @media (prefers-reduced-motion:reduce){.pl-dr{grid-template-rows:1fr;transition:none}.pl-dr>div>div{transform:none;transition:none}}
 </style>
@@ -57,7 +57,7 @@ body{margin:0}
             </div>
             <ul style="{{featList}}">
               <sc-for list="{{p.feats}}" as="f" hint-placeholder-count="3">
-                <li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:22px;color:rgba(0,60,71,.64)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(0,73,86,.56)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{f.t}}</span></li>
+                <li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:22px;color:rgba(0,60,71,.64)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"/><path d="M12.242 17V12C12.242 11.529 12.242 11.293 12.096 11.146C11.949 11 11.714 11 11.242 11"/><path d="M11.992 8H12.001"/></svg><span>{{f.t}}</span></li>
               </sc-for>
             </ul>
             <a href="{{p.href}}" target="{{p.tgt}}" rel="noopener" class="nx-btn" style="{{p.btn}}">{{p.cta}}</a>
@@ -65,12 +65,12 @@ body{margin:0}
         </sc-for>
       </ul>
       <sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
-        <div aria-hidden="true" style="margin-top:16px;display:flex;justify-content:center;gap:8px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="{{d.st}}"></span></sc-for></div>
+        <div aria-hidden="true" style="margin-top:12px;display:flex;justify-content:center;gap:8px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="{{d.st}}"></span></sc-for></div>
       </sc-if>
       <div class="{{drCls}}"><div><div>
       <div style="{{foot}}">
-        <p style="margin:0;flex:1;min-width:0;color:rgba(0,60,71,.72)"><span><span style="font-weight:700;color:#003C47;direction:ltr;unicode-bidi:isolate">+68</span> <span style="font-weight:700;color:#003C47">ألف متجر</span> نشط يبيعون على سلة.<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"> الاشتراك السنوي يوفّر عليك شهرين، وتقدر ترقّي باقتك متى احتجت من لوحة متجرك.</sc-if><sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"> ترقّي باقتك متى احتجت.</sc-if></span></p>
-        <a href="#" class="nx-btn nx-s" style="{{compare}}">قارن الباقات</a>
+        <p style="margin:0;flex:1;min-width:0;display:flex;gap:8px;align-items:flex-start;color:rgba(0,60,71,.64)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M3 10.987V15.991C3 18.82 3 20.234 3.879 21.113C4.758 21.992 6.172 21.992 9 21.992H15C17.828 21.992 19.243 21.992 20.121 21.113C21 20.234 21 18.82 21 15.991V10.987"/><path d="M15 16.991C14.316 17.598 13.227 17.991 12 17.991C10.773 17.991 9.684 17.598 9 16.991"/><path d="M17.796 2.012L6.15 2.04C4.41 1.95 3.965 3.29 3.965 3.945C3.926 5.123 3.774 7.014 1.928 9.802C1.411 10.583 1.453 11.012 1.927 11.894C2.32 12.627 3.344 13.163 4.401 13.163C5.462 13.163 6.344 12.564 6.682 11.858C7.343 13.234 9.122 13.234 10.033 13.234C10.948 13.234 12.746 13.234 13.408 11.858C13.746 12.564 14.628 13.163 15.689 13.163C16.746 13.163 17.77 12.627 18.162 11.894C18.637 11.012 18.679 10.583 18.162 9.802C16.316 7.014 16.164 5.123 16.125 3.945C16.086 3.29 15.64 1.95 13.9 2.04" transform="translate(1.9 0)"/></svg><span><span><span style="font-weight:700;color:#003C47;direction:ltr;unicode-bidi:isolate">+68</span> <span style="font-weight:700;color:#003C47">ألف متجر</span> نشط يبيعون على سلة.<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"> الاشتراك السنوي يوفّر عليك شهرين، وتقدر ترقّي باقتك متى احتجت من لوحة متجرك.</sc-if><sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"> ترقّي باقتك متى احتجت.</sc-if></span></span></p>
+        <a href="#" class="nx-btn nx-w" style="{{compare}}">قارن الباقات</a>
       </div>
       </div></div></div>
       </div>
@@ -106,24 +106,25 @@ class Component extends DCLogic {
     const yr = !!s.yr;
     const POP = 1; // بلس
     const set = (o) => this.setState(Object.assign({}, this.state || {}, o));
-    const segB = 'height:36px;padding:0 14px;border:0;border-radius:9999px;font-family:inherit;font-size:14px;font-weight:500;line-height:1;display:inline-flex;align-items:center;gap:8px;cursor:pointer;';
-    const segOn = 'background:#fff;color:#003C47;box-shadow:0 1px 2px rgba(0,60,71,.08),0 0 0 1px rgba(0,60,71,.04)';
-    const segOff = 'background:transparent;color:rgba(0,60,71,.64)';
+    const segB = 'height:36px;padding:0 16px;border:0;border-radius:9999px;font-family:inherit;font-size:14px;line-height:1;display:inline-flex;align-items:center;gap:8px;cursor:pointer;';
+    const segOn = 'background:#fff;color:#004956;font-weight:500;box-shadow:inset 0 0 0 .5px #EEE,0 0 1px rgba(0,0,0,.08),0 0 4px rgba(0,0,0,.04)';
+    const segOff = 'background:transparent;color:rgba(0,60,71,.64);font-weight:400';
     const n = PLANS.length;
+    const RAISE = '0 0 1px rgba(0,0,0,.04),0 0 4px rgba(0,0,0,.02),inset 0 -1px 6px rgba(0,0,0,.02)'; // نسيج --raise
     return {
       sec: (c ? 'padding:64px 0' : 'padding:128px 0') + ';position:relative;isolation:isolate',
       wrap: c ? 'padding:0 12px' : 'max-width:1264px;margin:0 auto;padding:0 32px;box-sizing:border-box',
       headRow: c ? 'padding:0 8px;display:flex;flex-direction:column;gap:20px;align-items:center' : 'padding:0 16px;display:flex;flex-direction:column;gap:24px;align-items:center',
       h2: c ? 'margin:0;font-size:28px;line-height:36px;font-weight:700;color:#003C47;text-align:center;text-wrap:balance' : 'margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47;text-align:center;text-wrap:balance',
       lead: c ? 'margin:12px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)' : 'margin:16px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)',
-      seg: 'flex:none;display:inline-flex;gap:2px;padding:4px;border-radius:9999px;background:#F4F4F4',
+      seg: 'flex:none;display:inline-flex;align-items:center;gap:2px;height:40px;box-sizing:border-box;padding:2px;border-radius:9999px;background:#F8F8F8',
       segM: segB + (yr ? segOff : segOn),
       segY: segB + (yr ? segOn : segOff),
       save: 'height:22px;padding:0 8px;border-radius:9999px;background:#E6FFF9;color:#004956;font-size:12px;line-height:22px;font-weight:500',
       mOn: yr ? 'false' : 'true', yOn: yr ? 'true' : 'false',
       pickM: () => set({ yr: false }), pickY: () => set({ yr: true }),
       per: yr ? '/ سنويًا' : '/ شهريًا',
-      tray: c ? 'margin-top:28px' : 'margin-top:40px;padding:4px;border-radius:48px;corner-shape:squircle;background:#F6F6F6',
+      tray: c ? 'margin-top:28px;padding:8px;border-radius:var(--pl-tr,24px);corner-shape:squircle;background:#F6F6F6' : 'margin-top:40px;padding:4px;border-radius:var(--pl-tr,24px);corner-shape:squircle;background:#F6F6F6',
       compact: c,
       trayRef: this.trayRef,
       drCls: c ? '' : ('pl-dr' + (s.dr ? ' on' : '')),
@@ -135,17 +136,17 @@ class Component extends DCLogic {
       onScroll: c ? (e) => {
         const el = e && (e.currentTarget || e.target);
         if (!el || !el.firstElementChild) return;
-        const step = el.firstElementChild.getBoundingClientRect().width + 12;
+        const step = el.firstElementChild.getBoundingClientRect().width + 8;
         const k = Math.max(0, Math.min(PLANS.length - 1, Math.round(Math.abs(el.scrollLeft) / step)));
         if (k !== ((this.state || {}).i || 0)) set({ i: k });
       } : null,
-      card: c ? 'margin:0 -12px;padding:0 20px 8px;list-style:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none' : 'margin:0;padding:0;list-style:none;display:grid;gap:4px;grid-template-columns:repeat(' + n + ',minmax(0,1fr))',
+      card: c ? 'margin:0;padding:0;list-style:none;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--pl-ci,16px);corner-shape:squircle' : 'margin:0;padding:0;list-style:none;display:grid;gap:4px;grid-template-columns:repeat(' + n + ',minmax(0,1fr))',
       priceRow: 'display:flex;align-items:baseline;gap:8px;margin-top:' + (c ? 10 : 12) + 'px;min-height:' + (c ? 36 : 44) + 'px',
       bigNum: 'display:inline-flex;align-items:center;gap:6px;direction:ltr;unicode-bidi:isolate;' + (c ? 'font-size:26px;line-height:36px' : 'font-size:32px;line-height:44px') + ';font-weight:700;color:#003C47',
       big: c ? 'font-size:26px;line-height:36px;font-weight:700;color:#003C47' : 'font-size:32px;line-height:44px;font-weight:700;color:#003C47',
-      foot: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:' + (c ? '12px 16px' : '12px 32px') + ';padding:' + (c ? '20px 8px 0' : '16px 24px 14px'),
+      foot: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:' + (c ? '12px 16px' : '12px 32px') + ';padding:' + (c ? '12px 8px 4px' : '12px 16px 10px') + ';font-size:14px;line-height:20px',
       featList: 'margin:' + (c ? 16 : 24) + 'px 0 0;padding:' + (c ? 16 : 24) + 'px 0 0;border-top:1px solid #F0F0F0;list-style:none;display:flex;flex-direction:column;gap:' + (c ? 10 : 14) + 'px;flex:1',
-      compare: 'flex:none;height:40px;padding:0 16px;border-radius:var(--pl-brs,16px);corner-shape:squircle;display:inline-flex;align-items:center;background:#EEEEEE;color:#004956;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap',
+      compare: 'flex:none;height:44px;padding:0 20px;border-radius:var(--pl-br,16px);corner-shape:squircle;display:inline-flex;align-items:center;background:#fff;box-shadow:inset 0 0 0 1px #EEE;color:#004956;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap',
       popTag: 'height:24px;padding:0 10px;border-radius:9999px;background:#E6FFF9;color:#004956;font-size:12px;line-height:24px;font-weight:500;white-space:nowrap',
       note: 'margin:16px 0 0;padding:0 ' + (c ? 8 : 16) + 'px;font-size:14px;line-height:20px;color:rgba(0,60,71,.5)',
       plans: PLANS.map((p, i) => {
@@ -157,9 +158,9 @@ class Component extends DCLogic {
           pop: on,
           free: p.kind === 'free', ask: p.kind === 'ask', paid: p.kind === 'paid',
           amt: amt, key: amt,
-          st: c ? 'flex:0 0 84%;scroll-snap-align:start;box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:24px 20px 20px;background:#F6F6F6;border-radius:32px;corner-shape:squircle' : 'display:flex;flex-direction:column;min-width:0;padding:32px 28px 28px;background:#fff;border-radius:44px;corner-shape:squircle;box-shadow:0 1px 2px rgba(0,60,71,.04)',
-          btn: 'margin-top:' + (c ? 24 : 32) + 'px;height:44px;border-radius:var(--pl-br,18px);corner-shape:squircle;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;text-decoration:none;' +
-            (on ? 'background:#A4FFE5;color:#004956' : 'background:#fff;color:#004956;box-shadow:0 0 0 1px #EEE,0 1px 2px rgba(0,60,71,.06),inset 0 -1px 2px rgba(0,60,71,.03)')
+          st: c ? 'flex:0 0 86%;scroll-snap-align:start;box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:24px 20px 20px;background:#fff;border-radius:var(--pl-ci,16px);corner-shape:squircle;box-shadow:inset 0 0 0 1px #EEE,' + RAISE : 'display:flex;flex-direction:column;min-width:0;padding:32px 28px 28px;background:#fff;border-radius:var(--pl-cd,20px);corner-shape:squircle;box-shadow:inset 0 0 0 1px #EEE,' + RAISE,
+          btn: 'margin-top:' + (c ? 24 : 32) + 'px;height:44px;border-radius:var(--pl-br,16px);corner-shape:squircle;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;text-decoration:none;' +
+            (on ? 'background:#A4FFE5;color:#004956' : 'background:#fff;color:#004956;box-shadow:inset 0 0 0 1px #EEE')
         };
       }),
     };
