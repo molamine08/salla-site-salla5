@@ -15,7 +15,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:#333;direction:rtl;background:#fff;border-bottom:1px solid #EEE;font-size:16px;line-height:24px">
+<div dir="rtl" style="position:relative;font-family:'Salla Ping',system-ui,sans-serif;color:#333;direction:rtl;background:#fff;border-bottom:1px solid #EEE;font-size:16px;line-height:24px">
 <!-- Constant hairline: a scroll-linked border would need a global scroll listener -->
 <header style="{{bar}}">
   <a href="#" aria-label="سلة، الصفحة الرئيسية" style="{{logo}}">
@@ -47,14 +47,15 @@ body{margin:0}
 
 <!-- Compact menu: first link takes focus on open, Escape closes and returns focus to the button -->
 <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
-  <nav id="jy-nav-menu" aria-label="القائمة الرئيسية" onKeyDown="{{menuKey}}" class="nx-in" style="padding:0 20px 24px;border-top:1px solid #EEE">
+  <div style="position:absolute;left:0;right:0;top:100%;z-index:30"><div aria-hidden="true" onClick="{{toggle}}" style="position:absolute;left:0;right:0;top:0;height:100vh;background:rgba(0,40,48,.18);animation:nx-in .32s ease both"></div>
+    <nav id="jy-nav-menu" aria-label="القائمة الرئيسية" onKeyDown="{{menuKey}}" class="nx-in" style="position:relative;padding:0 20px 24px;border-top:1px solid #EEE;background:#fff;border-radius:0 0 28px 28px;corner-shape:squircle;box-shadow:0 24px 40px -24px rgba(0,40,48,.25);max-height:calc(100vh - 80px);overflow:auto">
     <a href="#" ref="{{refFirst}}" class="nx-navlink" style="{{row}}">الحلول<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
     <a href="#" class="nx-navlink" style="{{row}}">القطاعات<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
     <a href="#" class="nx-navlink" style="{{row}}">الأسعار<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
     <a href="#" class="nx-navlink" style="{{row}}">سلة سبيشل<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
     <a href="#" class="nx-navlink" style="{{row}}">الموارد<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
     <p style="margin:24px 0 0;display:flex;align-items:center;gap:8px;color:#666"><img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="20" height="20" style="display:block;width:20px;height:20px">جديد: سلة 5 ومعها مشمّر.</p>
-  </nav>
+  </nav></div>
 </sc-if>
 
 </div>
