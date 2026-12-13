@@ -44,7 +44,7 @@ body{margin:0}
 
 <!-- ============ Desktop ============ -->
 <sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
-<section aria-labelledby="calm-hero-title" style="padding:32px 0 96px;position:relative;isolation:isolate"><div class="nx-aur" aria-hidden="true"><span class="a" style="right:-12%;top:-30%;width:48%;aspect-ratio:1;background:radial-gradient(circle,#92F0FF 0%,transparent 65%)"></span><span class="b" style="right:22%;top:10%;width:30%;aspect-ratio:1;background:radial-gradient(circle,#FFE895 0%,transparent 65%)"></span><span class="c" style="left:-10%;bottom:-25%;width:40%;aspect-ratio:1;background:radial-gradient(circle,#FFAF83 0%,transparent 65%)"></span></div>
+<section aria-labelledby="calm-hero-title" style="padding:64px 0 96px;position:relative;isolation:isolate"><div class="nx-aur" aria-hidden="true"><span class="a" style="right:-12%;top:-30%;width:48%;aspect-ratio:1;background:radial-gradient(circle,#92F0FF 0%,transparent 65%)"></span><span class="b" style="right:22%;top:10%;width:30%;aspect-ratio:1;background:radial-gradient(circle,#FFE895 0%,transparent 65%)"></span><span class="c" style="left:-10%;bottom:-25%;width:40%;aspect-ratio:1;background:radial-gradient(circle,#FFAF83 0%,transparent 65%)"></span></div>
   <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center">
 
     <div style="align-self:start;margin-top:32px">
@@ -61,7 +61,7 @@ body{margin:0}
       </ul>
     </div>
 
-    <div style="position:relative;width:86%;margin-inline:auto;height:clamp(520px, calc(100vh - 136px), 600px)">
+    <div style="position:relative;width:86%;margin-inline:auto;height:clamp(520px, calc(100vh - 200px), 640px)">
       <div class="hx hx-photo" style="position:absolute;top:0;right:0;width:100%;height:100%;border-radius:48px;corner-shape:squircle;overflow:hidden;isolation:isolate"><div class="hx hx-photoI" style="position:absolute;inset:0">
         <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><video src="{{p.vsrc}}" poster="{{p.src}}" data-i="{{p.i}}" muted playsinline preload="auto" disablepictureinpicture role="img" aria-label="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" ref="{{p.vref}}" style="{{p.st}}"></video></sc-for>
       </div></div>
