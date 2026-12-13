@@ -348,16 +348,24 @@ class Component extends DCLogic {
     this._prog(11100, true);
   }
   componentWillUnmount() { this._clear(); if (this._ro) { this._ro.disconnect(); this._ro = null; } }
-  // Mobile: lift the card by the step area's live height so it grows upward over the photo and the content below never moves
+  // Mobile: the card's bottom edge is anchored. Any change in the card's height (steps, done row, a different suggestion)
+  // is absorbed by its top margin, so it grows or shrinks upward over the photo and the content below never moves.
   _areaRef = (el) => {
     if (el && el === this._roEl) return;
     this._roEl = el;
     if (this._ro) { this._ro.disconnect(); this._ro = null; }
     if (!el || typeof ResizeObserver === 'undefined') return;
     const card = el.closest('.hx-card'); if (!card) return;
-    const fit = () => { card.style.marginTop = (-96 - el.getBoundingClientRect().height) + 'px'; };
-    this._ro = new ResizeObserver(fit); this._ro.observe(el); fit();
+    let base = 0, w = 0;
+    const fit = () => {
+      const h = card.offsetHeight, cw = card.offsetWidth;
+      if (!h) return;
+      if (!base || cw !== w) { base = h - el.offsetHeight; w = cw; }
+      card.style.marginTop = (-96 - (h - base)) + 'px';
+    };
+    this._ro = new ResizeObserver(fit); this._ro.observe(card); fit();
   };
+
   _toPlans(e) {
     if (e && e.preventDefault) e.preventDefault();
     const find = (root) => {
