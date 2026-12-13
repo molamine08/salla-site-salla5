@@ -178,7 +178,7 @@ class Component extends DCLogic {
     var w = s.narrow ? 104 : 120;
     var iconBase = 'width:40px;height:40px;padding:0;border:0;border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;';
     var bar = font + 'z-index:1000;display:flex;align-items:center;gap:4px;padding:4px;border-radius:9999px;background:#F4F4F4;';
-    bar += s.narrow ? 'position:relative;margin:12px auto;width:max-content;' : 'position:fixed;left:24px;bottom:24px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.08);';
+    bar += s.narrow ? 'display:none;' : 'position:fixed;left:24px;bottom:24px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.08);';
     return {
       showCalmDesk: calm && !mobile,
       showJourneyDesk: !calm && !mobile,

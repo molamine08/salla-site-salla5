@@ -135,7 +135,7 @@ input::placeholder{color:rgba(0,60,71,.64)}
   </main>
 
   <!-- Calm-Footer provides the <footer> landmark -->
-  <div style="position:sticky;bottom:0;z-index:0;margin-top:-56px;padding-top:56px;background:#FCFCFC"><div ref="{{ footRef }}" style="will-change:transform"><dc-import name="Calm-Footer" compact="{{ false }}" hint-size="100%,480px"></dc-import></div></div>
+  <div ref="{{ footRef }}" style="position:sticky;bottom:0;z-index:0;margin-top:-56px;padding-top:56px;background:#FCFCFC"><dc-import name="Calm-Footer" compact="{{ false }}" hint-size="100%,480px"></dc-import></div>
 
 </div>
 </x-dc>
@@ -210,23 +210,19 @@ class Component extends DCLogic {
     window.addEventListener('wheel', onWheel, { passive: false });
     this._unSmooth = () => { window.removeEventListener('wheel', onWheel); cancelAnimationFrame(raf); };
   }
-  // Footer reveal, slowed: the footer is pinned behind the page, and while the page lifts off it the footer
-  // also rises from 45% of its height below, so it uncovers at a calmer pace. Tied to scroll, no spring.
+  // Footer stays put: it is pinned behind the page (sticky bottom) and the page alone slides off to uncover it.
+  // A footer taller than the screen can't be pinned without hiding its top, so it then sits in normal flow.
   _foot() {
     if (!this._f || !this._m) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
     const set = () => {
-      raf = 0;
-      const vh = window.innerHeight || 800, fh = this._f.offsetHeight || 480;
-      const p = Math.max(0, Math.min(1, (vh - this._m.getBoundingClientRect().bottom) / fh));
-      this._f.style.transform = p >= 1 ? '' : 'translateY(' + ((1 - p) * fh * 0.45).toFixed(1) + 'px)';
+      const fits = (this._f.offsetHeight || 0) <= (window.innerHeight || 800);
+      this._f.style.position = fits ? 'sticky' : 'relative';
+      this._f.style.bottom = fits ? '0' : '';
+      this._f.style.transform = '';
     };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(set); };
     set();
-    document.addEventListener('scroll', kick, { capture: true, passive: true });
-    window.addEventListener('resize', kick);
-    this._unFoot = () => { document.removeEventListener('scroll', kick, { capture: true }); window.removeEventListener('resize', kick); cancelAnimationFrame(raf); };
+    window.addEventListener('resize', set);
+    this._unFoot = () => window.removeEventListener('resize', set);
   }
   // Header hides while scrolling down and glides back as soon as you scroll up (always shown near the top).
   _navAuto() {
