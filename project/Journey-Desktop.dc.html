@@ -120,7 +120,7 @@ html{scroll-behavior:auto}
     <dc-import name="Journey-Nav" compact="{{ false }}" hint-size="100%,73px"></dc-import>
   </div>
 
-  <main id="main" ref="{{ mainRef }}">
+  <main id="main" ref="{{ mainRef }}" style="position:relative;z-index:1;background:#fff;border-radius:0 0 56px 56px;corner-shape:squircle;overflow:clip;box-shadow:0 24px 48px -16px rgba(0,40,48,.10)">
     <dc-import name="Journey-Hero" compact="{{ false }}" hint-size="100%,1240px"></dc-import>
     <dc-import name="Journey-Proof" compact="{{ false }}" hint-size="100%,680px"></dc-import>
     <dc-import name="Journey-Start" compact="{{ false }}" hint-size="100%,1300px"></dc-import>
@@ -131,7 +131,7 @@ html{scroll-behavior:auto}
   </main>
 
   <!-- The Footer section owns the <footer> landmark -->
-  <dc-import name="Journey-Footer" compact="{{ false }}" hint-size="100%,520px"></dc-import>
+  <div style="position:sticky;bottom:0;z-index:0;margin-top:-56px;padding-top:56px;background:#FCFCFC"><dc-import name="Journey-Footer" compact="{{ false }}" hint-size="100%,520px"></dc-import></div>
 
 </div>
 </x-dc>
