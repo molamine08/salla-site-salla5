@@ -349,16 +349,16 @@ class Component extends DCLogic {
       s3: LEAD + ';animation:jyT' + cur + ' .8s ' + easeOut + ' 140ms both',
       points: a.points.map((pt, k) => ({ t: pt.t, d: pt.d, hasD: !!pt.d, logos: pt.logos || [], hasLogos: !!pt.logos, style: PT + ';animation:jyL' + cur + ' .7s ' + easeOut + ' ' + (240 + k * 90) + 'ms both' })),
       uiStyle: UI + ';animation:jyC' + cur + ' .9s ' + spring + ' 280ms both',
-      mushSt: 'position:relative;z-index:0;display:flex;gap:12px;align-items:flex-start;margin-top:-' + (c ? 24 : 32) + 'px;padding:' + ((c ? 24 : 32) + 14) + 'px ' + (c ? '16px' : '20px') + ' 16px;background:#F6F6F6;border-radius:0 0 ' + (c ? 24 : 32) + 'px ' + (c ? 24 : 32) + 'px;corner-shape:squircle;animation:jyD' + cur + ' .8s cubic-bezier(.22,1,.36,1) 900ms both',
+      mushSt: 'position:relative;z-index:0;display:flex;gap:12px;align-items:flex-start;margin-top:-' + (c ? 24 : 32) + 'px;padding:' + ((c ? 24 : 32) + 14) + 'px ' + (c ? '16px' : '20px') + ' 16px;background:#F6F6F6;border-radius:0 0 ' + (c ? 24 : 32) + 'px ' + (c ? 24 : 32) + 'px;corner-shape:squircle;animation:jyD' + cur + ' .9s cubic-bezier(.22,1,.36,1) 300ms both',
       photo: a.photo, photoAlt: a.photoAlt, place: a.place,
       wrapSt: PW + ';animation:' + (c ? 'jyWc' : 'jyW') + cur + ' 1.2s cubic-bezier(.22,1.15,.36,1) both',
       photoStyle: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + a.pos + ';animation:jyP' + cur + ' 1.3s cubic-bezier(.16,1,.3,1) both',
       uiLabel: a.uiLabel, uiTitle: a.uiTitle, uiTag: a.uiTag, mush: a.mush,
       ...(() => {   // Mushammir types its line like a reply: dots, then letters, caret while typing
         const full = Array.from(a.mush), ms = tt * this.DUR;
-        const T0 = 1900, CH = 32;
+        const T0 = 1500, CH = 32;
         const n = this._rm() ? full.length : Math.max(0, Math.min(full.length, Math.floor((ms - T0) / CH)));
-        return { typed: full.slice(0, n).join(''), dots: !this._rm() && ms >= 1450 && ms < T0, caret: !this._rm() && ms >= T0 && n < full.length };
+        return { typed: full.slice(0, n).join(''), dots: !this._rm() && ms >= 1050 && ms < T0, caret: !this._rm() && ms >= T0 && n < full.length };
       })(),
       rows: a.rows.map((r, i) => {
         const last = i === a.rows.length - 1;
