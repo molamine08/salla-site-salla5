@@ -17,6 +17,7 @@ body{margin:0}
 .pl-chip{transition:background-color .2s,color .2s}
 @media (prefers-reduced-motion:no-preference){.pl-num{animation:plNum .45s cubic-bezier(.16,1,.3,1)}@keyframes plNum{from{opacity:0;transform:translateY(8px)}}}
 .nx-aur{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.nx-aur>span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.03}.nx-aur>.a{animation:nxAurA 18s ease-in-out infinite alternate}.nx-aur>.b{animation:nxAurB 23s ease-in-out infinite alternate}.nx-aur>.c{animation:nxAurA 27s ease-in-out infinite alternate-reverse}@keyframes nxAurA{to{transform:translate(8%,6%) scale(1.15)}}@keyframes nxAurB{to{transform:translate(-7%,-5%) scale(.9)}}@media (prefers-reduced-motion:reduce){.nx-aur>span{animation:none!important}}
+@supports (corner-shape:squircle){:root{--pl-br:24px;--pl-brs:22px}}
 </style>
 </helmet>
 <!-- Plans: one grey tray (the insights-tray recipe), each plan its own white card, 4px apart inside the grey tray (tray padding 4px; card radius = tray radius − 4),
@@ -118,7 +119,7 @@ class Component extends DCLogic {
       big: c ? 'font-size:26px;line-height:36px;font-weight:700;color:#003C47' : 'font-size:32px;line-height:44px;font-weight:700;color:#003C47',
       foot: 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:' + (c ? '12px 16px' : '12px 32px') + ';padding:' + (c ? '20px 8px 0' : '16px 24px 14px'),
       featList: 'margin:' + (c ? 16 : 24) + 'px 0 0;padding:' + (c ? 16 : 24) + 'px 0 0;border-top:1px solid #F0F0F0;list-style:none;display:flex;flex-direction:column;gap:' + (c ? 10 : 14) + 'px;flex:1',
-      compare: 'flex:none;height:40px;padding:0 16px;border-radius:14px;corner-shape:squircle;display:inline-flex;align-items:center;background:#EEEEEE;color:#004956;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap',
+      compare: 'flex:none;height:40px;padding:0 16px;border-radius:var(--pl-brs,16px);corner-shape:squircle;display:inline-flex;align-items:center;background:#EEEEEE;color:#004956;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap',
       popTag: 'height:24px;padding:0 10px;border-radius:9999px;background:#E6FFF9;color:#004956;font-size:12px;line-height:24px;font-weight:500;white-space:nowrap',
       note: 'margin:16px 0 0;padding:0 ' + (c ? 8 : 16) + 'px;font-size:14px;line-height:20px;color:rgba(0,60,71,.5)',
       plans: PLANS.map((p, i) => {
@@ -130,7 +131,7 @@ class Component extends DCLogic {
           free: p.kind === 'free', ask: p.kind === 'ask', paid: p.kind === 'paid',
           amt: amt, key: amt,
           st: c ? 'flex:0 0 84%;scroll-snap-align:start;box-sizing:border-box;display:flex;flex-direction:column;min-width:0;padding:24px 20px 20px;background:#F6F6F6;border-radius:32px;corner-shape:squircle' : 'display:flex;flex-direction:column;min-width:0;padding:32px 28px 28px;background:#fff;border-radius:44px;corner-shape:squircle;box-shadow:0 1px 2px rgba(0,60,71,.04)',
-          btn: 'margin-top:' + (c ? 24 : 32) + 'px;height:44px;border-radius:14px;corner-shape:squircle;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;text-decoration:none;' +
+          btn: 'margin-top:' + (c ? 24 : 32) + 'px;height:44px;border-radius:var(--pl-br,18px);corner-shape:squircle;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;text-decoration:none;' +
             (on ? 'background:#A4FFE5;color:#004956' : 'background:#fff;color:#004956;box-shadow:0 0 0 1px #EEE,0 1px 2px rgba(0,60,71,.06),inset 0 -1px 2px rgba(0,60,71,.03)')
         };
       }),
