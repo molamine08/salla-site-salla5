@@ -65,7 +65,7 @@ body{margin:0}
       <div class="hx hx-photo" style="position:absolute;top:0;right:0;width:100%;height:100%;border-radius:48px;corner-shape:squircle;overflow:hidden;isolation:isolate"><div class="hx hx-photoI" style="position:absolute;inset:0">
         <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><video src="{{p.vsrc}}" poster="{{p.src}}" data-i="{{p.i}}" muted playsinline preload="auto" disablepictureinpicture role="img" aria-label="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" ref="{{p.vref}}" style="{{p.st}}"></video></sc-for>
       </div></div>
-      <div aria-hidden="true" dir="rtl" style="position:absolute;left:0;right:0;bottom:-36px;display:flex;justify-content:center;gap:8px;direction:rtl"><sc-for list="{{heroDots}}" as="d" hint-placeholder-count="3"><span style="{{d.st}}"></span></sc-for></div>
+      <div aria-hidden="true" dir="rtl" ref="{{dotsRef}}" style="position:absolute;left:0;right:0;bottom:-36px;display:flex;justify-content:center;gap:8px;direction:rtl"><sc-for list="{{heroDots}}" as="d" hint-placeholder-count="3"><span style="{{d.st}}"><span style="{{d.fs}}"></span></span></sc-for></div>
 
       <!-- New order toast -->
       <div style="{{toastOuter}}"><div class="hx hx-toast" style="display:flex;align-items:center;gap:12px;padding:14px 20px;background:#fff;border-radius:24px;corner-shape:squircle;box-shadow:0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,60,71,.04),0 10px 28px rgba(0,60,71,.07),0 20px 48px rgba(0,60,71,.05)">
@@ -302,6 +302,22 @@ class Component extends DCLogic {
               { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)' });
     this._after(520, () => this._run && this._run(true));
   }
+  // the active pill fills like a progress bar until the next photo; ms is the time left until the photo changes
+  _prog(ms, fresh) {
+    if (this._rm()) return;
+    requestAnimationFrame(() => {
+      const box = this._r && this._r.dots; if (!box || !box.isConnected) return;
+      const ph = (this.state || {}).ph || 0;
+      Array.from(box.children).forEach((d, i) => {
+        const f = d.firstElementChild; if (!f || !f.animate || !f.getAnimations) return;
+        let cur = 0;
+        if (i === ph && !fresh) { try { cur = new DOMMatrix(getComputedStyle(f).transform).a || 0; } catch (e) {} }
+        f.getAnimations().forEach((a) => a.cancel());
+        if (i !== ph) return;
+        f.animate([{ transform: 'scaleX(' + cur + ')' }, { transform: 'scaleX(1)' }], { duration: Math.max(ms, 200), easing: 'linear', fill: 'forwards' });
+      });
+    });
+  }
   _rm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   _next() {
     if (this._rm()) return;
@@ -315,6 +331,7 @@ class Component extends DCLogic {
     this._after(380, () => {
       this.setState({ ph: ((st.ph || 0) + 1) % 3, m: 'idle', k: 0, tq: false });
       this._playActive(((st.ph || 0) + 1) % 3);
+      this._prog(9600, true);
       const c2 = this._r && this._r.card;
       if (c2 && c2.animate) {
         c2.getAnimations().forEach((a) => { if (a instanceof CSSAnimation) return; a.cancel(); });
@@ -326,6 +343,7 @@ class Component extends DCLogic {
   componentDidMount() {
     if (this._rm()) { this.setState({ tq: true }); return; }
     this._after(3500, () => this._press());   // 2s after the hero has finished coming in
+    this._prog(11100, true);
   }
   componentWillUnmount() { this._clear(); }
   _toPlans(e) {
@@ -370,6 +388,7 @@ class Component extends DCLogic {
       this._after(2700, () => { this.setState({ m: 'done', k: 0, live: cd.done }); if (byHand) this._focus('undo'); });
       this._after(3100, () => this.setState({ tq: true }));
       this._after(3100 + (byHand ? 6000 : 3600), () => this._next());
+      this._prog(3100 + (byHand ? 6000 : 3600) + 380);
     };
     this._run = run;
     const later = () => {
@@ -378,6 +397,7 @@ class Component extends DCLogic {
       this.setState({ m: 'later', seen: true, live: 'أُجّل الاقتراح إلى الغد' });
       this._focus('again');
       this._after(5000, () => this._next());
+      this._prog(5380);
     };
     const undo = () => {
       if (mode() !== 'done') return;
@@ -385,12 +405,14 @@ class Component extends DCLogic {
       this.setState({ m: 'undone', live: 'تم التراجع: ' + cd.undo });
       this._focus('again');
       this._after(5000, () => this._next());
+      this._prog(5380);
     };
     const again = () => {
       this._clear();
       this.setState({ m: 'idle', k: 0, live: 'عاد الاقتراح' });
       this._focus('run');
       this._after(2000, () => this._press());
+      this._prog(9600);
     };
     const running = m === 'run';
     const SL = [["280c359119fccc6d33264a1e755f5eea", "تاجرة عطور تغلّف زجاجة عطر بورق نعناعي داخل علبة تركوازية في بيتها", "50% 30%", "621d4bf57a2486ecc068fc791a5c84f2"], ["4602e7b823e734f822cb120dd1899f15", "صاحب محمصة قهوة يضحك وابنته تغلق كيس قهوة تركوازيًا", "45% 40%", "07a314058f3dbbe43e314d717989e32c"], ["a983174e02a7ecff209285e1fca50eb2", "شريكان يجهّزان طلبات العملاء في علب تركوازية ونعناعية", "50% 40%", "993963795d52dc891541c87d3725107e"]];
@@ -405,7 +427,8 @@ class Component extends DCLogic {
     return {
       toPlans: (e) => this._toPlans(e),
       slides, toast, cd,
-      heroDots: SL.map((_, k) => ({ st: 'display:block;height:8px;border-radius:9999px;transition:width .24s cubic-bezier(.2,.7,.2,1),background-color .24s cubic-bezier(.2,.7,.2,1);width:' + (k === ph ? '24px' : '8px') + ';background:' + (k === ph ? '#004956' : '#DDDDDD') })),
+      heroDots: SL.map((_, k) => ({ st: 'display:block;height:8px;border-radius:9999px;overflow:hidden;background:#DDDDDD;transition:width .32s cubic-bezier(.2,.7,.2,1);width:' + (k === ph ? '40px' : '8px'), fs: 'display:block;width:100%;height:100%;border-radius:inherit;background:#004956;transform-origin:right center;transform:scaleX(' + (k === ph && this._rm() ? 1 : 0) + ')' })),
+      dotsRef: ref('dots'),
       toastOuter: 'position:absolute;top:32px;right:-32px;z-index:2;transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.34,1.45,.64,1);' + (s.tq ? 'opacity:1;transform:none' : 'opacity:0;transform:translate(24px,-8px) scale(.94);pointer-events:none'), st0: steps[0], st1: steps[1], st2: steps[2], doneTxt: cd.done,
       wide: !c,
       compact: c,
