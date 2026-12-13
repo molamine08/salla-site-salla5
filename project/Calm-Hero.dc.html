@@ -198,8 +198,8 @@ body{margin:0}
     <p style="margin:16px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47">{{cd.obs}}</p>
     <p style="margin:4px 0 0;color:rgba(0,60,71,.68)"><sc-if value="{{cd.hasAmt}}" hint-placeholder-val="{{ true }}">قيمتها <span class="nx-num" style="display:inline-flex;direction:ltr;unicode-bidi:isolate;align-items:center;gap:4px;color:rgba(0,60,71,.88);font-weight:500;vertical-align:-2px"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;height:0.8em;aspect-ratio:9 / 10;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span><span>2,680</span></span>. </sc-if>{{cd.sub}}</p>
 
-    <!-- step area (no tray: hairline above, unboxed list): reserved 96px of content in every state -->
-    <div style="{{areaWrap}}"><div style="min-height:0;overflow:hidden"><div style="{{areaFade}}">
+    <!-- step area (no tray: hairline above, unboxed list); on mobile the card grows upward by this area's height -->
+    <div ref="{{refAreaM}}" style="{{areaWrap}}"><div style="min-height:0;overflow:hidden"><div style="{{areaFade}}">
 <div style="padding-top:16px;margin-top:16px;border-top:1px solid #EEE;display:flex;flex-direction:column;justify-content:center">
       <sc-if value="{{hasSteps}}" hint-placeholder-val="{{ true }}">
         <ol aria-label="خطوات التنفيذ" style="margin:0;padding:0;list-style:none;display:grid;gap:12px">
@@ -347,7 +347,17 @@ class Component extends DCLogic {
     this._after(3500, () => this._press());   // 2s after the hero has finished coming in
     this._prog(11100, true);
   }
-  componentWillUnmount() { this._clear(); }
+  componentWillUnmount() { this._clear(); if (this._ro) { this._ro.disconnect(); this._ro = null; } }
+  // Mobile: lift the card by the step area's live height so it grows upward over the photo and the content below never moves
+  _areaRef = (el) => {
+    if (el && el === this._roEl) return;
+    this._roEl = el;
+    if (this._ro) { this._ro.disconnect(); this._ro = null; }
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const card = el.closest('.hx-card'); if (!card) return;
+    const fit = () => { card.style.marginTop = (-96 - el.getBoundingClientRect().height) + 'px'; };
+    this._ro = new ResizeObserver(fit); this._ro.observe(el); fit();
+  };
   _toPlans(e) {
     if (e && e.preventDefault) e.preventDefault();
     const find = (root) => {
@@ -455,6 +465,7 @@ class Component extends DCLogic {
       again: again,
       refRun: ref('run'),
       refCard: ref('card'),
+      refAreaM: this._areaRef,
       refUndo: ref('undo'),
       refAgain: ref('again')
     };
