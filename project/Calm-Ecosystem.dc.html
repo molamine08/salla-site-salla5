@@ -12,6 +12,11 @@
 @font-face{font-family:"Salla Ping";src:url(/_blob/4e0a2def4b59356e34937b1d83e857ce) format("woff2");font-weight:400}
 @font-face{font-family:"Salla Ping";src:url(/_blob/9bc661881d9318a8c5aae63d6e2e93f4) format("woff2");font-weight:500}
 @font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
+@keyframes mwUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes mwDn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.mw-col{will-change:transform}
+@media (hover:hover){.mw:hover .mw-col{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.mw-col{animation:none!important}}
 body{margin:0}
 </style>
 </helmet>
@@ -33,8 +38,10 @@ body{margin:0}
           <a href="#" class="nx-btn" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:52px;padding:0 28px;border-radius:16px;background:#fff;color:#3B2426;font-size:16px;font-weight:500;line-height:24px;text-decoration:none">تعرّف على محلي</a>
         </div>
       </div>
-      <div data-eo="photo" style="position:relative;aspect-ratio:1 / 1">
-        <img src="{{photo}}" alt="تاجر يتابع طلبات متجره على محلي من جواله في مقهى" width="600" height="800" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:48px;corner-shape:squircle;display:block">
+      <div data-eo="photo" class="mw" role="img" aria-label="شعارات متاجر تبيع على سلة" style="position:relative;aspect-ratio:1 / 1;overflow:hidden;border-radius:48px;corner-shape:squircle;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent)">
+        <div aria-hidden="true" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+          <sc-for list="{{wallCols}}" as="col" hint-placeholder-count="3"><div class="mw-col" style="{{col.st}}"><sc-for list="{{col.items}}" as="t" hint-placeholder-count="10"><div style="{{t.st}}"><img src="{{t.src}}" alt="" loading="lazy" decoding="async" style="{{t.ist}}"></div></sc-for></div></sc-for>
+        </div>
       </div>
     </div>
 
@@ -53,8 +60,10 @@ body{margin:0}
       <ul style="list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px;font-weight:500;color:#3B2426"><li data-eo="li" style="display:flex;gap:12px;align-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EE5E3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>قناة بيع جديدة لمتجرك، بلا تكلفة تسويق</span></li><li data-eo="li" style="display:flex;gap:12px;align-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EE5E3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>ربط مباشر مع متجرك في سلة، بلا إعداد</span></li><li data-eo="li" style="display:flex;gap:12px;align-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EE5E3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>عملاء من حيّك ومدينتك، جاهزون للشراء</span></li></ul>
       <a data-eo="btn" href="#" class="nx-btn" style="margin-top:24px;display:flex;width:100%;align-items:center;justify-content:center;box-sizing:border-box;height:48px;padding:0 24px;border-radius:12px;background:#EE5E3B;color:#fff;font-size:14px;font-weight:500;line-height:24px;text-decoration:none">ابدأ البيع الآن</a>
     </div>
-    <div data-eo="photo" style="position:relative;margin-top:20px;aspect-ratio:1 / 1">
-      <img src="{{photo}}" alt="تاجر يتابع طلبات متجره على محلي من جواله في مقهى" width="600" height="800" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:24px;corner-shape:squircle;display:block">
+    <div data-eo="photo" class="mw" role="img" aria-label="شعارات متاجر تبيع على سلة" style="position:relative;margin-top:20px;aspect-ratio:1 / 1;overflow:hidden;border-radius:24px;corner-shape:squircle;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent)">
+      <div aria-hidden="true" style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <sc-for list="{{wallColsC}}" as="col" hint-placeholder-count="3"><div class="mw-col" style="{{col.st}}"><sc-for list="{{col.items}}" as="t" hint-placeholder-count="10"><div style="{{t.st}}"><img src="{{t.src}}" alt="" loading="lazy" decoding="async" style="{{t.ist}}"></div></sc-for></div></sc-for>
+      </div>
     </div>
   </div>
 
@@ -87,9 +96,31 @@ class Component extends DCLogic {
     }, { threshold: 0.2 });
     io.observe(el);
   };
+  _wall(c) {
+    const L = [
+      ['adf11b3bd441d930be91918fe55d70a5', 125], ['5a6156e4d64f85ef3b2354a52f52a1e9', 417], ['ab9ec4da618832d8aabb73f57351bd66', 661], ['187d1b9eefca5540d5b34b9507df7d4b', 490], ['be09e86db1594ffd0a5e9d14a16cb9d9', 170],
+      ['22343facc8338e0c1223a14d05fceebb', 245], ['716e4bbbbb0d431a1485fff1fe9e854a', 550], ['2355e5db50a851e1bcf2bce09001f046', 105], ['21ef2c93b2c328a1f31fbd57faeab4a4', 507], ['74f36fdf0c3da11ed752e1f38b4b730c', 190],
+      ['8837bf6bb7424d7ec8679c0eb4fc4466', 422], ['6298e26b266677a2da998df2c478c225', 157], ['27f55a470d64dcb650697ac6456bba59', 262], ['c4ea991094a899e0788427315abe95d8', 486], ['26af3dd8918c7fecd53f0cc338eb5332', 313]
+    ];
+    const ar = ['1 / 1', '4 / 5', '5 / 4', '1 / 1', '4 / 5'];
+    const gap = c ? 8 : 12, rad = c ? 18 : 28;
+    const dur = [44, 52, 40], dir = ['mwUp', 'mwDn', 'mwUp'];
+    return [0, 1, 2].map(ci => {
+      const own = L.slice(ci * 5, ci * 5 + 5).map((x, k) => {
+        const r = x[1] / 160;
+        const w = Math.min(70, Math.sqrt(0.12 * r) * 100, 42 * r);
+        return {
+          src: '/_blob/' + x[0],
+          st: 'display:flex;align-items:center;justify-content:center;margin-bottom:' + gap + 'px;aspect-ratio:' + ar[(k + ci * 2) % 5] + ';background:#fff;border-radius:' + rad + 'px;corner-shape:squircle',
+          ist: 'display:block;width:' + w.toFixed(1) + '%;height:auto'
+        };
+      });
+      return { st: 'animation:' + dir[ci] + ' ' + dur[ci] + 's linear infinite', items: own.concat(own) };
+    });
+  }
   renderVals() {
     const c = this.props.compact ?? false;
-    return { wide: !c, compact: c, photo: '/_blob/a858dc329dbdb30820a4bf7ca0b19947', photo2: '/_blob/c90bb78e0b1a773e061dc6875ca31fc1', eoRef: this.eoRef };
+    return { wide: !c, compact: c, photo: '/_blob/a858dc329dbdb30820a4bf7ca0b19947', photo2: '/_blob/c90bb78e0b1a773e061dc6875ca31fc1', eoRef: this.eoRef, wallCols: this._wall(false), wallColsC: this._wall(true) };
   }
 }
 </script>
