@@ -8,7 +8,7 @@ manifest = json.load(open(os.path.join(ROOT, 'assets', 'manifest.json')))
 files = {m['id']: m['file'] for m in manifest}
 
 def fix(text):
-    text = text.replace("'/_blob/' + x[0]", "window.__blob(x[0])")
+    text = re.sub(r"'/_blob/' \+ x\[(\d)\]", r"window.__blob(x[\1])", text)
     def rep(m):
         i = m.group(1)
         if i not in files: raise SystemExit('missing asset ' + i)

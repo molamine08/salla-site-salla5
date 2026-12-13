@@ -14,10 +14,6 @@
 @font-face{font-family:"Salla Ping";src:url(/_blob/347a6179fb9a380f787361459042d623) format("woff2");font-weight:700}
 body{margin:0}
 /* entrance: text line by line, the photo is unveiled, then the order toast and Mushammir's card land */
-/* slow Ken Burns drift on every hero photo; the cross-fade picks which one shows. Reduced motion stops it (page rule). */
-@keyframes hxKb0{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
-@keyframes hxKb1{from{transform:scale(1.12) translate(2%,1%)}to{transform:scale(1.02) translate(0,0)}}
-@keyframes hxKb2{from{transform:scale(1.03) translate(1.5%,0)}to{transform:scale(1.13) translate(-1%,-2%)}}
 @keyframes hxUp{from{opacity:0;transform:translateY(20px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes hxLine{from{opacity:0;transform:translateY(55%) rotate(1.5deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 @keyframes hxPhoto{0%{width:32%;height:62%;opacity:0;transform:rotate(-6deg) translateY(24px)}40%{opacity:1}100%{width:100%;height:100%;opacity:1;transform:none}}
@@ -65,7 +61,7 @@ body{margin:0}
 
     <div style="position:relative;width:86%;margin-inline:auto;height:clamp(520px, calc(100vh - 136px), 600px)">
       <div class="hx hx-photo" style="position:absolute;top:0;right:0;width:100%;height:100%;border-radius:48px;corner-shape:squircle;overflow:hidden;isolation:isolate"><div class="hx hx-photoI" style="position:absolute;inset:0">
-        <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><img src="{{p.src}}" alt="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" decoding="async" style="{{p.st}}"></sc-for>
+        <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><video src="{{p.vsrc}}" poster="{{p.src}}" muted autoplay loop playsinline preload="auto" disablepictureinpicture role="img" aria-label="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" ref="{{p.vref}}" style="{{p.st}}"></video></sc-for>
       </div></div>
 
       <!-- New order toast -->
@@ -183,7 +179,7 @@ body{margin:0}
 
   <div style="margin:32px 20px 0">
     <div class="hx hx-photoC" style="position:relative;aspect-ratio:4 / 5;border-radius:36px;corner-shape:squircle;overflow:hidden;isolation:isolate">
-      <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><img src="{{p.src}}" alt="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" decoding="async" style="{{p.st}}"></sc-for>
+      <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><video src="{{p.vsrc}}" poster="{{p.src}}" muted autoplay loop playsinline preload="auto" disablepictureinpicture role="img" aria-label="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" ref="{{p.vref}}" style="{{p.st}}"></video></sc-for>
     </div>
   </div>
 
@@ -277,6 +273,8 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920},"compact":{"editor":"boolean","default":false}}'>
 class Component extends DCLogic {
+  // hero videos: muted loops; with reduced motion they stay on their first frame (the poster)
+  _vref = (el) => { if (!el) return; el.muted = true; el.defaultMuted = true; if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.removeAttribute('autoplay'); el.pause(); return; } const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); };
   _clear() { (this._t || []).forEach(clearTimeout); this._t = []; }
   _after(ms, fn) { if (!this._t) this._t = []; this._t.push(setTimeout(fn, ms)); }
   _focus(key) {
@@ -377,10 +375,10 @@ class Component extends DCLogic {
       this._after(2000, () => this._press());
     };
     const running = m === 'run';
-    const SL = [["280c359119fccc6d33264a1e755f5eea", "تاجرة عطور تغلّف زجاجة عطر بورق نعناعي داخل علبة تركوازية في بيتها", "50% 30%"], ["4602e7b823e734f822cb120dd1899f15", "صاحب محمصة قهوة يضحك وابنته تغلق كيس قهوة تركوازيًا", "45% 40%"], ["a983174e02a7ecff209285e1fca50eb2", "شريكان يجهّزان طلبات العملاء في علب تركوازية ونعناعية", "50% 40%"]];
+    const SL = [["280c359119fccc6d33264a1e755f5eea", "تاجرة عطور تغلّف زجاجة عطر بورق نعناعي داخل علبة تركوازية في بيتها", "50% 30%", "d97a971943a261e3d0b7583e54d18500"], ["4602e7b823e734f822cb120dd1899f15", "صاحب محمصة قهوة يضحك وابنته تغلق كيس قهوة تركوازيًا", "45% 40%", "152eb639943485f4fd5db9740103022a"], ["a983174e02a7ecff209285e1fca50eb2", "شريكان يجهّزان طلبات العملاء في علب تركوازية ونعناعية", "50% 40%", "cdc63a27a6bb3ce8293af09077a5c26e"]];
     const ph = s.ph || 0;
-    const slides = SL.map((x, i) => ({ src: '/_blob/' + x[0], alt: x[1], hid: i === ph ? 'false' : 'true',
-      st: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] + ';opacity:' + (i === ph ? 1 : 0) + ';filter:blur(' + (i === ph ? 0 : 8) + 'px);transform-origin:' + x[2] + ';animation:hxKb' + i + ' 20s ease-in-out ' + (-i * 6) + 's infinite alternate;transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s cubic-bezier(.2,.7,.2,1)' }));
+    const slides = SL.map((x, i) => ({ src: '/_blob/' + x[0], vsrc: '/_blob/' + x[3], vref: this._vref, alt: x[1], hid: i === ph ? 'false' : 'true',
+      st: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] + ';opacity:' + (i === ph ? 1 : 0) + ';filter:blur(' + (i === ph ? 0 : 8) + 'px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s cubic-bezier(.2,.7,.2,1)' }));
     const TQ = [['3 طلبات عطور جديدة', 'مدفوعة، وبوالص شحنها جاهزة'], ['اشتراكات القهوة تجدّدت', '24 عميلًا دفعوا تلقائيًا هذا الصباح'], ['طلبات أمس وصلت كلها', '23 عميلًا استلموا في موعدهم']];
     const toast = [{ t1: TQ[ph][0], t2: TQ[ph][1], i0: ph === 0, i1: ph === 1, i2: ph === 2, ist: 'flex:none;display:flex;color:#004956;animation:hxTq' + ph + ' .5s cubic-bezier(.16,1,.3,1) both', st: 'display:block;min-width:0;animation:hxTq' + ph + ' .5s cubic-bezier(.16,1,.3,1) both' }];
     return {
