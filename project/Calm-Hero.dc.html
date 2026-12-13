@@ -150,7 +150,7 @@ body{margin:0}
           </sc-if>
           <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
             <div class="nx-in" style="flex:1;display:flex;align-items:center;gap:8px">
-              <span style="flex:1;min-width:0;color:#008C56;font-weight:500">{{doneTxt}}</span>
+              <span style="flex:1;min-width:0;color:#008C56;font-size:14px;line-height:20px;font-weight:500">{{doneTxt}}</span>
               <button type="button" id="calm-hero-undo" ref="{{ refUndo }}" onClick="{{ undo }}" class="nx-btn nx-w" style="flex:none;height:40px;padding:0 16px;border-radius:12px;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">تراجع</button>
             </div>
           </sc-if>
@@ -259,7 +259,7 @@ body{margin:0}
       </sc-if>
       <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
         <div class="nx-in" style="flex:1;display:flex;align-items:center;gap:8px">
-          <span style="flex:1;min-width:0;color:#008C56;font-weight:500">{{doneTxt}}</span>
+          <span style="flex:1;min-width:0;color:#008C56;font-size:14px;line-height:20px;font-weight:500">{{doneTxt}}</span>
           <button type="button" id="calm-hero-undo-c" ref="{{ refUndo }}" onClick="{{ undo }}" class="nx-btn nx-w" style="flex:none;height:44px;padding:0 16px;border-radius:8px;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:500 14px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">تراجع</button>
         </div>
       </sc-if>
