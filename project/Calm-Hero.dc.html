@@ -353,9 +353,6 @@ class Component extends DCLogic {
   componentWillUnmount() { this._clear(); if (this._ro) { this._ro.disconnect(); this._ro = null; } }
   _areaRef = () => {};
 
-    this._ro = new ResizeObserver(fit); this._ro.observe(card); fit();
-  };
-
   _toPlans(e) {
     if (e && e.preventDefault) e.preventDefault();
     const find = (root) => {
