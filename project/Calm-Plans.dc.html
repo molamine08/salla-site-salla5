@@ -18,6 +18,8 @@ body{margin:0}
 @media (prefers-reduced-motion:no-preference){.pl-num{animation:plNum .45s cubic-bezier(.16,1,.3,1)}@keyframes plNum{from{opacity:0;transform:translateY(8px)}}}
 .nx-aur{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.nx-aur>span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.03}.nx-aur>.a{animation:nxAurA 18s ease-in-out infinite alternate}.nx-aur>.b{animation:nxAurB 23s ease-in-out infinite alternate}.nx-aur>.c{animation:nxAurA 27s ease-in-out infinite alternate-reverse}@keyframes nxAurA{to{transform:translate(8%,6%) scale(1.15)}}@keyframes nxAurB{to{transform:translate(-7%,-5%) scale(.9)}}@media (prefers-reduced-motion:reduce){.nx-aur>span{animation:none!important}}
 @supports (corner-shape:squircle){:root{--pl-br:24px;--pl-brs:22px}}
+.pl-dr{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s cubic-bezier(.22,1,.36,1)}.pl-dr.on{grid-template-rows:1fr}.pl-dr>div{overflow:hidden;min-height:0}.pl-dr>div>div{transform:translateY(-100%);transition:transform .9s cubic-bezier(.22,1,.36,1)}.pl-dr.on>div>div{transform:none}
+@media (prefers-reduced-motion:reduce){.pl-dr{grid-template-rows:1fr;transition:none}.pl-dr>div>div{transform:none;transition:none}}
 </style>
 </helmet>
 <!-- Plans: one grey tray (the insights-tray recipe), each plan its own white card, 4px apart inside the grey tray (tray padding 4px; card radius = tray radius − 4),
@@ -36,7 +38,7 @@ body{margin:0}
       </div>
     </div>
 
-    <div style="{{tray}}">
+    <div ref="{{ trayRef }}" style="{{tray}}">
       <ul aria-label="{{listLabel}}" class="{{listCls}}" tabindex="{{listTab}}" onScroll="{{ onScroll }}" style="{{card}}">
         <sc-for list="{{plans}}" as="p" hint-placeholder-count="4">
           <li class="pl-col" style="{{p.st}}">
@@ -65,10 +67,12 @@ body{margin:0}
       <sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
         <div aria-hidden="true" style="margin-top:16px;display:flex;justify-content:center;gap:8px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="{{d.st}}"></span></sc-for></div>
       </sc-if>
+      <div class="{{drCls}}"><div><div>
       <div style="{{foot}}">
         <p style="margin:0;flex:1;min-width:0;color:rgba(0,60,71,.72)"><span><span style="font-weight:700;color:#003C47;direction:ltr;unicode-bidi:isolate">+68</span> <span style="font-weight:700;color:#003C47">ألف متجر</span> نشط يبيعون على سلة.<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"> الاشتراك السنوي يوفّر عليك شهرين، وتقدر ترقّي باقتك متى احتجت من لوحة متجرك.</sc-if><sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"> ترقّي باقتك متى احتجت.</sc-if></span></p>
         <a href="#" class="nx-btn nx-s" style="{{compare}}">قارن الباقات</a>
       </div>
+      </div></div></div>
       </div>
     </div>
   </div>
@@ -77,6 +81,25 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120},"compact":{"editor":"boolean","default":false}}'>
 class Component extends DCLogic {
+  constructor(...a) {
+    super(...a);
+    this._tray = null; this._dio = null;
+    this.trayRef = (el) => { this._tray = el; };
+  }
+  componentDidMount() {
+    const c = this.props.compact ?? false;
+    const rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (c || rm || !('IntersectionObserver' in window) || !this._tray) { this.setState(Object.assign({}, this.state || {}, { dr: true })); return; }
+    // the grey strip under the plans slides out from under the cards once about half the tray is on screen
+    const th = []; for (let i = 0; i <= 20; i++) th.push(i / 20);
+    this._dio = new IntersectionObserver((es) => {
+      const e = es[0]; if ((this.state || {}).dr) return;
+      const h = e.boundingClientRect.height || 1, vh = (e.rootBounds && e.rootBounds.height) || window.innerHeight || 800;
+      if (e.intersectionRatio >= Math.min(0.5, (vh * 0.7) / h) - 0.001) { this.setState(Object.assign({}, this.state || {}, { dr: true })); this._dio.disconnect(); }
+    }, { threshold: th });
+    this._dio.observe(this._tray);
+  }
+  componentWillUnmount() { if (this._dio) this._dio.disconnect(); }
   renderVals() {
     const c = this.props.compact ?? false;
     const s = this.state || {};
@@ -102,6 +125,8 @@ class Component extends DCLogic {
       per: yr ? '/ سنويًا' : '/ شهريًا',
       tray: c ? 'margin-top:28px' : 'margin-top:40px;padding:4px;border-radius:48px;corner-shape:squircle;background:#F6F6F6',
       compact: c,
+      trayRef: this.trayRef,
+      drCls: c ? '' : ('pl-dr' + (s.dr ? ' on' : '')),
       wide: !c,
       listLabel: c ? 'الباقات، اسحب لرؤية المزيد' : 'الباقات',
       listCls: c ? 'nx-scroller' : '',
