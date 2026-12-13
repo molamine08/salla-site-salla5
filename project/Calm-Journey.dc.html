@@ -129,14 +129,6 @@ body{margin:0}
             <p class="jy-a" style="{{a.s1}}"><span style="{{kick}}">{{a.num}}</span>{{a.kicker}}</p>
             <h3 class="jy-a" style="{{a.s2}}">{{a.title}}</h3>
             <p class="jy-a" style="{{a.s3}}">{{a.lead}}</p>
-            <ul style="{{points}}">
-              <sc-for list="{{a.points}}" as="p" hint-placeholder-count="3">
-                <li class="jy-a" style="{{p.style}}">
-                  <span style="{{ico}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></span>
-                  <span style="min-width:0"><span style="display:block;font-weight:500;color:#003C47">{{p.t}}</span><sc-if value="{{p.hasD}}" hint-placeholder-val="{{ true }}"><span style="{{ptD}}">{{p.d}}</span></sc-if><sc-if value="{{p.hasLogos}}" hint-placeholder-val="{{ false }}"><span style="{{logoRow}}"><sc-for list="{{p.logos}}" as="g" hint-placeholder-count="6"><img src="{{g.src}}" alt="{{g.alt}}" height="20" loading="lazy" decoding="async" style="{{logoImg}}"></sc-for></span></sc-if></span>
-                </li>
-              </sc-for>
-            </ul>
             <a href="#" class="nx-btn nx-s jy-a" style="{{a.linkSt}}">{{a.cta}}<svg class="nx-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
           </div>
         <div style="{{vis}}">
