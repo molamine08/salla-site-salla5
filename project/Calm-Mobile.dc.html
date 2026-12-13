@@ -96,7 +96,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .nx-scroller::-webkit-scrollbar{display:none}
 .nx-scroller>*{scroll-snap-align:start}
 
-/* sticky bar slides in once the hero's own create button has scrolled away */
+/* sticky bar slides in once the hero's create button has scrolled away, and out while the closing one shows */
 .mb-bar{transition:transform .38s cubic-bezier(.22,1,.36,1)}
 .mb-bar.off{transform:translateY(110%)}
 @media (prefers-reduced-motion:reduce){.mb-bar{transition:none}}
@@ -182,14 +182,21 @@ class Component extends DCLogic {
   }
   _barWatch() {
     if (this._bio || !this._m || !('IntersectionObserver' in window)) return;
-    const cta = this._m.querySelector('a.nx-btn.nx-p');
-    if (!cta) return;
+    const hero = this._m.querySelector('a.nx-btn.nx-p');
+    const fin = this._m.querySelector('section[aria-labelledby^="calm-cta-title"]');
+    const last = fin && fin.querySelector('a.nx-btn.nx-p');
+    if (!hero || !last) return;
+    const st = { heroGone: false, lastIn: false };
+    // the bar shows once the hero's create button has scrolled away, and steps aside while the closing create button is on screen
     this._bio = new IntersectionObserver((es) => {
-      const e = es[es.length - 1];
-      const on = !e.isIntersecting && e.boundingClientRect.top < 0;
+      es.forEach((e) => {
+        if (e.target === hero) st.heroGone = !e.isIntersecting && e.boundingClientRect.top < 0;
+        if (e.target === last) st.lastIn = e.isIntersecting;
+      });
+      const on = st.heroGone && !st.lastIn;
       if (on !== !!(this.state || {}).bar) this.setState({ bar: on });
     }, { threshold: 0 });
-    this._bio.observe(cta);
+    this._bio.observe(hero); this._bio.observe(last);
   }
   componentDidMount() {
     this._bt = setInterval(() => { this._barWatch(); if (this._bio || ++this._bn > 40) clearInterval(this._bt); }, 150);
