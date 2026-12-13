@@ -183,11 +183,21 @@ class Component extends DCLogic {
     };
     let sc = find(), cur = sc.scrollTop, vel = 0, raf = 0;
     const max = () => sc.scrollHeight - sc.clientHeight;
+    // rubber band at the end of the page: scrolling past the end lifts the page a little more off the footer,
+    // and it springs back once the wheel lets go
+    let ov = 0, ovv = 0, ovRaf = 0, lastW = 0;
+    const setOv = () => { if (this._m) this._m.style.transform = ov > 0.05 ? 'translateY(' + (-ov).toFixed(2) + 'px)' : ''; };
+    const ovStep = () => {
+      if (performance.now() - lastW > 110) { ovv = (ovv + (0 - ov) * 0.14) * 0.7; ov += ovv; if (ov < 0) { ov = 0; ovv = 0; } }
+      setOv();
+      ovRaf = (ov < 0.05 && Math.abs(ovv) < 0.05 && performance.now() - lastW > 110) ? 0 : requestAnimationFrame(ovStep);
+    };
+    const pull = (d) => { ov = Math.max(0, Math.min(140, ov + d * (1 - ov / 160) * 0.35)); lastW = performance.now(); setOv(); if (!ovRaf) ovRaf = requestAnimationFrame(ovStep); };
     // momentum: each wheel tick adds speed, and the page keeps gliding after the wheel stops, slowing down like it has weight
     const step = () => {
       cur += vel; vel *= 0.95;
       const m = max();
-      if (cur <= 0 || cur >= m) { cur = Math.max(0, Math.min(m, cur)); vel = 0; }
+      if (cur <= 0 || cur >= m) { if (cur >= m && vel > 0) pull(vel * 3); cur = Math.max(0, Math.min(m, cur)); vel = 0; }
       sc.scrollTo({ top: cur, behavior: 'instant' });
       raf = Math.abs(vel) < 0.1 ? 0 : requestAnimationFrame(step);
     };
@@ -204,11 +214,12 @@ class Component extends DCLogic {
       e.preventDefault();
       if (!raf) { sc = find(); cur = sc.scrollTop; vel = 0; }
       const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? sc.clientHeight : 1);
+      if ((d > 0 && sc.scrollTop >= max() - 1) || (d < 0 && ov > 0.5)) { pull(d); return; }
       vel += d * 0.08;
       if (!raf) raf = requestAnimationFrame(step);
     };
     window.addEventListener('wheel', onWheel, { passive: false });
-    this._unSmooth = () => { window.removeEventListener('wheel', onWheel); cancelAnimationFrame(raf); };
+    this._unSmooth = () => { window.removeEventListener('wheel', onWheel); cancelAnimationFrame(raf); cancelAnimationFrame(ovRaf); };
   }
   // Footer reveal with give: as the page lifts off the pinned footer, the footer rises into place on a spring,
   // lagging a little and settling with a slight overshoot. Reduced motion = static.
@@ -236,7 +247,6 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     setTimeout(() => this._smooth(), 300);
-    setTimeout(() => this._foot(), 300);
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this._io = new IntersectionObserver((es) => {
