@@ -143,12 +143,6 @@ input::placeholder{color:rgba(0,60,71,.64)}
 
   <!-- Mobile-only create-store bar. It is position:sticky and stays in flow at the very end of the page,
        so its own 72px box is the spacer: the footer is never hidden behind it. -->
-  <div class="{{ barCls }}" style="position:sticky;bottom:0;z-index:20;background:#fff;border-top:1px solid #EEE;padding:12px 20px;box-shadow:0 -1px 6px rgba(0,0,0,.02)">
-    <div style="display:flex;gap:8px">
-      <a href="#" class="nx-btn nx-p" style="flex:1;min-width:0;height:48px;padding:0 16px;border-radius:12px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap">أنشئ متجرك</a>
-      <a href="#calm-plans" onClick="{{ toPlans }}" class="nx-btn nx-s" style="flex:1;min-width:0;height:48px;padding:0 16px;border-radius:12px;background:#F4F4F4;color:#004956;font-size:14px;font-weight:500;line-height:24px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap">عرض الباقات</a>
-    </div>
-  </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":8360}}'>
@@ -235,7 +229,6 @@ class Component extends DCLogic {
   componentDidMount() {
     setTimeout(() => this._navAuto(), 300);
     setTimeout(() => this._foot(), 300);
-    this._bt = setInterval(() => { this._barWatch(); if (this._bio || ++this._bn > 40) clearInterval(this._bt); }, 150);
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this._io = new IntersectionObserver((es) => {
