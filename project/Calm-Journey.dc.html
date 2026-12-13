@@ -60,7 +60,7 @@ body{margin:0}
 
       <!-- Text: title, stage strips, active stage -->
       <div style="min-width:0">
-        <h2 id="calm-jy-title" style="{{h2}}">سلة ترافقك في كل خطواتك</h2>
+        <h2 id="calm-jy-title" style="{{h2}}">سلة معاك في كل خطوة</h2>
         <div role="tablist" aria-label="مراحل الرحلة" style="{{strips}}">
           <sc-for list="{{stages}}" as="s" hint-placeholder-count="3">
             <button type="button" role="tab" id="{{s.tabId}}" aria-controls="calm-jy-panel" aria-selected="{{s.sel}}" aria-label="{{s.aria}}" onClick="{{s.go}}" style="{{stripBtn}}"><span aria-hidden="true" style="{{track}}"><span style="{{s.fill}}"></span></span></button>
@@ -116,7 +116,7 @@ body{margin:0}
     </div>
     </sc-if>
     <sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
-      <h2 id="calm-jy-title-c" style="{{h2}}">سلة ترافقك في كل خطواتك</h2>
+      <h2 id="calm-jy-title-c" style="{{h2}}">سلة معاك في كل خطوة</h2>
       <!-- mobile: the three stages are separate blocks one under another; each plays in as it reaches the screen -->
       <sc-for list="{{blocks}}" as="a" hint-placeholder-count="3">
         <div ref="{{a.ref}}" class="{{a.holdCls}}" style="{{a.blockSt}}">
