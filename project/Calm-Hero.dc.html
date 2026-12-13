@@ -18,6 +18,7 @@ body{margin:0}
 @keyframes hxLine{from{opacity:0;transform:translateY(55%) rotate(1.5deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 @keyframes hxPhoto{0%{width:32%;height:62%;opacity:0;transform:rotate(-6deg) translateY(24px)}40%{opacity:1}100%{width:100%;height:100%;opacity:1;transform:none}}
 @keyframes hxPhotoI{from{transform:scale(1.35) rotate(4deg);filter:blur(10px) saturate(.4)}to{transform:none;filter:none}}
+@keyframes hxPhotoM{from{transform:translateY(32px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 @keyframes hxPhotoC{from{transform:translateY(40px) rotate(-4deg) scale(.86);opacity:0;filter:blur(12px) saturate(.4)}to{transform:none;opacity:1;filter:none}}
 @keyframes hxTq0{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes hxTq1{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
@@ -28,6 +29,7 @@ body{margin:0}
 .hx-line{animation:hxLine 1s cubic-bezier(.16,1,.3,1) both;transform-origin:right bottom}
 .hx-photo{animation:hxPhoto 1.2s cubic-bezier(.22,1.15,.36,1) .1s both}
 .hx-photoI{animation:hxPhotoI 1.3s cubic-bezier(.16,1,.3,1) .1s both}
+.hx-photoM{animation:hxPhotoM 1s cubic-bezier(.16,1,.3,1) .1s both}
 .hx-photoC{animation:hxPhotoC 1.1s cubic-bezier(.22,1.15,.36,1) .1s both}
 .hx-toast{animation:hxToast .9s cubic-bezier(.34,1.45,.64,1) .55s both}
 .hx-card{animation:hxCard 1s cubic-bezier(.34,1.35,.64,1) .35s both}
@@ -178,8 +180,8 @@ body{margin:0}
   </div>
 
   <div style="margin:32px 20px 0">
-    <div class="hx hx-photoC" style="position:relative;aspect-ratio:4 / 5;border-radius:36px;corner-shape:squircle;overflow:hidden;isolation:isolate">
-      <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><video src="{{p.vsrc}}" poster="{{p.src}}" data-i="{{p.i}}" muted playsinline preload="auto" disablepictureinpicture role="img" aria-label="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" ref="{{p.vref}}" style="{{p.st}}"></video></sc-for>
+    <div class="hx hx-photoM" style="position:relative;aspect-ratio:4 / 5;border-radius:36px;corner-shape:squircle;overflow:hidden;isolation:isolate">
+      <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><img src="{{p.src}}" alt="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" decoding="async" style="{{p.ist}}"><sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><video src="{{p.vsrc}}" poster="{{p.src}}" data-i="{{p.i}}" muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true" width="600" height="800" ref="{{p.vref}}" style="{{p.vst}}"></video></sc-if></sc-for>
     </div>
   </div>
 
@@ -393,7 +395,10 @@ class Component extends DCLogic {
     const SL = [["280c359119fccc6d33264a1e755f5eea", "تاجرة عطور تغلّف زجاجة عطر بورق نعناعي داخل علبة تركوازية في بيتها", "50% 30%", "621d4bf57a2486ecc068fc791a5c84f2"], ["4602e7b823e734f822cb120dd1899f15", "صاحب محمصة قهوة يضحك وابنته تغلق كيس قهوة تركوازيًا", "45% 40%", "07a314058f3dbbe43e314d717989e32c"], ["a983174e02a7ecff209285e1fca50eb2", "شريكان يجهّزان طلبات العملاء في علب تركوازية ونعناعية", "50% 40%", "993963795d52dc891541c87d3725107e"]];
     const ph = s.ph || 0;
     const slides = SL.map((x, i) => ({ src: '/_blob/' + x[0], vsrc: '/_blob/' + x[3], vref: this._vref, i: i, alt: x[1], hid: i === ph ? 'false' : 'true',
-      st: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] + ';opacity:' + (i === ph ? 1 : 0) + ';filter:blur(' + (i === ph ? 0 : 8) + 'px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s cubic-bezier(.2,.7,.2,1)' }));
+      st: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] + ';opacity:' + (i === ph ? 1 : 0) + ';filter:blur(' + (i === ph ? 0 : 8) + 'px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s cubic-bezier(.2,.7,.2,1)',
+      // phone: plain photos cross-fade (no blur); only the shown photo gets its clip on top, so the phone keeps few layers in memory
+      on: i === ph, ist: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] + ';opacity:' + (i === ph ? 1 : 0) + ';transition:opacity 1s cubic-bezier(.2,.7,.2,1)',
+      vst: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] }));
     const TQ = [['3 طلبات عطور جديدة', 'مدفوعة، وبوالص شحنها جاهزة'], ['اشتراكات القهوة تجدّدت', '24 عميلًا دفعوا تلقائيًا هذا الصباح'], ['طلبات أمس وصلت كلها', '23 عميلًا استلموا في موعدهم']];
     const toast = [{ t1: TQ[ph][0], t2: TQ[ph][1], i0: ph === 0, i1: ph === 1, i2: ph === 2, ist: 'flex:none;display:flex;color:#004956;animation:hxTq' + ph + ' .5s cubic-bezier(.16,1,.3,1) both', st: 'display:block;min-width:0;animation:hxTq' + ph + ' .5s cubic-bezier(.16,1,.3,1) both' }];
     return {
