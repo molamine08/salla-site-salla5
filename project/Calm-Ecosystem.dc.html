@@ -102,8 +102,7 @@ class Component extends DCLogic {
       ['22343facc8338e0c1223a14d05fceebb', 245], ['716e4bbbbb0d431a1485fff1fe9e854a', 550], ['2355e5db50a851e1bcf2bce09001f046', 105], ['21ef2c93b2c328a1f31fbd57faeab4a4', 507], ['74f36fdf0c3da11ed752e1f38b4b730c', 190],
       ['8837bf6bb7424d7ec8679c0eb4fc4466', 422], ['6298e26b266677a2da998df2c478c225', 157], ['27f55a470d64dcb650697ac6456bba59', 262], ['c4ea991094a899e0788427315abe95d8', 486], ['26af3dd8918c7fecd53f0cc338eb5332', 313]
     ];
-    const ar = ['1 / 1', '4 / 5', '5 / 4', '1 / 1', '4 / 5'];
-    const gap = c ? 8 : 12, rad = c ? 18 : 28;
+        const gap = c ? 8 : 12, rad = c ? 28 : 44;
     const dur = [44, 52, 40], dir = ['mwUp', 'mwDn', 'mwUp'];
     return [0, 1, 2].map(ci => {
       const own = L.slice(ci * 5, ci * 5 + 5).map((x, k) => {
@@ -111,7 +110,7 @@ class Component extends DCLogic {
         const w = Math.min(74, Math.sqrt(0.2 * r) * 100, 52 * r);
         return {
           src: '/_blob/' + x[0],
-          st: 'display:flex;align-items:center;justify-content:center;margin-bottom:' + gap + 'px;aspect-ratio:' + ar[(k + ci * 2) % 5] + ';background:#fff;border-radius:' + rad + 'px;corner-shape:squircle',
+          st: 'display:flex;align-items:center;justify-content:center;margin-bottom:' + gap + 'px;aspect-ratio:1 / 1;background:#fff;border-radius:' + rad + 'px;corner-shape:squircle',
           ist: 'display:block;width:' + w.toFixed(1) + '%;height:auto'
         };
       });
