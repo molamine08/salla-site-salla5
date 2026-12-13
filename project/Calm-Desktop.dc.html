@@ -121,7 +121,7 @@ input::placeholder{color:rgba(0,60,71,.64)}
     <dc-import name="Calm-Nav" compact="{{ false }}" hint-size="100%,72px"></dc-import>
   </div>
 
-  <main id="main" ref="{{ mainRef }}" style="position:relative;z-index:1;background:#fff;border-radius:0 0 56px 56px;corner-shape:squircle;overflow:clip;box-shadow:0 24px 48px -16px rgba(0,40,48,.10)">
+  <main id="main" ref="{{ mainRef }}" style="position:relative;z-index:1;background:#fff;border-radius:0 0 56px 56px;corner-shape:squircle;overflow:clip;box-shadow:0 16px 32px -24px rgba(0,40,48,.07)">
     <dc-import name="Calm-Hero" compact="{{ false }}" hint-size="100%,760px"></dc-import>
     <dc-import name="Calm-Proof" compact="{{ false }}" hint-size="100%,720px"></dc-import>
     <dc-import name="Calm-Mushammir" compact="{{ false }}" hint-size="100%,700px"></dc-import>
@@ -135,7 +135,7 @@ input::placeholder{color:rgba(0,60,71,.64)}
   </main>
 
   <!-- Calm-Footer provides the <footer> landmark -->
-  <div style="position:sticky;bottom:0;z-index:0;margin-top:-56px;padding-top:56px;background:#FCFCFC"><dc-import name="Calm-Footer" compact="{{ false }}" hint-size="100%,480px"></dc-import></div>
+  <div style="position:sticky;bottom:0;z-index:0;margin-top:-56px;padding-top:56px;background:#FCFCFC"><div ref="{{ footRef }}" style="transform-origin:50% 100%;will-change:transform"><dc-import name="Calm-Footer" compact="{{ false }}" hint-size="100%,480px"></dc-import></div></div>
 
 </div>
 </x-dc>
@@ -210,8 +210,33 @@ class Component extends DCLogic {
     window.addEventListener('wheel', onWheel, { passive: false });
     this._unSmooth = () => { window.removeEventListener('wheel', onWheel); cancelAnimationFrame(raf); };
   }
+  // Footer reveal with give: as the page lifts off the pinned footer, the footer rises into place on a spring,
+  // lagging a little and settling with a slight overshoot. Reduced motion = static.
+  _foot() {
+    if (!this._f || !this._m) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let y = 0, v = 0, sc = 0, sv = 0, raf = 0, tY = 0, tS = 0;
+    const target = () => {
+      const vh = window.innerHeight || 800, fh = this._f.offsetHeight || 480;
+      const p = Math.max(0, Math.min(1, (vh - this._m.getBoundingClientRect().bottom) / fh));
+      tY = (1 - p) * 96; tS = (1 - p) * 0.05;
+    };
+    const step = () => {
+      target();
+      v = (v + (tY - y) * 0.09) * 0.78; y += v;
+      sv = (sv + (tS - sc) * 0.09) * 0.78; sc += sv;
+      this._f.style.transform = 'translateY(' + y.toFixed(2) + 'px) scale(' + (1 - sc).toFixed(4) + ')';
+      raf = (Math.abs(v) + Math.abs(tY - y) < 0.05 && Math.abs(sv) + Math.abs(tS - sc) < 0.0005) ? 0 : requestAnimationFrame(step);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+    target(); y = tY; sc = tS; this._f.style.transform = 'translateY(' + y + 'px) scale(' + (1 - sc) + ')';
+    document.addEventListener('scroll', kick, { capture: true, passive: true });
+    window.addEventListener('resize', kick);
+    this._unFoot = () => { document.removeEventListener('scroll', kick, { capture: true }); window.removeEventListener('resize', kick); cancelAnimationFrame(raf); };
+  }
   componentDidMount() {
     setTimeout(() => this._smooth(), 300);
+    setTimeout(() => this._foot(), 300);
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this._io = new IntersectionObserver((es) => {
@@ -225,8 +250,8 @@ class Component extends DCLogic {
     // sections arrive as their imports load: look again a few times
     this._t = setInterval(() => { this._scan(); if (++this._n > 20) clearInterval(this._t); }, 250);
   }
-  componentWillUnmount() { if (this._unSmooth) this._unSmooth(); clearInterval(this._t); if (this._io) this._io.disconnect(); }
-  renderVals() { return { mainRef: (el) => { this._m = el; } }; }
+  componentWillUnmount() { if (this._unFoot) this._unFoot(); if (this._unSmooth) this._unSmooth(); clearInterval(this._t); if (this._io) this._io.disconnect(); }
+  renderVals() { return { mainRef: (el) => { this._m = el; }, footRef: (el) => { this._f = el; } }; }
 }
 </script>
 </body>
