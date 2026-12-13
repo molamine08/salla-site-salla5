@@ -27,7 +27,7 @@ body{margin:0}
 <section id="calm-plans" aria-labelledby="calm-plans-t" style="{{sec}}"><div class="nx-aur" aria-hidden="true"><span class="a" style="right:-8%;top:10%;width:38%;aspect-ratio:1;background:radial-gradient(circle,#92F0FF 0%,transparent 65%)"></span><span class="b" style="left:-8%;bottom:0;width:34%;aspect-ratio:1;background:radial-gradient(circle,#FFAF83 0%,transparent 65%)"></span></div>
   <div style="{{wrap}}">
     <div style="{{headRow}}">
-      <div style="min-width:0">
+      <div style="min-width:0;align-self:stretch">
         <h2 id="calm-plans-t" style="{{h2}}">ابدأ مجانًا، وكبّر باقتك مع&nbsp;تجارتك</h2>
       </div>
       <div role="radiogroup" aria-label="مدة الاشتراك" style="{{seg}}">
@@ -66,7 +66,7 @@ body{margin:0}
         <div aria-hidden="true" style="margin-top:16px;display:flex;justify-content:center;gap:8px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="{{d.st}}"></span></sc-for></div>
       </sc-if>
       <div style="{{foot}}">
-        <p style="margin:0;flex:1;min-width:0;color:rgba(0,60,71,.72)"><span><span style="font-weight:700;color:#003C47;direction:ltr;unicode-bidi:isolate">+68</span> <span style="font-weight:700;color:#003C47">ألف متجر</span> نشط يبيعون على سلة. الاشتراك السنوي يوفّر عليك شهرين، وتقدر ترقّي باقتك متى احتجت من لوحة متجرك.</span></p>
+        <p style="margin:0;flex:1;min-width:0;color:rgba(0,60,71,.72)"><span><span style="font-weight:700;color:#003C47;direction:ltr;unicode-bidi:isolate">+68</span> <span style="font-weight:700;color:#003C47">ألف متجر</span> نشط يبيعون على سلة.<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"> الاشتراك السنوي يوفّر عليك شهرين، وتقدر ترقّي باقتك متى احتجت من لوحة متجرك.</sc-if><sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"> ترقّي باقتك متى احتجت.</sc-if></span></p>
         <a href="#" class="nx-btn nx-s" style="{{compare}}">قارن الباقات</a>
       </div>
       </div>
@@ -90,7 +90,7 @@ class Component extends DCLogic {
     return {
       sec: (c ? 'padding:64px 0' : 'padding:128px 0') + ';position:relative;isolation:isolate',
       wrap: c ? 'padding:0 12px' : 'max-width:1264px;margin:0 auto;padding:0 32px;box-sizing:border-box',
-      headRow: c ? 'padding:0 8px;display:flex;flex-direction:column;gap:20px;align-items:flex-start' : 'padding:0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px',
+      headRow: c ? 'padding:0 8px;display:flex;flex-direction:column;gap:20px;align-items:center' : 'padding:0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px',
       h2: c ? 'margin:0;font-size:28px;line-height:36px;font-weight:700;color:#003C47' : 'margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47',
       lead: c ? 'margin:12px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)' : 'margin:16px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)',
       seg: 'flex:none;display:inline-flex;gap:2px;padding:4px;border-radius:9999px;background:#F4F4F4',
@@ -102,6 +102,7 @@ class Component extends DCLogic {
       per: yr ? '/ سنويًا' : '/ شهريًا',
       tray: c ? 'margin-top:28px' : 'margin-top:40px;padding:4px;border-radius:48px;corner-shape:squircle;background:#F6F6F6',
       compact: c,
+      wide: !c,
       listLabel: c ? 'الباقات، اسحب لرؤية المزيد' : 'الباقات',
       listCls: c ? 'nx-scroller' : '',
       listTab: c ? '0' : null,
