@@ -379,7 +379,7 @@ class Component extends DCLogic {
       this._after(2000, () => this._press());
     };
     const running = m === 'run';
-    const SL = [["280c359119fccc6d33264a1e755f5eea", "تاجرة عطور تغلّف زجاجة عطر بورق نعناعي داخل علبة تركوازية في بيتها", "50% 30%", "d97a971943a261e3d0b7583e54d18500"], ["4602e7b823e734f822cb120dd1899f15", "صاحب محمصة قهوة يضحك وابنته تغلق كيس قهوة تركوازيًا", "45% 40%", "152eb639943485f4fd5db9740103022a"], ["a983174e02a7ecff209285e1fca50eb2", "شريكان يجهّزان طلبات العملاء في علب تركوازية ونعناعية", "50% 40%", "cdc63a27a6bb3ce8293af09077a5c26e"]];
+    const SL = [["280c359119fccc6d33264a1e755f5eea", "تاجرة عطور تغلّف زجاجة عطر بورق نعناعي داخل علبة تركوازية في بيتها", "50% 30%", "621d4bf57a2486ecc068fc791a5c84f2"], ["4602e7b823e734f822cb120dd1899f15", "صاحب محمصة قهوة يضحك وابنته تغلق كيس قهوة تركوازيًا", "45% 40%", "07a314058f3dbbe43e314d717989e32c"], ["a983174e02a7ecff209285e1fca50eb2", "شريكان يجهّزان طلبات العملاء في علب تركوازية ونعناعية", "50% 40%", "993963795d52dc891541c87d3725107e"]];
     const ph = s.ph || 0;
     const slides = SL.map((x, i) => ({ src: '/_blob/' + x[0], vsrc: '/_blob/' + x[3], vref: this._vref, i: i, alt: x[1], hid: i === ph ? 'false' : 'true',
       st: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] + ';opacity:' + (i === ph ? 1 : 0) + ';filter:blur(' + (i === ph ? 0 : 8) + 'px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s cubic-bezier(.2,.7,.2,1)' }));
