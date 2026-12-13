@@ -432,5 +432,12 @@
     "content_type": "video/mp4",
     "size_bytes": 832797,
     "sha256": "73d26907935c15f2df6b1b90603e9318f8302fd066cc25246e1bfb71233d5f5b"
+  },
+  {
+    "id": "a858dc329dbdb30820a4bf7ca0b19947",
+    "file": "a858dc329dbdb30820a4bf7ca0b19947.jpg",
+    "content_type": "image/jpeg",
+    "size_bytes": 142134,
+    "sha256": "105cb3fe7dfc5c19706d50cbf2b0aa62d56a502c1b92a13779312803c7bdc0b1"
   }
 ]
