@@ -108,7 +108,7 @@ class Component extends DCLogic {
     return [0, 1, 2].map(ci => {
       const own = L.slice(ci * 5, ci * 5 + 5).map((x, k) => {
         const r = x[1] / 160;
-        const w = Math.min(70, Math.sqrt(0.12 * r) * 100, 42 * r);
+        const w = Math.min(74, Math.sqrt(0.2 * r) * 100, 52 * r);
         return {
           src: '/_blob/' + x[0],
           st: 'display:flex;align-items:center;justify-content:center;margin-bottom:' + gap + 'px;aspect-ratio:' + ar[(k + ci * 2) % 5] + ';background:#fff;border-radius:' + rad + 'px;corner-shape:squircle',
