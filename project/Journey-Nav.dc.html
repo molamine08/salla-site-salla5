@@ -31,13 +31,13 @@ body{margin:0}
       <a href="#" class="nx-navlink" style="{{link}}">الموارد<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="#737373" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></a>
     </nav>
     <div style="display:flex;align-items:center;gap:8px">
-      <a href="#" class="nx-navlink" style="{{login}}">تسجيل الدخول</a>
+      <a href="#" class="nx-navlink nx-b6" style="{{login}}">تسجيل الدخول</a>
       <a href="#" class="nx-btn nx-p" style="height:44px;padding:0 20px;border-radius:14px;background:#A4FFE5;color:#004956;font-size:14px;font-weight:500;line-height:1;display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box;white-space:nowrap">أنشئ متجرك مجانًا</a>
     </div>
   </sc-if>
 
   <sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
-    <a href="#" class="nx-navlink" style="{{loginC}}">تسجيل الدخول</a>
+    <a href="#" class="nx-navlink nx-b6" style="{{loginC}}">تسجيل الدخول</a>
     <button type="button" ref="{{refBtn}}" onClick="{{toggle}}" aria-label="القائمة" aria-expanded="{{expanded}}" aria-controls="jy-nav-menu" class="nx-btn nx-s" style="width:44px;height:44px;border-radius:12px;background:#F4F4F4;border:0;padding:0;display:flex;align-items:center;justify-content:center;color:#333;flex:none">
       <sc-if value="{{closed}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 5L20 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 12L20 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M4 19L20 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
       <sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18.9991 19L5 5.00098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><path d="M19 5L5.00092 18.999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg></sc-if>
