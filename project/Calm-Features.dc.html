@@ -22,6 +22,7 @@ body{margin:0}
 .ft-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .ft-more>div{overflow:hidden;min-height:0}
 .ft-row>li:hover .ft-more,.ft-row>li:focus-within .ft-more{grid-template-rows:1fr;opacity:1;transition-delay:0s,.15s}
+.ft-row>li:hover>span:last-child,.ft-row>li:focus-within>span:last-child{opacity:1!important}
 @media (prefers-reduced-motion:reduce){.ft-row>li,.ft-more{transition:none!important}}
 </style>
 </helmet>
