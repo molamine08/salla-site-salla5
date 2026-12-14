@@ -62,7 +62,7 @@ body{margin:0}
 
     <div style="position:relative;width:86%;margin-inline:auto;height:clamp(520px, calc(100vh - 200px), 640px)">
       <div class="hx hx-photo" style="position:absolute;top:0;right:0;width:100%;height:100%;border-radius:48px;corner-shape:squircle;overflow:hidden;isolation:isolate"><div class="hx hx-photoI" style="position:absolute;inset:0">
-        <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><video src="{{p.vsrc}}" poster="{{p.src}}" data-i="{{p.i}}" muted playsinline preload="auto" disablepictureinpicture role="img" aria-label="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" ref="{{p.vref}}" style="{{p.st}}"></video></sc-for>
+        <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><video src="{{p.vsrc}}" poster="{{p.src}}" data-i="{{p.i}}" muted playsinline preload="{{p.pre}}" disablepictureinpicture role="img" aria-label="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" ref="{{p.vref}}" style="{{p.st}}"></video></sc-for>
       </div></div>
       <div aria-hidden="true" dir="rtl" ref="{{dotsRef}}" style="position:absolute;left:0;right:0;bottom:-36px;display:flex;justify-content:center;gap:8px;direction:rtl"><sc-for list="{{heroDots}}" as="d" hint-placeholder-count="3"><span style="{{d.st}}"><span style="{{d.fs}}"></span></span></sc-for></div>
 
@@ -428,7 +428,7 @@ class Component extends DCLogic {
     const running = m === 'run';
     const SL = [["280c359119fccc6d33264a1e755f5eea", "تاجرة عطور تغلّف زجاجة عطر بورق نعناعي داخل علبة تركوازية في بيتها", "50% 30%", "621d4bf57a2486ecc068fc791a5c84f2"], ["4602e7b823e734f822cb120dd1899f15", "صاحب محمصة قهوة يضحك وابنته تغلق كيس قهوة تركوازيًا", "45% 40%", "07a314058f3dbbe43e314d717989e32c"], ["a983174e02a7ecff209285e1fca50eb2", "شريكان يجهّزان طلبات العملاء في علب تركوازية ونعناعية", "50% 40%", "993963795d52dc891541c87d3725107e"]];
     const ph = s.ph || 0;
-    const slides = SL.map((x, i) => ({ src: '/_blob/' + x[0], vsrc: '/_blob/' + x[3], vref: this._vref, i: i, alt: x[1], hid: i === ph ? 'false' : 'true',
+    const slides = SL.map((x, i) => ({ src: '/_blob/' + x[0], vsrc: '/_blob/' + x[3], vref: this._vref, i: i, pre: i === ph ? 'auto' : 'none', alt: x[1], hid: i === ph ? 'false' : 'true',
       st: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] + ';opacity:' + (i === ph ? 1 : 0) + ';filter:blur(' + (i === ph ? 0 : 8) + 'px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s cubic-bezier(.2,.7,.2,1)',
       // phone: plain photos cross-fade (no blur); only the shown photo gets its clip on top, so the phone keeps few layers in memory
       on: i === ph, ist: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;object-position:' + x[2] + ';opacity:' + (i === ph ? 1 : 0) + ';transition:opacity 1s cubic-bezier(.2,.7,.2,1)',

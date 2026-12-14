@@ -23,24 +23,26 @@ html.is-loading,html.is-loading body{overflow:hidden}
 <script src="app.js"></script>
 <script>DC.mount(document.getElementById('app'), 'Shell');</script>
 <script>(function(){
-  /* loading screen: stays until fonts, every image (lazy ones too) and the hero videos are ready; 12s cap */
+  /* loading screen: stays until the fonts, the images in the first screen and the shown hero video are ready (6s cap); the rest keeps loading lazily */
   var boot=document.getElementById('boot'),bar=boot.querySelector('.bf'),app=document.getElementById('app');
-  var total=0,done=0,finished=false;
+  var total=0,done=0,finished=false,vh=innerHeight;
   function step(){done++;bar.style.width=Math.max(4,Math.round(done/total*100))+'%';if(done>=total)finish();}
   function finish(){if(finished)return;finished=true;bar.style.width='100%';
     setTimeout(function(){boot.classList.add('done');document.documentElement.classList.remove('is-loading');
-      setTimeout(function(){boot.remove();},500);},200);}
+      setTimeout(function(){boot.remove();},500);},150);}
   function track(p){total++;p.then(step,step);}
-  track(document.fonts?document.fonts.ready:Promise.resolve());
-  track(new Promise(function(r){document.readyState==='complete'?r():addEventListener('load',r,{once:true});}));
+  function cap(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(r,ms);})]);}
+  track(cap(document.fonts?document.fonts.ready:Promise.resolve(),3000));
   Array.prototype.forEach.call(app.querySelectorAll('img'),function(im){
-    if(im.loading==='lazy')im.loading='eager';
+    if(im.loading==='lazy'||im.getAttribute('aria-hidden')==='true')return;
+    var r=im.getBoundingClientRect();if(r.top>vh||r.bottom<0||r.width===0)return;
     track(im.complete?Promise.resolve():new Promise(function(r){im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true});}));
   });
   Array.prototype.forEach.call(app.querySelectorAll('video'),function(v){
-    track(v.readyState>=2?Promise.resolve():new Promise(function(r){v.addEventListener('loadeddata',r,{once:true});v.addEventListener('error',r,{once:true});setTimeout(r,8000);}));
+    if(v.getAttribute('aria-hidden')==='true')return;
+    track(cap(v.readyState>=2?Promise.resolve():new Promise(function(r){v.addEventListener('loadeddata',r,{once:true});v.addEventListener('error',r,{once:true});}),4000));
   });
-  setTimeout(finish,12000);
+  setTimeout(finish,6000);
 })();</script>
 </body>
 </html>
