@@ -16,12 +16,12 @@ SAR = ('<span role="img" aria-label="ريال سعودي" style="display:block;f
 
 def row(order, c, label, rev):
     k = 0.72 if c else 1
-    tw, th, r, gap = (132, 76, 20, 8) if c else (184, 104, 28, 12)
+    tw, th, r, gap = (120, 72, 18, 8) if c else (168, 96, 24, 12)
     def lis(hidden):
         out = []
         for i in order:
             bid, alt, w, h = LOGOS[i]
-            out.append('<li style="display:flex;align-items:center;justify-content:center;flex:none;width:%dpx;height:%dpx;margin-inline-end:%dpx;border-radius:%dpx;corner-shape:squircle;background:#F6F6F6">'
+            out.append('<li style="display:flex;align-items:center;justify-content:center;flex:none;width:%dpx;height:%dpx;margin-inline-end:%dpx;border-radius:%dpx;corner-shape:squircle;background:#fff">'
                        '<img src="/_blob/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async" style="display:block;width:%dpx;height:%dpx"></li>'
                        % (tw, th, gap, r, bid, '' if hidden else alt, round(w * k), round(h * k), round(w * k), round(h * k)))
         return '\n'.join(out)
@@ -36,7 +36,7 @@ STATS = [('طلب عبر متاجر سلة', '<span class="nx-num">250</span> م
 
 def stats(c):
     if c:
-        items = ''.join('<div style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:24px;corner-shape:squircle;background:#F6F6F6">'
+        items = ''.join('<div style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:24px;corner-shape:squircle;background:#fff">'
                         '<dt style="color:rgba(0,60,71,.68)">%s</dt><dd style="margin:0;font-size:22px;line-height:28px;font-weight:600;color:#003C47;white-space:nowrap">%s</dd></div>' % s for s in STATS)
         return '<dl style="margin:24px 0 0;display:flex;flex-direction:column;gap:8px">%s</dl>' % items
     items = ''.join('<div style="margin:0;padding:32px 24px;border-radius:36px;corner-shape:squircle;background:#F6F6F6;display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:center;gap:8px">'
@@ -45,24 +45,23 @@ def stats(c):
 
 def section(c):
     sid = 'calm-merch-title' + ('-c' if c else '')
+    pill = '<span style="display:inline-flex;flex:none;height:32px;padding:0 14px;border-radius:9999px;background:#fff;color:#005232;font-size:13px;line-height:32px;font-weight:600">الأكبر في السعودية</span>'
+    head = ('<div style="padding:0 20px">%s<h2 id="%s" style="margin:16px 0 0;font-size:24px;line-height:32px;font-weight:700;color:#003C47">أكثر من <span class="nx-num">70,000</span> تاجر يبيعون على&nbsp;سلة</h2>'
+            '<p style="margin:8px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">من محل صغير في حيّك، إلى أكبر العلامات في المملكة.</p></div>' % (pill, sid)) if c else \
+           ('<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 48px"><div><h2 id="%s" style="margin:0;font-size:32px;line-height:40px;font-weight:700;color:#003C47">أكثر من <span class="nx-num">70,000</span> تاجر يبيعون على&nbsp;سلة</h2>'
+            '<p style="margin:8px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">من محل صغير في حيّك، إلى أكبر العلامات في المملكة.</p></div>%s</div>' % (sid, pill))
     return '''<section aria-labelledby="%s" style="padding:%s">
   <div style="%s">
-    <span style="display:inline-flex;height:32px;padding:0 14px;border-radius:9999px;background:#EFFBF6;color:#005232;font-size:13px;line-height:32px;font-weight:600">الأكبر في السعودية</span>
-    <h2 id="%s" ref="{{numRef}}" aria-label="أكثر من 70,000 تاجر اختاروا سلة" style="margin:%s 0 0;font-weight:700">
-      <span class="nx-num" aria-hidden="true" style="display:block;font-size:%s;color:#004956;letter-spacing:-0.02em">+{{n}}</span>
-      <span aria-hidden="true" style="display:block;margin-top:%s;font-size:%s;font-weight:500;color:#003C47">تاجر اختاروا سلة لتجارتهم</span>
-    </h2>
-  </div>
-  <div style="%s">
-    %s
-    <div style="margin-top:%dpx">%s</div>
+    <div style="background:#F5F5F5;border-radius:%dpx;corner-shape:squircle;padding:%s;overflow:hidden">
+      %s
+      <div style="margin-top:%dpx">%s<div style="margin-top:%dpx">%s</div></div>
+    </div>
   </div>
 </section>''' % (
         sid, '16px 0 48px' if c else '32px 0 64px',
-        'padding:0 20px;text-align:center' if c else 'max-width:1200px;margin:0 auto;padding:0 32px;text-align:center',
-        sid, '16px' if c else '24px', '72px;line-height:80px' if c else '128px;line-height:128px',
-        '4px' if c else '12px', '18px;line-height:28px' if c else '24px;line-height:32px',
-        'margin-top:32px' if c else 'max-width:1264px;margin:56px auto 0;padding:0 32px',
+        'padding:0 8px' if c else 'max-width:1264px;margin:0 auto;padding:0 32px',
+        32 if c else 48, '24px 0' if c else '48px 0',
+        head, 24 if c else 40,
         row(range(10), c, 'متاجر على سلة', False), 8 if c else 12, row(ROW2, c, None, True))
 
 TPL = '''<!doctype html>
@@ -102,35 +101,9 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900},"compact":{"editor":"boolean","default":false}}'>
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.N = 70000;
-    this.state = { n: this.N };
-    this._el = null; this._io = null; this._raf = 0; this._done = false;
-    this.numRef = (el) => { this._el = el; };
-  }
-  _rm() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
-  componentDidMount() {
-    // the count runs once, the first time the number comes into view
-    if (this._rm() || typeof IntersectionObserver === 'undefined' || !this._el) return;
-    this.setState({ n: 0 });
-    this._io = new IntersectionObserver((es) => {
-      if (!es[0].isIntersecting || this._done) return;
-      this._done = true; this._io.disconnect();
-      const t0 = performance.now(), D = 1600;
-      const tick = (now) => {
-        const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
-        this.setState({ n: Math.round(this.N * e) });
-        if (p < 1) this._raf = requestAnimationFrame(tick);
-      };
-      this._raf = requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
-    this._io.observe(this._el);
-  }
-  componentWillUnmount() { if (this._io) this._io.disconnect(); cancelAnimationFrame(this._raf); }
   renderVals() {
     const c = this.props.compact ?? false;
-    return { wide: !c, compact: c, numRef: this.numRef, n: this.state.n.toLocaleString('en-US') };
+    return { wide: !c, compact: c };
   }
 }
 </script>
