@@ -94,17 +94,24 @@ class Component extends DCLogic {
   }
   _layout() {
     const cv = this._cv; if (!cv) return;
-    const d = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    const d = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
     cv.width = Math.round(w * d); cv.height = Math.round(h * d);
-    const W = cv.width, H = cv.height, cols = Math.round(Math.sqrt(this.N * W / H)), rows = Math.ceil(this.N / cols);
-    const px = W / cols, py = H / rows;
-    this._g = { W, H, cols, px, py, s: Math.max(1, Math.min(px, py) * 0.58) };
+    const W = cv.width, H = cv.height;
+    // 70,000 = cols x rows exactly, so the grid has no half row; pick the shape nearest the box
+    const shapes = [[500, 140], [400, 175], [350, 200], [280, 250], [250, 280]];
+    let best = shapes[0];
+    for (const sh of shapes) if (Math.abs(Math.log((sh[0] / sh[1]) / (W / H))) < Math.abs(Math.log((best[0] / best[1]) / (W / H)))) best = sh;
+    const cols = best[0], rows = best[1];
+    // whole device pixels per dot, so every dot and gap is identical (no stripes)
+    const p = Math.max(2, Math.floor(Math.min(W / cols, H / rows)));
+    const gap = Math.max(1, Math.round(p * 0.4));
+    this._g = { W, H, cols, px: p, py: p, s: p - gap, ox: Math.floor((W - cols * p) / 2), oy: Math.floor((H - rows * p) / 2) };
     this._base = null; this._paint(performance.now());
   }
   _dots(ctx, p) {
-    const { cols, px, py, s } = this._g, th = this._th, o = (px - s) / 2, oy = (py - s) / 2;
-    ctx.fillStyle = 'rgba(0,73,86,.30)';
-    for (let i = 0; i < this.N; i++) { if (th[i] > p) continue; const c = i % cols, r = (i / cols) | 0; ctx.fillRect(c * px + o, r * py + oy, s, s); }
+    const { cols, px, s, ox, oy } = this._g, th = this._th;
+    ctx.fillStyle = 'rgba(0,73,86,.32)';
+    for (let i = 0; i < this.N; i++) { if (th[i] > p) continue; const c = i % cols, r = (i / cols) | 0; ctx.fillRect(ox + c * px, oy + r * px, s, s); }
   }
   _kick() { if (!this._raf) this._raf = requestAnimationFrame((t) => this._frame(t)); }
   _frame(t) {
@@ -132,9 +139,9 @@ class Component extends DCLogic {
     const life = 1400, keep = [];
     for (const f of this._fl) {
       const a = (t - f.t0) / life; if (a >= 1) continue; keep.push(f);
-      const al = a < 0.15 ? a / 0.15 : 1 - (a - 0.15) / 0.85, c = f.i % g.cols, r = (f.i / g.cols) | 0, s = g.s * 1.5;
+      const al = a < 0.15 ? a / 0.15 : 1 - (a - 0.15) / 0.85, c = f.i % g.cols, r = (f.i / g.cols) | 0;
       ctx.fillStyle = 'rgba(0,178,128,' + (al * 0.95).toFixed(3) + ')';
-      ctx.fillRect(c * g.px + (g.px - s) / 2, r * g.py + (g.py - s) / 2, s, s);
+      ctx.fillRect(g.ox + c * g.px - 1, g.oy + r * g.px - 1, g.s + 2, g.s + 2);
     }
     this._fl = keep;
   }
