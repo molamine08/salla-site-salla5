@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generates project/Calm-Proof.dc.html: Salla as the largest platform. A big merchant count that counts up,
-two rows of merchant logos in colour on grey tiles moving in opposite directions, then three grey stat cards."""
+"""Generates project/Calm-Merchants.dc.html (under Calm-Proof): Salla as the largest platform. A big merchant count that counts up,
+two rows of merchant logos in colour on grey tiles moving in opposite directions."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -44,38 +44,32 @@ def stats(c):
     return '<dl style="margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;text-align:center">%s</dl>' % items
 
 def section(c):
-    sid = 'calm-proof-title' + ('-c' if c else '')
+    sid = 'calm-merch-title' + ('-c' if c else '')
     return '''<section aria-labelledby="%s" style="padding:%s">
   <div style="%s">
     <span style="display:inline-flex;height:32px;padding:0 14px;border-radius:9999px;background:#EFFBF6;color:#005232;font-size:13px;line-height:32px;font-weight:600">الأكبر في السعودية</span>
-    <h2 id="%s" style="margin:16px 0 0;font-size:%s;font-weight:700;color:#003C47">أكبر منصة للتجارة الإلكترونية في&nbsp;السعودية</h2>
-    <p ref="{{numRef}}" style="margin:%s 0 0">
-      <span class="nx-num" aria-label="أكثر من 70,000 تاجر" style="display:block;font-size:%s;font-weight:700;color:#004956;letter-spacing:-0.02em">+{{n}}</span>
-      <span aria-hidden="true" style="display:block;margin-top:%s;font-size:%s;font-weight:500;color:#003C47">تاجر يبيعون على سلة</span>
-    </p>
+    <h2 id="%s" ref="{{numRef}}" aria-label="أكثر من 70,000 تاجر اختاروا سلة" style="margin:%s 0 0;font-weight:700">
+      <span class="nx-num" aria-hidden="true" style="display:block;font-size:%s;color:#004956;letter-spacing:-0.02em">+{{n}}</span>
+      <span aria-hidden="true" style="display:block;margin-top:%s;font-size:%s;font-weight:500;color:#003C47">تاجر اختاروا سلة لتجارتهم</span>
+    </h2>
   </div>
   <div style="%s">
     %s
     <div style="margin-top:%dpx">%s</div>
   </div>
-  <div style="%s">
-    %s
-  </div>
 </section>''' % (
-        sid, '64px 0' if c else '128px 0 96px',
+        sid, '16px 0 48px' if c else '32px 0 64px',
         'padding:0 20px;text-align:center' if c else 'max-width:1200px;margin:0 auto;padding:0 32px;text-align:center',
-        sid, '28px;line-height:36px' if c else '40px;line-height:48px',
-        '24px' if c else '40px', '72px;line-height:80px' if c else '128px;line-height:128px',
+        sid, '16px' if c else '24px', '72px;line-height:80px' if c else '128px;line-height:128px',
         '4px' if c else '12px', '18px;line-height:28px' if c else '24px;line-height:32px',
         'margin-top:32px' if c else 'max-width:1264px;margin:56px auto 0;padding:0 32px',
-        row(range(10), c, 'متاجر على سلة', False), 8 if c else 12, row(ROW2, c, None, True),
-        'padding:0 20px' if c else 'max-width:1200px;margin:0 auto;padding:0 32px', stats(c))
+        row(range(10), c, 'متاجر على سلة', False), 8 if c else 12, row(ROW2, c, None, True))
 
 TPL = '''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>سلة · الهدوء · الثقة</title>
+<title>سلة · الهدوء · التجار</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -143,5 +137,5 @@ class Component extends DCLogic {
 </body>
 </html>
 '''
-open(os.path.join(ROOT, 'project', 'Calm-Proof.dc.html'), 'w', encoding='utf-8').write(TPL)
+open(os.path.join(ROOT, 'project', 'Calm-Merchants.dc.html'), 'w', encoding='utf-8').write(TPL)
 print('ok', len(TPL))
