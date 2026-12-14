@@ -9,6 +9,13 @@ class Component extends DCLogic {
     this.state = { pop: null };
     this._cv = null; this._tiles = []; this._logos = []; this._popEl = null;
     this.popRef = (el) => { this._popEl = el; };
+    this._head = null; this._ctrl = null; this._cnt = null; this._intro = null; this._vig = 0; this._introDone = false;
+    this.headRef = (el) => { this._head = el; };
+    this.ctrlRef = (el) => { this._ctrl = el; };
+    this.cntRef = (el) => { this._cnt = el; };
+    this._run = null; this._stick = null; this._q = 0; this._inIntro = false;
+    this.runRef = (el) => { this._run = el; };
+    this.stickRef = (el) => { this._stick = el; };
     this.openBig = (e) => { const el = e.currentTarget; this._openBig(+el.getAttribute('data-i')); };
     this.closePop = (e) => { if (e) e.preventDefault(); this._close(); };
     this._k = 1; this._tx = 0; this._ty = 0; this._anim = null; this._spr = new Map();
@@ -22,22 +29,41 @@ class Component extends DCLogic {
   }
   _rm() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
   componentDidMount() { this._mounted = true; this._setup(); }
-  componentWillUnmount() { if (this._outside) document.removeEventListener('pointerdown', this._outside, true); cancelAnimationFrame(this._raf); if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); }
+  componentWillUnmount() { if (this._scrollFn) { document.removeEventListener('scroll', this._scrollFn, true); window.removeEventListener('resize', this._scrollFn); } if (this._outside) document.removeEventListener('pointerdown', this._outside, true); cancelAnimationFrame(this._raf); if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); }
 
   _setup() {
     const cv = this._cv; if (!cv || this._ready) return; this._ready = true;
-    if (this._rm() || typeof IntersectionObserver === 'undefined') this._p = 1;
+    // the opening move replaces the fill: start close on the big stores, then pull back to all 70,000
+    this._p = 1;
+    if (this._rm() || typeof IntersectionObserver === 'undefined') this._introDone = true;
+    this._chrome(this._introDone ? 1 : 0);
     if (typeof ResizeObserver !== 'undefined') { this._ro = new ResizeObserver(() => this._layout()); this._ro.observe(cv); }
     if (typeof IntersectionObserver !== 'undefined') {
       this._io = new IntersectionObserver((es) => {
         this._seen = es[0].isIntersecting;
-        if (this._seen && !this._t0 && this._p < 1) this._t0 = performance.now();
+        this._onScroll();
         if (this._seen) this._kick();
       }, { threshold: 0.2 });
       this._io.observe(cv);
     }
     this._bind(cv);
+    // the section pins in the middle of the screen and the scroll drives the pull-back
+    if (!this._introDone) {
+      this._scrollFn = () => this._onScroll();
+      document.addEventListener('scroll', this._scrollFn, { capture: true, passive: true });
+      window.addEventListener('resize', this._scrollFn, { passive: true });
+    }
     this._layout();
+    this._onScroll();
+  }
+  _onScroll() {
+    const run = this._run, st = this._stick; if (!run || !st || this._introDone && !this._inIntro) return;
+    let sc = run.parentNode, vt = 0;
+    for (; sc && sc.nodeType === 1; sc = sc.parentNode) { const o = getComputedStyle(sc).overflowY; if ((o === 'auto' || o === 'scroll') && sc.scrollHeight > sc.clientHeight + 1) break; }
+    if (sc && sc.nodeType === 1) vt = sc.getBoundingClientRect().top;
+    const r = run.getBoundingClientRect(), top = parseFloat(getComputedStyle(st).top) || 0, span = r.height - st.offsetHeight;
+    const q = span > 0 ? Math.min(1, Math.max(0, (vt + top - r.top) / span)) : 1;
+    if (q !== this._q) { this._q = q; this._kick(); }
   }
 
   _h(i) { let h = (i + 1) * 2654435761 >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return h >>> 0; }
@@ -100,9 +126,41 @@ class Component extends DCLogic {
       return bi < 0 ? null : [bi % cols, (bi / cols) | 0];
     });
     this._k = 1; this._tx = 0; this._ty = 0; this._anim = null; this._base = null; this._spr.clear();
+    this._inIntro = false; this._applyScroll();
     this._paint(performance.now());
   }
-
+  /* ---------- opening move ---------- */
+  _introStart() {
+    const g = this._g, p = g.P / g.d, k = Math.min(this._max(), 64 / p);
+    const a = (this._anch && (this._anch[2] || this._anch.find(Boolean))) || [g.cols / 2, g.rows / 2];
+    let tx = g.w / 2 - (a[0] + .5) * p * k, ty = g.h * 0.58 - (a[1] + .5) * p * k;
+    const save = [this._k, this._tx, this._ty]; this._k = k; this._tx = tx; this._ty = ty; this._clamp(); const out = [this._k, this._tx, this._ty];
+    [this._k, this._tx, this._ty] = save; return out;
+  }
+  // heading, controls and hint show once the field is whole
+  _chrome(v) {
+    [this._head, this._ctrl].forEach((el) => { if (!el) return; el.style.transition = 'opacity .7s cubic-bezier(.2,.7,.2,1)'; el.style.opacity = String(v); el.style.pointerEvents = v ? '' : 'none'; });
+  }
+  // q: 0 at the pin, 1 when the section lets go. Hold close, pull back, then the words.
+  _applyScroll() {
+    if (this._introDone || !this._g) return;
+    const q = this._q, zq = Math.min(1, Math.max(0, (q - 0.08) / 0.7)), e = zq < .5 ? 4 * zq * zq * zq : 1 - Math.pow(-2 * zq + 2, 3) / 2;
+    if (zq < 1) {
+      if (!this._inIntro) { this._inIntro = true; this._from = this._introStart(); this._chrome(0); this._close(); this._cv.style.pointerEvents = 'none'; }
+      const f = this._from;
+      this._k = Math.exp(Math.log(f[0]) * (1 - e)); this._tx = f[1] * (1 - e); this._ty = f[2] * (1 - e);
+      this._vig = 1 - Math.min(1, e * 1.3);
+      if (this._cnt) {
+        const n = Math.min(this.N, Math.round(this.N / (this._k * this._k)));
+        this._cnt.style.opacity = zq > 0.02 ? '1' : '0';
+        const t = this._cnt.querySelector('[data-n]'); if (t) t.textContent = n.toLocaleString('en-US');
+      }
+    } else if (this._inIntro) {
+      this._inIntro = false; this._vig = 0; this._k = 1; this._tx = 0; this._ty = 0;
+      this._chrome(1); this._cv.style.pointerEvents = '';
+      if (this._cnt) { const t = this._cnt.querySelector('[data-n]'); if (t) t.textContent = this.N.toLocaleString('en-US'); this._cnt.style.opacity = '0'; }
+    }
+  }
   /* ---------- input ---------- */
   _bind(cv) {
     const pts = new Map(); let pinch = null, moved = false, downAt = null;
@@ -206,6 +264,10 @@ class Component extends DCLogic {
   _kick() { if (!this._raf) this._raf = requestAnimationFrame((t) => this._frame(t)); }
   _frame(t) {
     this._raf = 0;
+    if (!this._introDone) {
+      const was = this._inIntro; this._applyScroll();
+      if (this._inIntro || was) { this._paint(t); if (!this._seen) return; }
+    }
     if (this._anim) {
       const a = this._anim, q = Math.min(1, (t - a.t0) / a.dur), e = 1 - Math.pow(1 - q, 3);
       this._k = Math.exp(Math.log(a.from[0]) + (Math.log(a.to[0]) - Math.log(a.from[0])) * e);
@@ -294,11 +356,17 @@ class Component extends DCLogic {
       ctx.globalAlpha = al * (css >= 34 ? 0.35 : 0.95); ctx.drawImage(this._sprite(z, '#00B280'), Math.round(x), Math.round(y)); ctx.globalAlpha = 1;
     }
     this._fl = keep;
+    if (this._vig > 0.001) {
+      const cx = g.Wd / 2, cy = g.Hd * 0.58, R = Math.hypot(g.Wd, g.Hd) / 2;
+      const gr = ctx.createRadialGradient(cx, cy, R * 0.18, cx, cy, R * 0.62);
+      gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,' + (1 - this._vig).toFixed(3) + ')');
+      ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = gr; ctx.fillRect(0, 0, g.Wd, g.Hd); ctx.globalCompositeOperation = 'source-over';
+    }
     // field names sit in the middle of each field
     this._labels = [];
     ctx.setTransform(d, 0, 0, d, 0, 0);
     ctx.font = '600 12px "Salla Ping", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    if (this._p >= 1) g.cen.forEach((ce, j) => {
+    if (this._p >= 1 && !this._inIntro) g.cen.forEach((ce, j) => {
       const p = g.P / d, x = this._tx + (ce[0] + .5) * p * k, y = this._ty + (ce[1] + .5) * p * k, wT = ctx.measureText(this.SEC[j][0]).width + 20;
       if (x < 0 || x > g.w || y < 0 || y > g.h) return;
       ctx.fillStyle = 'rgba(255,255,255,.95)'; this._sq(ctx, x - wT / 2, y - 13, wT, 26); ctx.fill();
@@ -323,7 +391,7 @@ class Component extends DCLogic {
     const P = this.state.pop, W = 248;
     const pop = P ? 'display:block;left:' + P.left.toFixed(1) + 'px;' + (P.below ? 'top:' + (P.y + P.gap + 14).toFixed(1) + 'px' : 'bottom:calc(100% - ' + (P.y - P.gap - 14).toFixed(1) + 'px)') : 'display:none';
     const ax = P ? Math.max(20, Math.min(W - 20, P.x - P.left)) : 0;
-    return { wide: !c, compact: c, cvRef: this.cvRef, tileRef: this.tileRef, logoRef: this.logoRef, popRef: this.popRef, openBig: this.openBig, closePop: this.closePop,
+    return { runRef: this.runRef, stickRef: this.stickRef, headRef: this.headRef, ctrlRef: this.ctrlRef, cntRef: this.cntRef, wide: !c, compact: c, cvRef: this.cvRef, tileRef: this.tileRef, logoRef: this.logoRef, popRef: this.popRef, openBig: this.openBig, closePop: this.closePop,
       zoomIn: this.zoomIn, zoomOut: this.zoomOut, zoomReset: this.zoomReset,
       popStyle: 'position:absolute;z-index:3;width:' + W + 'px;box-sizing:border-box;padding:16px;background:#fff;border-radius:24px;corner-shape:squircle;' + pop,
       popArrow: 'position:absolute;left:' + ax + 'px;width:16px;height:16px;margin-left:-8px;background:#fff;border-radius:4px;transform:rotate(45deg);' + (P && P.below ? 'top:-6px' : 'bottom:-6px'),

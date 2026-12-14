@@ -52,25 +52,32 @@ def controls(c):
     btns = ''.join('<button type="button" class="mx-btn" aria-label="%s" onClick="{{%s}}" style="%s">%s</button>' % (lab, fn, BTN, icon(ic))
                    for lab, fn, ic in [('تقريب', 'zoomIn', 'zoom-in'), ('تبعيد', 'zoomOut', 'zoom-out'), ('عرض الكل', 'zoomReset', 'reload')])
     hint = 'قرّب بإصبعين لتكتشف المتاجر' if c else 'قرّب واكتشف المتاجر، واسحب للتنقّل'
-    return ('<div style="position:absolute;left:%dpx;bottom:%dpx;display:flex;gap:2px;padding:4px;border-radius:9999px;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.1),0 4px 12px rgba(0,30,36,.08)">%s</div>'
-            '%s' % (12 if c else 24, 12 if c else 24, btns,
-                    '' if c else '<span aria-hidden="true" style="position:absolute;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;background:#fff;color:rgba(0,60,71,.75);font-size:13px;line-height:32px;pointer-events:none">%s%s</span>' % (icon('search-01', 16), hint)))
+    return ('<div ref="{{ctrlRef}}"><div style="position:absolute;left:%dpx;bottom:%dpx;display:flex;gap:2px;padding:4px;border-radius:9999px;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.1),0 4px 12px rgba(0,30,36,.08)">%s</div>'
+            '%s</div>' % (16 if c else 28, 16 if c else 28, btns,
+                    '' if c else '<span aria-hidden="true" style="position:absolute;right:28px;bottom:28px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;background:#fff;color:rgba(0,60,71,.75);font-size:13px;line-height:32px;pointer-events:none">%s%s</span>' % (icon('search-01', 16), hint)))
+
+def cnt(c):
+    return '<div ref="{{cntRef}}" aria-hidden="true" style="position:absolute;left:50%%;bottom:%s;transform:translateX(-50%%);display:inline-flex;align-items:baseline;gap:8px;padding:10px 20px;border-radius:9999px;background:#fff;color:#003C47;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap"><span data-n class="nx-num" style="font-size:%s;line-height:1.2;font-weight:700">0</span><span style="font-size:15px;font-weight:500;color:rgba(0,60,71,.68)">تاجر</span></div>' % ('24px' if c else '40px', '24px' if c else '32px')
 
 def section(c):
     sid = 'calm-merch-title' + ('-c' if c else '')
     pill = '<span style="display:inline-flex;flex:none;height:32px;padding:0 14px;border-radius:9999px;background:#fff;color:#005232;font-size:13px;line-height:32px;font-weight:600">الأكبر في السعودية</span>'
-    lead = 'أكثر من <span class="nx-num">70,000</span> تاجر، كل مجال في حيّه. قرّب وتعرّف عليهم.'
+    lead = 'كل نقطة هنا متجر، وكل مجال في حيّه. قرّب وتعرّف عليهم.'
+    h2 = 'أكثر من <span class="nx-num" style="color:#004956">70,000</span> تاجر وثقوا في&nbsp;سلة'
     if c:
-        head = ('<div style="position:absolute;top:0;right:0;left:0;padding:24px 20px 0;pointer-events:none">%s<h2 id="%s" style="margin:16px 0 0;font-size:24px;line-height:32px;font-weight:700;color:#003C47">كل نقطة هنا متجر يبيع على&nbsp;سلة</h2>'
-                '<p style="margin:8px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">%s</p></div>' % (pill, sid, lead))
+        head = ('<div ref="{{headRef}}" style="position:absolute;top:0;right:0;left:0;padding:24px 20px 0;pointer-events:none">%s<h2 id="%s" style="margin:16px 0 0;font-size:24px;line-height:32px;font-weight:700;color:#003C47">%s</h2>'
+                '<p style="margin:8px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">%s</p></div>' % (pill, sid, h2, lead))
         mask = 'linear-gradient(180deg,transparent 0,transparent 150px,#000 250px)'
     else:
-        head = ('<div style="position:absolute;top:0;right:0;left:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:48px 48px 0;pointer-events:none"><div><h2 id="%s" style="margin:0;font-size:32px;line-height:40px;font-weight:700;color:#003C47">كل نقطة هنا متجر يبيع على&nbsp;سلة</h2>'
-                '<p style="margin:8px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">%s</p></div>%s</div>' % (sid, lead, pill))
+        head = ('<div ref="{{headRef}}" style="position:absolute;top:0;right:0;left:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:48px 56px 0;pointer-events:none"><div><h2 id="%s" style="margin:0;font-size:32px;line-height:40px;font-weight:700;color:#003C47">%s</h2>'
+                '<p style="margin:8px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">%s</p></div>%s</div>' % (sid, h2, lead, pill))
         mask = 'linear-gradient(180deg,transparent 0,transparent 120px,#000 240px)'
-    return '''<section aria-labelledby="%s" style="padding:%s">
-  <div style="%s">
-    <div role="group" aria-label="خريطة لأكثر من 70 ألف متجر على سلة مجمّعة حسب المجال، مع شعارات بعض التجار" style="position:relative;height:%dpx;background:#F5F5F5;border-radius:%dpx;corner-shape:squircle;overflow:hidden">
+    H = 600 if c else 660
+    vh = 'svh' if c else 'vh'
+    return ('''<section aria-labelledby="%s" style="padding:%s">
+  <div ref="{{runRef}}" style="position:relative;height:calc(''' + str(H) + '''px + 120''' + vh + ''')">
+  <div ref="{{stickRef}}" style="position:sticky;top:max(''' + ('76' if c else '88') + '''px,calc((100''' + vh + ''' - ''' + str(H) + '''px) / 2 + ''' + ('30' if c else '36') + '''px));%s">
+    <div role="group" aria-label="خريطة لأكثر من 70 ألف متجر على سلة مجمّعة حسب المجال، مع شعارات بعض التجار" style="position:relative;height:min(%dpx,calc(100''' + vh + ''' - ''' + ('100' if c else '120') + '''px));background:#F5F5F5;border-radius:%dpx;corner-shape:squircle;overflow:hidden">
       <canvas ref="{{cvRef}}" aria-hidden="true" style="position:absolute;inset:0;display:block;width:100%%;height:100%%;touch-action:pan-y;cursor:zoom-in;-webkit-mask-image:%s;mask-image:%s"></canvas>
       <ul aria-label="من تجار سلة" style="position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none">
 %s
@@ -78,12 +85,14 @@ def section(c):
       %s
       %s
       %s
+      %s
       <span hidden>%s</span>
     </div>
   </div>
-</section>''' % (sid, '16px 0 48px' if c else '32px 0 64px',
+  </div>
+</section>''') % (sid, '16px 0 48px' if c else '32px 0 64px',
                  'padding:0 8px' if c else 'max-width:1200px;margin:0 auto;padding:0 32px',
-                 600 if c else 660, 32 if c else 48, mask, mask, tiles(c), head, controls(c), POP, POOL)
+                 H, 48 if c else 80, mask, mask, tiles(c), head, controls(c), POP, cnt(c), POOL)
 
 TPL = '''<!doctype html>
 <html lang="ar" dir="rtl">
