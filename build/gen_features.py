@@ -65,10 +65,7 @@ def cards():
 CHIPS = [('shopping-bag-check', 'طلب جديد من سناب شات'), ('credit-card', 'تم الدفع'),
          ('delivery-truck-01', 'في الطريق إلى جدة'), ('repeat', 'طلب ثاني من نفس العميل')]
 
-TRACK = '''<div aria-hidden="true" style="position:relative;height:48px;margin-top:40px">
-      <span style="position:absolute;top:23px;right:12.5%;left:12.5%;height:2px;border-radius:9999px;background:#E6E6E6"></span>
-      <span style="{{fill}}"></span>
-      <sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="{{d.st}}"></span></sc-for>
+TRACK = '''<div aria-hidden="true" style="position:relative;height:56px;margin-top:40px;border-radius:9999px;background:#F5F5F5">
       <span class="ft-chip" style="{{chip}}">''' + ''.join(
     '<sc-if value="{{c%d}}" hint-placeholder-val="{{ %s }}">%s<span>%s</span></sc-if>' % (i, 'true' if i == 0 else 'false', icon(n, 18, '#005232'), t)
     for i, (n, t) in enumerate(CHIPS)) + '''</span>

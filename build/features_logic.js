@@ -44,7 +44,7 @@ class Component extends DCLogic {
       dots: [0, 1, 2, 3].map((i) => ({
         st: 'position:absolute;top:19px;right:' + pos(i) + ';width:10px;height:10px;margin-right:-5px;border-radius:50%;box-sizing:border-box;border:2px solid #fff;transition:background-color .4s;background:' + (i <= k ? '#004956' : '#E6E6E6')
       })),
-      chip: 'position:absolute;top:24px;right:' + pos(k) + ';transform:translate(50%,-50%);display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:9999px;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.1),0 6px 18px rgba(0,30,36,.08);font-size:13px;line-height:36px;font-weight:500;color:#003C47;white-space:nowrap;transition:right .8s ' + ease,
+      chip: 'position:absolute;top:50%;right:' + pos(k) + ';transform:translate(50%,-50%);display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:9999px;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.1),0 2px 8px rgba(0,30,36,.06);font-size:13px;line-height:40px;font-weight:500;color:#003C47;white-space:nowrap;transition:right .8s ' + ease,
       c0: k === 0, c1: k === 1, c2: k === 2, c3: k === 3
     };
   }
