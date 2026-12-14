@@ -103,15 +103,16 @@ class Component extends DCLogic {
     for (const sh of shapes) if (Math.abs(Math.log((sh[0] / sh[1]) / (W / H))) < Math.abs(Math.log((best[0] / best[1]) / (W / H)))) best = sh;
     const cols = best[0], rows = best[1];
     // whole device pixels per dot, so every dot and gap is identical (no stripes)
-    const p = Math.max(2, Math.floor(Math.min(W / cols, H / rows)));
-    const gap = Math.max(1, Math.round(p * 0.4));
-    this._g = { W, H, cols, px: p, py: p, s: p - gap, ox: Math.floor((W - cols * p) / 2), oy: Math.floor((H - rows * p) / 2) };
+    // on screens without many pixels a whole-pixel step would shrink the field, so keep the step and round each dot instead
+    const f = Math.min(W / cols, H / rows), p = Math.floor(f) / f >= 0.9 ? Math.floor(f) : f;
+    const sz = Math.max(1, Math.round(p * 0.6));
+    this._g = { W, H, cols, px: p, s: sz, ox: Math.floor((W - cols * p) / 2), oy: Math.floor((H - rows * p) / 2) };
     this._base = null; this._paint(performance.now());
   }
   _dots(ctx, p) {
     const { cols, px, s, ox, oy } = this._g, th = this._th;
     ctx.fillStyle = 'rgba(0,73,86,.32)';
-    for (let i = 0; i < this.N; i++) { if (th[i] > p) continue; const c = i % cols, r = (i / cols) | 0; ctx.fillRect(ox + c * px, oy + r * px, s, s); }
+    for (let i = 0; i < this.N; i++) { if (th[i] > p) continue; const c = i % cols, r = (i / cols) | 0; ctx.fillRect(Math.round(ox + c * px), Math.round(oy + r * px), s, s); }
   }
   _kick() { if (!this._raf) this._raf = requestAnimationFrame((t) => this._frame(t)); }
   _frame(t) {
@@ -141,7 +142,7 @@ class Component extends DCLogic {
       const a = (t - f.t0) / life; if (a >= 1) continue; keep.push(f);
       const al = a < 0.15 ? a / 0.15 : 1 - (a - 0.15) / 0.85, c = f.i % g.cols, r = (f.i / g.cols) | 0;
       ctx.fillStyle = 'rgba(0,178,128,' + (al * 0.95).toFixed(3) + ')';
-      ctx.fillRect(g.ox + c * g.px - 1, g.oy + r * g.px - 1, g.s + 2, g.s + 2);
+      ctx.fillRect(Math.round(g.ox + c * g.px) - 1, Math.round(g.oy + r * g.px) - 1, g.s + 2, g.s + 2);
     }
     this._fl = keep;
   }
