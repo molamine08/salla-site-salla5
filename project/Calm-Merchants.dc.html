@@ -15,7 +15,9 @@
 body{margin:0}
 .mx-btn{transition:background-color .2s}
 .mx-btn:hover{background:#F0F0F0!important}
-.mx-btn:focus-visible{outline:2px solid #004956;outline-offset:2px}
+.mx-btn:focus-visible,.mx-visit:focus-visible{outline:2px solid #004956;outline-offset:2px}
+.mx-visit{transition:background-color .2s}
+.mx-visit:hover{background:#00363F!important}
 </style>
 </helmet>
 <div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
@@ -27,18 +29,27 @@ body{margin:0}
     <div role="group" aria-label="خريطة لأكثر من 70 ألف متجر على سلة مجمّعة حسب المجال، مع شعارات بعض التجار" style="position:relative;height:660px;background:#F5F5F5;border-radius:48px;corner-shape:squircle;overflow:hidden">
       <canvas ref="{{cvRef}}" aria-hidden="true" style="position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:zoom-in;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 120px,#000 240px);mask-image:linear-gradient(180deg,transparent 0,transparent 120px,#000 240px)"></canvas>
       <ul aria-label="من تجار سلة" style="position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none">
-<li data-i="0" data-s="0" data-du="0" data-dv="0.55" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/27f55a470d64dcb650697ac6456bba59" alt="BLANCO" width="66" height="41" decoding="async" style="display:block;width:66px;height:41px"></li>
-<li data-i="1" data-s="0" data-du="0" data-dv="-0.5" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/adf11b3bd441d930be91918fe55d70a5" alt="البداح للعود" width="34" height="44" decoding="async" style="display:block;width:34px;height:44px"></li>
-<li data-i="2" data-s="1" data-du="-0.6" data-dv="0.25" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/26af3dd8918c7fecd53f0cc338eb5332" alt="BAZIL" width="73" height="37" decoding="async" style="display:block;width:73px;height:37px"></li>
-<li data-i="3" data-s="1" data-du="0.45" data-dv="0.6" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/8837bf6bb7424d7ec8679c0eb4fc4466" alt="أسناس" width="83" height="31" decoding="async" style="display:block;width:83px;height:31px"></li>
-<li data-i="4" data-s="2" data-du="0" data-dv="0.55" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/ab9ec4da618832d8aabb73f57351bd66" alt="Gaudy" width="103" height="25" decoding="async" style="display:block;width:103px;height:25px"></li>
-<li data-i="5" data-s="4" data-du="0" data-dv="0.55" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/22343facc8338e0c1223a14d05fceebb" alt="مفارش العييري" width="65" height="42" decoding="async" style="display:block;width:65px;height:42px"></li>
-<li data-i="6" data-s="5" data-du="0" data-dv="0.55" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/5a6156e4d64f85ef3b2354a52f52a1e9" alt="مكعب" width="85" height="33" decoding="async" style="display:block;width:85px;height:33px"></li>
-<li data-i="7" data-s="6" data-du="0" data-dv="0.6" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/21ef2c93b2c328a1f31fbd57faeab4a4" alt="Team Saudi" width="94" height="30" decoding="async" style="display:block;width:94px;height:30px"></li>
+<li data-i="0" data-s="0" data-du="0" data-dv="0.55" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/27f55a470d64dcb650697ac6456bba59" alt="BLANCO" data-name="BLANCO" width="66" height="41" decoding="async" style="display:block;width:66px;height:41px"></li>
+<li data-i="1" data-s="0" data-du="0" data-dv="-0.5" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/adf11b3bd441d930be91918fe55d70a5" alt="البداح للعود" data-name="البداح للعود" width="34" height="44" decoding="async" style="display:block;width:34px;height:44px"></li>
+<li data-i="2" data-s="1" data-du="-0.6" data-dv="0.25" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/26af3dd8918c7fecd53f0cc338eb5332" alt="BAZIL" data-name="BAZIL" width="73" height="37" decoding="async" style="display:block;width:73px;height:37px"></li>
+<li data-i="3" data-s="1" data-du="0.45" data-dv="0.6" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/8837bf6bb7424d7ec8679c0eb4fc4466" alt="أسناس" data-name="أسناس" width="83" height="31" decoding="async" style="display:block;width:83px;height:31px"></li>
+<li data-i="4" data-s="2" data-du="0" data-dv="-0.35" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/ab9ec4da618832d8aabb73f57351bd66" alt="Gaudy" data-name="Gaudy" width="103" height="25" decoding="async" style="display:block;width:103px;height:25px"></li>
+<li data-i="5" data-s="4" data-du="0" data-dv="0.55" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/22343facc8338e0c1223a14d05fceebb" alt="مفارش العييري" data-name="مفارش العييري" width="65" height="42" decoding="async" style="display:block;width:65px;height:42px"></li>
+<li data-i="6" data-s="5" data-du="0" data-dv="0.55" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/5a6156e4d64f85ef3b2354a52f52a1e9" alt="مكعب" data-name="مكعب" width="85" height="33" decoding="async" style="display:block;width:85px;height:33px"></li>
+<li data-i="7" data-s="6" data-du="0" data-dv="0.6" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:132px;height:74px;border-radius:20px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/21ef2c93b2c328a1f31fbd57faeab4a4" alt="Team Saudi" data-name="Team Saudi" width="94" height="30" decoding="async" style="display:block;width:94px;height:30px"></li>
       </ul>
       <div style="position:absolute;top:0;right:0;left:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:48px 48px 0;pointer-events:none"><div><h2 id="calm-merch-title" style="margin:0;font-size:32px;line-height:40px;font-weight:700;color:#003C47">كل نقطة هنا متجر يبيع على&nbsp;سلة</h2><p style="margin:8px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">أكثر من <span class="nx-num">70,000</span> تاجر، كل مجال في حيّه. قرّب وتعرّف عليهم.</p></div><span style="display:inline-flex;flex:none;height:32px;padding:0 14px;border-radius:9999px;background:#fff;color:#005232;font-size:13px;line-height:32px;font-weight:600">الأكبر في السعودية</span></div>
       <div style="position:absolute;left:24px;bottom:24px;display:flex;gap:2px;padding:4px;border-radius:9999px;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.1),0 4px 12px rgba(0,30,36,.08)"><button type="button" class="mx-btn" aria-label="تقريب" onClick="{{zoomIn}}" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:9999px;background:transparent;color:#004956;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block;flex:none;color:currentColor"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7.5 11L14.5 11M11 7.5V14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button><button type="button" class="mx-btn" aria-label="تبعيد" onClick="{{zoomOut}}" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:9999px;background:transparent;color:#004956;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block;flex:none;color:currentColor"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7.5 11L14.5 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button><button type="button" class="mx-btn" aria-label="عرض الكل" onClick="{{zoomReset}}" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:9999px;background:transparent;color:#004956;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block;flex:none;color:currentColor"><path d="M16.5 7.99976H18C19.4142 7.99976 20.1213 7.99976 20.5607 7.56042C21 7.12108 21 6.41397 21 4.99976V3.49976" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M3 11.9998C3 7.02919 7.0293 2.99976 12 2.99976C15.571 2.99976 18.0948 4.73029 20 7.08347M21 11.9998C21 16.9703 16.9707 20.9998 12 20.9998C8.42904 20.9998 5.90524 19.2692 4 16.916" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7.5 15.9998H6C4.58579 15.9998 3.87868 15.9998 3.43934 16.4391C3 16.8784 3 17.5855 3 18.9998V20.4998" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button></div><span aria-hidden="true" style="position:absolute;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9999px;background:#fff;color:rgba(0,60,71,.75);font-size:13px;line-height:32px;pointer-events:none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:block;flex:none;color:currentColor"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>قرّب واكتشف المتاجر، واسحب للتنقّل</span>
-      <span hidden><img data-i="0" ref="{{logoRef}}" src="/_blob/adf11b3bd441d930be91918fe55d70a5" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="1" ref="{{logoRef}}" src="/_blob/22343facc8338e0c1223a14d05fceebb" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="2" ref="{{logoRef}}" src="/_blob/8837bf6bb7424d7ec8679c0eb4fc4466" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="3" ref="{{logoRef}}" src="/_blob/26af3dd8918c7fecd53f0cc338eb5332" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="4" ref="{{logoRef}}" src="/_blob/27f55a470d64dcb650697ac6456bba59" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="5" ref="{{logoRef}}" src="/_blob/716e4bbbbb0d431a1485fff1fe9e854a" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="6" ref="{{logoRef}}" src="/_blob/ab9ec4da618832d8aabb73f57351bd66" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="7" ref="{{logoRef}}" src="/_blob/74f36fdf0c3da11ed752e1f38b4b730c" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="8" ref="{{logoRef}}" src="/_blob/5a6156e4d64f85ef3b2354a52f52a1e9" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="9" ref="{{logoRef}}" src="/_blob/21ef2c93b2c328a1f31fbd57faeab4a4" alt="" aria-hidden="true" decoding="async" style="display:none"></span>
+      <div ref="{{popRef}}" role="dialog" aria-label="{{popName}}" style="{{popStyle}}">
+        <span aria-hidden="true" style="{{popArrow}}"></span>
+        <div style="position:relative;display:flex;align-items:center;gap:12px">
+          <span style="display:flex;flex:none;align-items:center;justify-content:center;width:56px;height:56px;border-radius:18px;corner-shape:squircle;background:#F5F5F5"><img src="{{popLogo}}" alt="" style="display:block;max-width:40px;max-height:32px;width:auto;height:auto"></span>
+          <span style="display:flex;flex-direction:column;min-width:0"><strong style="font-size:16px;line-height:24px;font-weight:600;color:#003C47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{popName}}</strong>
+          <span style="font-size:13px;line-height:20px;color:rgba(0,60,71,.68)">{{popField}} · يبيع على سلة</span></span>
+        </div>
+        <a href="#" class="mx-visit" style="position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;margin-top:14px;border-radius:14px;corner-shape:squircle;background:#004956;color:#fff;font-size:14px;line-height:40px;font-weight:600;text-decoration:none">زيارة المتجر<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:block;flex:none;color:currentColor"><path d="M15 6.65032C15 6.65032 8.06166 6.10759 7.08461 7.08463C6.10755 8.06167 6.65037 15 6.65037 15M7.5 7.5L17.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a>
+      </div>
+      <span hidden><img data-i="0" ref="{{logoRef}}" src="/_blob/adf11b3bd441d930be91918fe55d70a5" alt="" data-name="البداح للعود" aria-hidden="true" decoding="async" style="display:none"><img data-i="1" ref="{{logoRef}}" src="/_blob/22343facc8338e0c1223a14d05fceebb" alt="" data-name="مفارش العييري" aria-hidden="true" decoding="async" style="display:none"><img data-i="2" ref="{{logoRef}}" src="/_blob/8837bf6bb7424d7ec8679c0eb4fc4466" alt="" data-name="أسناس" aria-hidden="true" decoding="async" style="display:none"><img data-i="3" ref="{{logoRef}}" src="/_blob/26af3dd8918c7fecd53f0cc338eb5332" alt="" data-name="BAZIL" aria-hidden="true" decoding="async" style="display:none"><img data-i="4" ref="{{logoRef}}" src="/_blob/27f55a470d64dcb650697ac6456bba59" alt="" data-name="BLANCO" aria-hidden="true" decoding="async" style="display:none"><img data-i="5" ref="{{logoRef}}" src="/_blob/716e4bbbbb0d431a1485fff1fe9e854a" alt="" data-name="CVALEY" aria-hidden="true" decoding="async" style="display:none"><img data-i="6" ref="{{logoRef}}" src="/_blob/ab9ec4da618832d8aabb73f57351bd66" alt="" data-name="Gaudy" aria-hidden="true" decoding="async" style="display:none"><img data-i="7" ref="{{logoRef}}" src="/_blob/74f36fdf0c3da11ed752e1f38b4b730c" alt="" data-name="كينزا" aria-hidden="true" decoding="async" style="display:none"><img data-i="8" ref="{{logoRef}}" src="/_blob/5a6156e4d64f85ef3b2354a52f52a1e9" alt="" data-name="مكعب" aria-hidden="true" decoding="async" style="display:none"><img data-i="9" ref="{{logoRef}}" src="/_blob/21ef2c93b2c328a1f31fbd57faeab4a4" alt="" data-name="Team Saudi" aria-hidden="true" decoding="async" style="display:none"></span>
     </div>
   </div>
 </section>
@@ -50,14 +61,23 @@ body{margin:0}
     <div role="group" aria-label="خريطة لأكثر من 70 ألف متجر على سلة مجمّعة حسب المجال، مع شعارات بعض التجار" style="position:relative;height:600px;background:#F5F5F5;border-radius:32px;corner-shape:squircle;overflow:hidden">
       <canvas ref="{{cvRef}}" aria-hidden="true" style="position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:zoom-in;-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 250px);mask-image:linear-gradient(180deg,transparent 0,transparent 150px,#000 250px)"></canvas>
       <ul aria-label="من تجار سلة" style="position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none">
-<li data-i="0" data-s="0" data-du="0" data-dv="0.5" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:92px;height:54px;border-radius:16px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/adf11b3bd441d930be91918fe55d70a5" alt="البداح للعود" width="26" height="34" decoding="async" style="display:block;width:26px;height:34px"></li>
-<li data-i="1" data-s="2" data-du="0" data-dv="0.5" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:92px;height:54px;border-radius:16px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/ab9ec4da618832d8aabb73f57351bd66" alt="Gaudy" width="79" height="19" decoding="async" style="display:block;width:79px;height:19px"></li>
-<li data-i="2" data-s="4" data-du="0" data-dv="0.5" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:92px;height:54px;border-radius:16px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/22343facc8338e0c1223a14d05fceebb" alt="مفارش العييري" width="50" height="32" decoding="async" style="display:block;width:50px;height:32px"></li>
-<li data-i="3" data-s="6" data-du="0" data-dv="0.5" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:92px;height:54px;border-radius:16px;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform"><img src="/_blob/21ef2c93b2c328a1f31fbd57faeab4a4" alt="Team Saudi" width="72" height="23" decoding="async" style="display:block;width:72px;height:23px"></li>
+<li data-i="0" data-s="0" data-du="0" data-dv="0.5" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:92px;height:54px;border-radius:16px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/adf11b3bd441d930be91918fe55d70a5" alt="البداح للعود" data-name="البداح للعود" width="26" height="34" decoding="async" style="display:block;width:26px;height:34px"></li>
+<li data-i="1" data-s="2" data-du="0" data-dv="0.5" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:92px;height:54px;border-radius:16px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/ab9ec4da618832d8aabb73f57351bd66" alt="Gaudy" data-name="Gaudy" width="79" height="19" decoding="async" style="display:block;width:79px;height:19px"></li>
+<li data-i="2" data-s="4" data-du="0" data-dv="0.5" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:92px;height:54px;border-radius:16px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/22343facc8338e0c1223a14d05fceebb" alt="مفارش العييري" data-name="مفارش العييري" width="50" height="32" decoding="async" style="display:block;width:50px;height:32px"></li>
+<li data-i="3" data-s="6" data-du="0" data-dv="0.5" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:92px;height:54px;border-radius:16px;corner-shape:squircle;background:#fff;opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform"><img src="/_blob/21ef2c93b2c328a1f31fbd57faeab4a4" alt="Team Saudi" data-name="Team Saudi" width="72" height="23" decoding="async" style="display:block;width:72px;height:23px"></li>
       </ul>
       <div style="position:absolute;top:0;right:0;left:0;padding:24px 20px 0;pointer-events:none"><span style="display:inline-flex;flex:none;height:32px;padding:0 14px;border-radius:9999px;background:#fff;color:#005232;font-size:13px;line-height:32px;font-weight:600">الأكبر في السعودية</span><h2 id="calm-merch-title-c" style="margin:16px 0 0;font-size:24px;line-height:32px;font-weight:700;color:#003C47">كل نقطة هنا متجر يبيع على&nbsp;سلة</h2><p style="margin:8px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">أكثر من <span class="nx-num">70,000</span> تاجر، كل مجال في حيّه. قرّب وتعرّف عليهم.</p></div>
       <div style="position:absolute;left:12px;bottom:12px;display:flex;gap:2px;padding:4px;border-radius:9999px;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.1),0 4px 12px rgba(0,30,36,.08)"><button type="button" class="mx-btn" aria-label="تقريب" onClick="{{zoomIn}}" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:9999px;background:transparent;color:#004956;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block;flex:none;color:currentColor"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7.5 11L14.5 11M11 7.5V14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button><button type="button" class="mx-btn" aria-label="تبعيد" onClick="{{zoomOut}}" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:9999px;background:transparent;color:#004956;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block;flex:none;color:currentColor"><path d="M17 17L21 21" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7.5 11L14.5 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button><button type="button" class="mx-btn" aria-label="عرض الكل" onClick="{{zoomReset}}" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:9999px;background:transparent;color:#004956;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="display:block;flex:none;color:currentColor"><path d="M16.5 7.99976H18C19.4142 7.99976 20.1213 7.99976 20.5607 7.56042C21 7.12108 21 6.41397 21 4.99976V3.49976" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M3 11.9998C3 7.02919 7.0293 2.99976 12 2.99976C15.571 2.99976 18.0948 4.73029 20 7.08347M21 11.9998C21 16.9703 16.9707 20.9998 12 20.9998C8.42904 20.9998 5.90524 19.2692 4 16.916" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path><path d="M7.5 15.9998H6C4.58579 15.9998 3.87868 15.9998 3.43934 16.4391C3 16.8784 3 17.5855 3 18.9998V20.4998" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button></div>
-      <span hidden><img data-i="0" ref="{{logoRef}}" src="/_blob/adf11b3bd441d930be91918fe55d70a5" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="1" ref="{{logoRef}}" src="/_blob/22343facc8338e0c1223a14d05fceebb" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="2" ref="{{logoRef}}" src="/_blob/8837bf6bb7424d7ec8679c0eb4fc4466" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="3" ref="{{logoRef}}" src="/_blob/26af3dd8918c7fecd53f0cc338eb5332" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="4" ref="{{logoRef}}" src="/_blob/27f55a470d64dcb650697ac6456bba59" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="5" ref="{{logoRef}}" src="/_blob/716e4bbbbb0d431a1485fff1fe9e854a" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="6" ref="{{logoRef}}" src="/_blob/ab9ec4da618832d8aabb73f57351bd66" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="7" ref="{{logoRef}}" src="/_blob/74f36fdf0c3da11ed752e1f38b4b730c" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="8" ref="{{logoRef}}" src="/_blob/5a6156e4d64f85ef3b2354a52f52a1e9" alt="" aria-hidden="true" decoding="async" style="display:none"><img data-i="9" ref="{{logoRef}}" src="/_blob/21ef2c93b2c328a1f31fbd57faeab4a4" alt="" aria-hidden="true" decoding="async" style="display:none"></span>
+      <div ref="{{popRef}}" role="dialog" aria-label="{{popName}}" style="{{popStyle}}">
+        <span aria-hidden="true" style="{{popArrow}}"></span>
+        <div style="position:relative;display:flex;align-items:center;gap:12px">
+          <span style="display:flex;flex:none;align-items:center;justify-content:center;width:56px;height:56px;border-radius:18px;corner-shape:squircle;background:#F5F5F5"><img src="{{popLogo}}" alt="" style="display:block;max-width:40px;max-height:32px;width:auto;height:auto"></span>
+          <span style="display:flex;flex-direction:column;min-width:0"><strong style="font-size:16px;line-height:24px;font-weight:600;color:#003C47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{popName}}</strong>
+          <span style="font-size:13px;line-height:20px;color:rgba(0,60,71,.68)">{{popField}} · يبيع على سلة</span></span>
+        </div>
+        <a href="#" class="mx-visit" style="position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;margin-top:14px;border-radius:14px;corner-shape:squircle;background:#004956;color:#fff;font-size:14px;line-height:40px;font-weight:600;text-decoration:none">زيارة المتجر<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:block;flex:none;color:currentColor"><path d="M15 6.65032C15 6.65032 8.06166 6.10759 7.08461 7.08463C6.10755 8.06167 6.65037 15 6.65037 15M7.5 7.5L17.5 17.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a>
+      </div>
+      <span hidden><img data-i="0" ref="{{logoRef}}" src="/_blob/adf11b3bd441d930be91918fe55d70a5" alt="" data-name="البداح للعود" aria-hidden="true" decoding="async" style="display:none"><img data-i="1" ref="{{logoRef}}" src="/_blob/22343facc8338e0c1223a14d05fceebb" alt="" data-name="مفارش العييري" aria-hidden="true" decoding="async" style="display:none"><img data-i="2" ref="{{logoRef}}" src="/_blob/8837bf6bb7424d7ec8679c0eb4fc4466" alt="" data-name="أسناس" aria-hidden="true" decoding="async" style="display:none"><img data-i="3" ref="{{logoRef}}" src="/_blob/26af3dd8918c7fecd53f0cc338eb5332" alt="" data-name="BAZIL" aria-hidden="true" decoding="async" style="display:none"><img data-i="4" ref="{{logoRef}}" src="/_blob/27f55a470d64dcb650697ac6456bba59" alt="" data-name="BLANCO" aria-hidden="true" decoding="async" style="display:none"><img data-i="5" ref="{{logoRef}}" src="/_blob/716e4bbbbb0d431a1485fff1fe9e854a" alt="" data-name="CVALEY" aria-hidden="true" decoding="async" style="display:none"><img data-i="6" ref="{{logoRef}}" src="/_blob/ab9ec4da618832d8aabb73f57351bd66" alt="" data-name="Gaudy" aria-hidden="true" decoding="async" style="display:none"><img data-i="7" ref="{{logoRef}}" src="/_blob/74f36fdf0c3da11ed752e1f38b4b730c" alt="" data-name="كينزا" aria-hidden="true" decoding="async" style="display:none"><img data-i="8" ref="{{logoRef}}" src="/_blob/5a6156e4d64f85ef3b2354a52f52a1e9" alt="" data-name="مكعب" aria-hidden="true" decoding="async" style="display:none"><img data-i="9" ref="{{logoRef}}" src="/_blob/21ef2c93b2c328a1f31fbd57faeab4a4" alt="" data-name="Team Saudi" aria-hidden="true" decoding="async" style="display:none"></span>
     </div>
   </div>
 </section>
@@ -74,7 +94,11 @@ class Component extends DCLogic {
     this.SEC = [['عطور وبخور', 60, .86, .58], ['أزياء', 70, .67, .42], ['تجميل وعناية', 50, .72, .82], ['قهوة وحلويات', 45, .50, .64],
                 ['منزل ومفروشات', 45, .33, .44], ['إلكترونيات', 40, .17, .64], ['رياضة', 30, .10, .32], ['هدايا وورد', 30, .50, .30], ['أطفال', 30, .30, .84]];
     this.DOT = '#D4D4D4';
-    this._cv = null; this._tiles = []; this._logos = [];
+    this.state = { pop: null };
+    this._cv = null; this._tiles = []; this._logos = []; this._popEl = null;
+    this.popRef = (el) => { this._popEl = el; };
+    this.openBig = (e) => { const el = e.currentTarget; this._openBig(+el.getAttribute('data-i')); };
+    this.closePop = (e) => { if (e) e.preventDefault(); this._close(); };
     this._k = 1; this._tx = 0; this._ty = 0; this._anim = null; this._spr = new Map();
     this._p = 0; this._t0 = 0; this._seen = false; this._raf = 0; this._last = 0; this._fl = []; this._labels = [];
     this.cvRef = (el) => { if (el === this._cv) return; this._cv = el; if (el && this._mounted) this._setup(); };
@@ -86,7 +110,7 @@ class Component extends DCLogic {
   }
   _rm() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
   componentDidMount() { this._mounted = true; this._setup(); }
-  componentWillUnmount() { cancelAnimationFrame(this._raf); if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); }
+  componentWillUnmount() { if (this._outside) document.removeEventListener('pointerdown', this._outside, true); cancelAnimationFrame(this._raf); if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); }
 
   _setup() {
     const cv = this._cv; if (!cv || this._ready) return; this._ready = true;
@@ -135,11 +159,11 @@ class Component extends DCLogic {
       fld[r * cols + c] = best;
     }
     // a one-cell lane wherever two fields meet
-    const occ = new Int8Array(cols * rows); let M = 0;
+    const occ = new Int8Array(cols * rows), lane = new Int8Array(cols * rows); let M = 0;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const i = r * cols + c, f = fld[i];
       const edge = (c + 1 < cols && fld[i + 1] !== f) || (r + 1 < rows && fld[i + cols] !== f);
-      occ[i] = edge ? 0 : 1; if (!edge) M++;
+      occ[i] = edge ? 0 : 1; lane[i] = edge ? 1 : 0; if (!edge) M++;
     }
     // keep exactly 70,000 dots: the extra comes off the top, under the heading, along a soft edge
     if (M > this.N) {
@@ -153,7 +177,7 @@ class Component extends DCLogic {
     const cx = new Float64Array(9), cy = new Float64Array(9), cn = new Float64Array(9);
     for (let i = 0; i < cols * rows; i++) if (occ[i]) { const f = fld[i]; cx[f] += i % cols; cy[f] += (i / cols) | 0; cn[f]++; }
     const cen = this.SEC.map((s, j) => [cx[j] / Math.max(1, cn[j]), cy[j] / Math.max(1, cn[j]), Math.sqrt(cn[j] / Math.PI)]);
-    this._g = { d, w, h, Wd, Hd, cols, rows, P, fld, occ, M, cen };
+    this._g = { d, w, h, Wd, Hd, cols, rows, P, fld, occ, lane, M, cen };
     this._th = new Float32Array(cols * rows); for (let i = 0; i < this._th.length; i++) this._th[i] = this._r01(i * 7 + 3);
     // anchor each popped store to a dot inside its own field
     this._anch = this._tiles.map((el) => {
@@ -185,7 +209,7 @@ class Component extends DCLogic {
       }
       if (this._k > 1.001) {
         if (Math.abs(cur[0] - downAt[0]) + Math.abs(cur[1] - downAt[1]) > 3) moved = true;
-        this._tx += cur[0] - prev[0]; this._ty += cur[1] - prev[1]; this._clamp(); this._anim = null; this._paint(performance.now());
+        this._tx += cur[0] - prev[0]; this._ty += cur[1] - prev[1]; this._clamp(); this._anim = null; if (moved) this._close(); this._paint(performance.now());
       }
     });
     const up = (e) => {
@@ -197,14 +221,43 @@ class Component extends DCLogic {
     cv.addEventListener('wheel', (e) => {
       const [x, y] = local(e);
       if (e.ctrlKey || e.metaKey) { e.preventDefault(); this._setView(this._k * Math.exp(-e.deltaY * 0.01), x, y); return; }
-      if (this._k > 1.001) { e.preventDefault(); this._tx -= e.deltaX; this._ty -= e.deltaY; this._clamp(); this._paint(performance.now()); }
+      if (this._k > 1.001) { e.preventDefault(); this._close(); this._tx -= e.deltaX; this._ty -= e.deltaY; this._clamp(); this._paint(performance.now()); }
     }, { passive: false });
   }
   _hit(pt) { return this._labels.find((l) => pt[0] >= l.x && pt[0] <= l.x + l.w && pt[1] >= l.y && pt[1] <= l.y + l.h); }
   _tap(pt) {
-    const hit = this._hit(pt), g = this._g; if (!hit || !g) return;
+    const hit = this._hit(pt), g = this._g; if (!g) return;
+    if (!hit) {
+      const p = g.P / g.d * this._k, c = Math.floor((pt[0] - this._tx) / p), r = Math.floor((pt[1] - this._ty) / p);
+      let best = -1, bd = 1e9;
+      // the nearest shop within a dot's reach, so small dots are still easy to hit
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        const cc = c + dc, rr = r + dr; if (cc < 0 || rr < 0 || cc >= g.cols || rr >= g.rows) continue;
+        const i = rr * g.cols + cc; if (!g.occ[i]) continue;
+        const e = ((cc + .5) * p + this._tx - pt[0]) ** 2 + ((rr + .5) * p + this._ty - pt[1]) ** 2; if (e < bd) { bd = e; best = i; }
+      }
+      if (best < 0) { this._close(); return; }
+      const L = this._logos.filter(Boolean), im = L.length ? L[this._h(best) % L.length] : null;
+      this._open((best % g.cols + .5) * p + this._tx, (((best / g.cols) | 0) + .5) * p + this._ty, Math.max(3, p * 0.3), im, g.fld[best]);
+      return;
+    }
     const ce = g.cen[hit.j], p = g.P / g.d, k = Math.min(g.h / (ce[2] * 2.4 * p), g.w / (ce[2] * 2.4 * p));
     this._zoomTo(Math.max(2, Math.min(k, this._max())), null, null, [(ce[0] + .5) * p, (ce[1] + .5) * p], true);
+  }
+  _openBig(n) {
+    const el = this._tiles[n], a = this._anch && this._anch[n], g = this._g; if (!el || !a || !g) return;
+    const p = g.P / g.d * this._k, im = el.querySelector('img');
+    this._open((a[0] + .5) * p + this._tx, (a[1] + .5) * p + this._ty, el.offsetHeight / 2, im, +el.getAttribute('data-s'));
+  }
+  _open(x, y, gap, im, j) {
+    const g = this._g; if (!im) return;
+    const W = 248, below = y < 260, left = Math.max(12, Math.min(g.w - W - 12, x - W / 2));
+    this.setState({ pop: { x, y, gap, below, left, logo: im.getAttribute('src'), name: im.getAttribute('data-name') || im.getAttribute('alt') || '', field: this.SEC[j] ? this.SEC[j][0] : '' } });
+    if (!this._outside) {
+      this._outside = (e) => { if (!this.state.pop) return; if (this._popEl && this._popEl.contains(e.target)) return; if (e.target === this._cv || (e.target.closest && e.target.closest('[data-big]'))) return; this._close(); };
+      document.addEventListener('pointerdown', this._outside, true);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') this._close(); });
+    }
   }
   _hover(pt) { this._cv.style.cursor = this._hit(pt) ? 'pointer' : (this._k > 1.001 ? 'grab' : 'zoom-in'); }
   _max() { const g = this._g; return g ? Math.max(2, 72 / (g.P / g.d)) : 10; }
@@ -212,8 +265,9 @@ class Component extends DCLogic {
     const g = this._g, cw = g.w * this._k, ch = g.h * this._k;
     this._tx = Math.min(0, Math.max(g.w - cw, this._tx)); this._ty = Math.min(0, Math.max(g.h - ch, this._ty));
   }
+  _close() { if (this.state.pop) this.setState({ pop: null }); }
   _setView(k, x, y) {
-    if (!this._g) return;
+    if (!this._g) return; this._close();
     k = Math.max(1, Math.min(this._max(), k)); this._p = 1;
     const wx = (x - this._tx) / this._k, wy = (y - this._ty) / this._k;
     this._k = k; this._tx = x - wx * k; this._ty = y - wy * k; this._clamp(); this._anim = null;
@@ -222,7 +276,7 @@ class Component extends DCLogic {
   }
   _zoomBy(f) { if (this._g) this._zoomTo(this._k * f, this._g.w / 2, this._g.h * 0.6); }
   _zoomTo(k, x, y, world) {
-    const g = this._g; if (!g) return;
+    const g = this._g; if (!g) return; this._close();
     k = Math.max(1, Math.min(this._max(), k)); this._p = 1;
     let tx, ty;
     if (world) { tx = g.w / 2 - world[0] * k; ty = g.h * 0.6 - world[1] * k; }
@@ -275,10 +329,14 @@ class Component extends DCLogic {
   _dots(ctx, p, k, tx, ty, c0, c1, r0, r1, alpha) {
     const g = this._g, s = g.P * k, z = Math.max(1, Math.round(s * 0.5)), spr = this._sprite(z, this.DOT), o = (s - z) / 2;
     if (alpha != null) ctx.globalAlpha = alpha; ctx.fillStyle = this.DOT;
+    const base = ctx.globalAlpha;
+    for (let pass = 0; pass < 2; pass++) {
+    ctx.globalAlpha = base * (pass ? 0.4 : 1);
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-      const i = r * g.cols + c; if (!g.occ[i] || this._th[i] > p) continue;
+      const i = r * g.cols + c; if ((pass ? !g.lane[i] : !g.occ[i]) || this._th[i] > p) continue;
       if (z <= 2) ctx.fillRect(Math.round(tx + c * s + o), Math.round(ty + r * s + o), z, z);
       else ctx.drawImage(spr, Math.round(tx + c * s + o), Math.round(ty + r * s + o));
+    }
     }
     ctx.globalAlpha = 1;
   }
@@ -350,7 +408,14 @@ class Component extends DCLogic {
   }
   renderVals() {
     const c = this.props.compact ?? false;
-    return { wide: !c, compact: c, cvRef: this.cvRef, tileRef: this.tileRef, logoRef: this.logoRef, zoomIn: this.zoomIn, zoomOut: this.zoomOut, zoomReset: this.zoomReset };
+    const P = this.state.pop, W = 248;
+    const pop = P ? 'display:block;left:' + P.left.toFixed(1) + 'px;' + (P.below ? 'top:' + (P.y + P.gap + 14).toFixed(1) + 'px' : 'bottom:calc(100% - ' + (P.y - P.gap - 14).toFixed(1) + 'px)') : 'display:none';
+    const ax = P ? Math.max(20, Math.min(W - 20, P.x - P.left)) : 0;
+    return { wide: !c, compact: c, cvRef: this.cvRef, tileRef: this.tileRef, logoRef: this.logoRef, popRef: this.popRef, openBig: this.openBig, closePop: this.closePop,
+      zoomIn: this.zoomIn, zoomOut: this.zoomOut, zoomReset: this.zoomReset,
+      popStyle: 'position:absolute;z-index:3;width:' + W + 'px;box-sizing:border-box;padding:16px;background:#fff;border-radius:24px;corner-shape:squircle;' + pop,
+      popArrow: 'position:absolute;left:' + ax + 'px;width:16px;height:16px;margin-left:-8px;background:#fff;border-radius:4px;transform:rotate(45deg);' + (P && P.below ? 'top:-6px' : 'bottom:-6px'),
+      popName: P ? P.name : '', popField: P ? P.field : '', popLogo: P ? P.logo : '' };
   }
 }
 </script>

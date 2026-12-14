@@ -16,7 +16,7 @@ LOGOS = [('adf11b3bd441d930be91918fe55d70a5', 'البداح للعود', 44, 56)
          ('ab9ec4da618832d8aabb73f57351bd66', 'Gaudy', 132, 32), ('74f36fdf0c3da11ed752e1f38b4b730c', 'كينزا', 66, 56),
          ('5a6156e4d64f85ef3b2354a52f52a1e9', 'مكعب', 109, 42), ('21ef2c93b2c328a1f31fbd57faeab4a4', 'Team Saudi', 120, 38)]
 # popped stores: (logo index, field, offset across and down in field radii)
-BIG = [(4, 0, 0, .55), (0, 0, 0, -.5), (3, 1, -.6, .25), (2, 1, .45, .6), (6, 2, 0, .55), (1, 4, 0, .55), (8, 5, 0, .55), (9, 6, 0, .6)]
+BIG = [(4, 0, 0, .55), (0, 0, 0, -.5), (3, 1, -.6, .25), (2, 1, .45, .6), (6, 2, 0, -.35), (1, 4, 0, .55), (8, 5, 0, .55), (9, 6, 0, .6)]
 BIG_C = [(0, 0, 0, .5), (6, 2, 0, .5), (1, 4, 0, .5), (9, 6, 0, .5)]
 
 def tiles(c):
@@ -24,15 +24,26 @@ def tiles(c):
     out = []
     for n, (li, s, du, dv) in enumerate(BIG_C if c else BIG):
         bid, alt, w, h = LOGOS[li]
-        out.append('<li data-i="%d" data-s="%d" data-du="%s" data-dv="%s" ref="{{tileRef}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;'
-                   'width:%dpx;height:%dpx;border-radius:%dpx;corner-shape:squircle;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.08),0 10px 28px rgba(0,30,36,.12);'
-                   'opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform">'
-                   '<img src="/_blob/%s" alt="%s" width="%d" height="%d" decoding="async" style="display:block;width:%dpx;height:%dpx"></li>'
-                   % (n, s, du, dv, tw, th, r, bid, alt, round(w * k), round(h * k), round(w * k), round(h * k)))
+        out.append('<li data-i="%d" data-s="%d" data-du="%s" data-dv="%s" data-big="1" ref="{{tileRef}}" onClick="{{openBig}}" style="position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;'
+                   'width:%dpx;height:%dpx;border-radius:%dpx;corner-shape:squircle;background:#fff;'
+                   'opacity:0;transition:opacity .5s;pointer-events:auto;cursor:pointer;will-change:transform">'
+                   '<img src="/_blob/%s" alt="%s" data-name="%s" width="%d" height="%d" decoding="async" style="display:block;width:%dpx;height:%dpx"></li>'
+                   % (n, s, du, dv, tw, th, r, bid, alt, alt, round(w * k), round(h * k), round(w * k), round(h * k)))
     return '\n'.join(out)
 
 # the logos the canvas stamps into the cells once you are close
-POOL = ''.join('<img data-i="%d" ref="{{logoRef}}" src="/_blob/%s" alt="" aria-hidden="true" decoding="async" style="display:none">' % (n, b) for n, (b, a, w, h) in enumerate(LOGOS))
+POOL = ''.join('<img data-i="%d" ref="{{logoRef}}" src="/_blob/%s" alt="" data-name="%s" aria-hidden="true" decoding="async" style="display:none">' % (n, b, a) for n, (b, a, w, h) in enumerate(LOGOS))
+
+# the card that opens on a shop: its logo, name, field and a visit button, pointing at the shop
+POP = '''<div ref="{{popRef}}" role="dialog" aria-label="{{popName}}" style="{{popStyle}}">
+        <span aria-hidden="true" style="{{popArrow}}"></span>
+        <div style="position:relative;display:flex;align-items:center;gap:12px">
+          <span style="display:flex;flex:none;align-items:center;justify-content:center;width:56px;height:56px;border-radius:18px;corner-shape:squircle;background:#F5F5F5"><img src="{{popLogo}}" alt="" style="display:block;max-width:40px;max-height:32px;width:auto;height:auto"></span>
+          <span style="display:flex;flex-direction:column;min-width:0"><strong style="font-size:16px;line-height:24px;font-weight:600;color:#003C47;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{popName}}</strong>
+          <span style="font-size:13px;line-height:20px;color:rgba(0,60,71,.68)">{{popField}} · يبيع على سلة</span></span>
+        </div>
+        <a href="#" class="mx-visit" style="position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;margin-top:14px;border-radius:14px;corner-shape:squircle;background:#004956;color:#fff;font-size:14px;line-height:40px;font-weight:600;text-decoration:none">زيارة المتجر''' + icon('arrow-up-left-01', 16) + '''</a>
+      </div>'''
 
 BTN = ('display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:9999px;'
        'background:transparent;color:#004956;cursor:pointer')
@@ -66,12 +77,13 @@ def section(c):
       </ul>
       %s
       %s
+      %s
       <span hidden>%s</span>
     </div>
   </div>
 </section>''' % (sid, '16px 0 48px' if c else '32px 0 64px',
                  'padding:0 8px' if c else 'max-width:1200px;margin:0 auto;padding:0 32px',
-                 600 if c else 660, 32 if c else 48, mask, mask, tiles(c), head, controls(c), POOL)
+                 600 if c else 660, 32 if c else 48, mask, mask, tiles(c), head, controls(c), POP, POOL)
 
 TPL = '''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -90,7 +102,9 @@ TPL = '''<!doctype html>
 body{margin:0}
 .mx-btn{transition:background-color .2s}
 .mx-btn:hover{background:#F0F0F0!important}
-.mx-btn:focus-visible{outline:2px solid #004956;outline-offset:2px}
+.mx-btn:focus-visible,.mx-visit:focus-visible{outline:2px solid #004956;outline-offset:2px}
+.mx-visit{transition:background-color .2s}
+.mx-visit:hover{background:#00363F!important}
 </style>
 </helmet>
 <div dir="rtl" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">

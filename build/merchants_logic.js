@@ -6,7 +6,11 @@ class Component extends DCLogic {
     this.SEC = [['عطور وبخور', 60, .86, .58], ['أزياء', 70, .67, .42], ['تجميل وعناية', 50, .72, .82], ['قهوة وحلويات', 45, .50, .64],
                 ['منزل ومفروشات', 45, .33, .44], ['إلكترونيات', 40, .17, .64], ['رياضة', 30, .10, .32], ['هدايا وورد', 30, .50, .30], ['أطفال', 30, .30, .84]];
     this.DOT = '#D4D4D4';
-    this._cv = null; this._tiles = []; this._logos = [];
+    this.state = { pop: null };
+    this._cv = null; this._tiles = []; this._logos = []; this._popEl = null;
+    this.popRef = (el) => { this._popEl = el; };
+    this.openBig = (e) => { const el = e.currentTarget; this._openBig(+el.getAttribute('data-i')); };
+    this.closePop = (e) => { if (e) e.preventDefault(); this._close(); };
     this._k = 1; this._tx = 0; this._ty = 0; this._anim = null; this._spr = new Map();
     this._p = 0; this._t0 = 0; this._seen = false; this._raf = 0; this._last = 0; this._fl = []; this._labels = [];
     this.cvRef = (el) => { if (el === this._cv) return; this._cv = el; if (el && this._mounted) this._setup(); };
@@ -18,7 +22,7 @@ class Component extends DCLogic {
   }
   _rm() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
   componentDidMount() { this._mounted = true; this._setup(); }
-  componentWillUnmount() { cancelAnimationFrame(this._raf); if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); }
+  componentWillUnmount() { if (this._outside) document.removeEventListener('pointerdown', this._outside, true); cancelAnimationFrame(this._raf); if (this._ro) this._ro.disconnect(); if (this._io) this._io.disconnect(); }
 
   _setup() {
     const cv = this._cv; if (!cv || this._ready) return; this._ready = true;
@@ -67,11 +71,11 @@ class Component extends DCLogic {
       fld[r * cols + c] = best;
     }
     // a one-cell lane wherever two fields meet
-    const occ = new Int8Array(cols * rows); let M = 0;
+    const occ = new Int8Array(cols * rows), lane = new Int8Array(cols * rows); let M = 0;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const i = r * cols + c, f = fld[i];
       const edge = (c + 1 < cols && fld[i + 1] !== f) || (r + 1 < rows && fld[i + cols] !== f);
-      occ[i] = edge ? 0 : 1; if (!edge) M++;
+      occ[i] = edge ? 0 : 1; lane[i] = edge ? 1 : 0; if (!edge) M++;
     }
     // keep exactly 70,000 dots: the extra comes off the top, under the heading, along a soft edge
     if (M > this.N) {
@@ -85,7 +89,7 @@ class Component extends DCLogic {
     const cx = new Float64Array(9), cy = new Float64Array(9), cn = new Float64Array(9);
     for (let i = 0; i < cols * rows; i++) if (occ[i]) { const f = fld[i]; cx[f] += i % cols; cy[f] += (i / cols) | 0; cn[f]++; }
     const cen = this.SEC.map((s, j) => [cx[j] / Math.max(1, cn[j]), cy[j] / Math.max(1, cn[j]), Math.sqrt(cn[j] / Math.PI)]);
-    this._g = { d, w, h, Wd, Hd, cols, rows, P, fld, occ, M, cen };
+    this._g = { d, w, h, Wd, Hd, cols, rows, P, fld, occ, lane, M, cen };
     this._th = new Float32Array(cols * rows); for (let i = 0; i < this._th.length; i++) this._th[i] = this._r01(i * 7 + 3);
     // anchor each popped store to a dot inside its own field
     this._anch = this._tiles.map((el) => {
@@ -117,7 +121,7 @@ class Component extends DCLogic {
       }
       if (this._k > 1.001) {
         if (Math.abs(cur[0] - downAt[0]) + Math.abs(cur[1] - downAt[1]) > 3) moved = true;
-        this._tx += cur[0] - prev[0]; this._ty += cur[1] - prev[1]; this._clamp(); this._anim = null; this._paint(performance.now());
+        this._tx += cur[0] - prev[0]; this._ty += cur[1] - prev[1]; this._clamp(); this._anim = null; if (moved) this._close(); this._paint(performance.now());
       }
     });
     const up = (e) => {
@@ -129,14 +133,43 @@ class Component extends DCLogic {
     cv.addEventListener('wheel', (e) => {
       const [x, y] = local(e);
       if (e.ctrlKey || e.metaKey) { e.preventDefault(); this._setView(this._k * Math.exp(-e.deltaY * 0.01), x, y); return; }
-      if (this._k > 1.001) { e.preventDefault(); this._tx -= e.deltaX; this._ty -= e.deltaY; this._clamp(); this._paint(performance.now()); }
+      if (this._k > 1.001) { e.preventDefault(); this._close(); this._tx -= e.deltaX; this._ty -= e.deltaY; this._clamp(); this._paint(performance.now()); }
     }, { passive: false });
   }
   _hit(pt) { return this._labels.find((l) => pt[0] >= l.x && pt[0] <= l.x + l.w && pt[1] >= l.y && pt[1] <= l.y + l.h); }
   _tap(pt) {
-    const hit = this._hit(pt), g = this._g; if (!hit || !g) return;
+    const hit = this._hit(pt), g = this._g; if (!g) return;
+    if (!hit) {
+      const p = g.P / g.d * this._k, c = Math.floor((pt[0] - this._tx) / p), r = Math.floor((pt[1] - this._ty) / p);
+      let best = -1, bd = 1e9;
+      // the nearest shop within a dot's reach, so small dots are still easy to hit
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        const cc = c + dc, rr = r + dr; if (cc < 0 || rr < 0 || cc >= g.cols || rr >= g.rows) continue;
+        const i = rr * g.cols + cc; if (!g.occ[i]) continue;
+        const e = ((cc + .5) * p + this._tx - pt[0]) ** 2 + ((rr + .5) * p + this._ty - pt[1]) ** 2; if (e < bd) { bd = e; best = i; }
+      }
+      if (best < 0) { this._close(); return; }
+      const L = this._logos.filter(Boolean), im = L.length ? L[this._h(best) % L.length] : null;
+      this._open((best % g.cols + .5) * p + this._tx, (((best / g.cols) | 0) + .5) * p + this._ty, Math.max(3, p * 0.3), im, g.fld[best]);
+      return;
+    }
     const ce = g.cen[hit.j], p = g.P / g.d, k = Math.min(g.h / (ce[2] * 2.4 * p), g.w / (ce[2] * 2.4 * p));
     this._zoomTo(Math.max(2, Math.min(k, this._max())), null, null, [(ce[0] + .5) * p, (ce[1] + .5) * p], true);
+  }
+  _openBig(n) {
+    const el = this._tiles[n], a = this._anch && this._anch[n], g = this._g; if (!el || !a || !g) return;
+    const p = g.P / g.d * this._k, im = el.querySelector('img');
+    this._open((a[0] + .5) * p + this._tx, (a[1] + .5) * p + this._ty, el.offsetHeight / 2, im, +el.getAttribute('data-s'));
+  }
+  _open(x, y, gap, im, j) {
+    const g = this._g; if (!im) return;
+    const W = 248, below = y < 260, left = Math.max(12, Math.min(g.w - W - 12, x - W / 2));
+    this.setState({ pop: { x, y, gap, below, left, logo: im.getAttribute('src'), name: im.getAttribute('data-name') || im.getAttribute('alt') || '', field: this.SEC[j] ? this.SEC[j][0] : '' } });
+    if (!this._outside) {
+      this._outside = (e) => { if (!this.state.pop) return; if (this._popEl && this._popEl.contains(e.target)) return; if (e.target === this._cv || (e.target.closest && e.target.closest('[data-big]'))) return; this._close(); };
+      document.addEventListener('pointerdown', this._outside, true);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') this._close(); });
+    }
   }
   _hover(pt) { this._cv.style.cursor = this._hit(pt) ? 'pointer' : (this._k > 1.001 ? 'grab' : 'zoom-in'); }
   _max() { const g = this._g; return g ? Math.max(2, 72 / (g.P / g.d)) : 10; }
@@ -144,8 +177,9 @@ class Component extends DCLogic {
     const g = this._g, cw = g.w * this._k, ch = g.h * this._k;
     this._tx = Math.min(0, Math.max(g.w - cw, this._tx)); this._ty = Math.min(0, Math.max(g.h - ch, this._ty));
   }
+  _close() { if (this.state.pop) this.setState({ pop: null }); }
   _setView(k, x, y) {
-    if (!this._g) return;
+    if (!this._g) return; this._close();
     k = Math.max(1, Math.min(this._max(), k)); this._p = 1;
     const wx = (x - this._tx) / this._k, wy = (y - this._ty) / this._k;
     this._k = k; this._tx = x - wx * k; this._ty = y - wy * k; this._clamp(); this._anim = null;
@@ -154,7 +188,7 @@ class Component extends DCLogic {
   }
   _zoomBy(f) { if (this._g) this._zoomTo(this._k * f, this._g.w / 2, this._g.h * 0.6); }
   _zoomTo(k, x, y, world) {
-    const g = this._g; if (!g) return;
+    const g = this._g; if (!g) return; this._close();
     k = Math.max(1, Math.min(this._max(), k)); this._p = 1;
     let tx, ty;
     if (world) { tx = g.w / 2 - world[0] * k; ty = g.h * 0.6 - world[1] * k; }
@@ -207,10 +241,14 @@ class Component extends DCLogic {
   _dots(ctx, p, k, tx, ty, c0, c1, r0, r1, alpha) {
     const g = this._g, s = g.P * k, z = Math.max(1, Math.round(s * 0.5)), spr = this._sprite(z, this.DOT), o = (s - z) / 2;
     if (alpha != null) ctx.globalAlpha = alpha; ctx.fillStyle = this.DOT;
+    const base = ctx.globalAlpha;
+    for (let pass = 0; pass < 2; pass++) {
+    ctx.globalAlpha = base * (pass ? 0.4 : 1);
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-      const i = r * g.cols + c; if (!g.occ[i] || this._th[i] > p) continue;
+      const i = r * g.cols + c; if ((pass ? !g.lane[i] : !g.occ[i]) || this._th[i] > p) continue;
       if (z <= 2) ctx.fillRect(Math.round(tx + c * s + o), Math.round(ty + r * s + o), z, z);
       else ctx.drawImage(spr, Math.round(tx + c * s + o), Math.round(ty + r * s + o));
+    }
     }
     ctx.globalAlpha = 1;
   }
@@ -282,6 +320,13 @@ class Component extends DCLogic {
   }
   renderVals() {
     const c = this.props.compact ?? false;
-    return { wide: !c, compact: c, cvRef: this.cvRef, tileRef: this.tileRef, logoRef: this.logoRef, zoomIn: this.zoomIn, zoomOut: this.zoomOut, zoomReset: this.zoomReset };
+    const P = this.state.pop, W = 248;
+    const pop = P ? 'display:block;left:' + P.left.toFixed(1) + 'px;' + (P.below ? 'top:' + (P.y + P.gap + 14).toFixed(1) + 'px' : 'bottom:calc(100% - ' + (P.y - P.gap - 14).toFixed(1) + 'px)') : 'display:none';
+    const ax = P ? Math.max(20, Math.min(W - 20, P.x - P.left)) : 0;
+    return { wide: !c, compact: c, cvRef: this.cvRef, tileRef: this.tileRef, logoRef: this.logoRef, popRef: this.popRef, openBig: this.openBig, closePop: this.closePop,
+      zoomIn: this.zoomIn, zoomOut: this.zoomOut, zoomReset: this.zoomReset,
+      popStyle: 'position:absolute;z-index:3;width:' + W + 'px;box-sizing:border-box;padding:16px;background:#fff;border-radius:24px;corner-shape:squircle;' + pop,
+      popArrow: 'position:absolute;left:' + ax + 'px;width:16px;height:16px;margin-left:-8px;background:#fff;border-radius:4px;transform:rotate(45deg);' + (P && P.below ? 'top:-6px' : 'bottom:-6px'),
+      popName: P ? P.name : '', popField: P ? P.field : '', popLogo: P ? P.logo : '' };
   }
 }
