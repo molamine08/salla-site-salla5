@@ -50,16 +50,28 @@ STEPS = [
     ('يرجع', 'ويرجع يطلب مرة ثانية', 'كوبونات، ونقاط ولاء، وتذكير بالسلات المتروكة.'),
 ]
 
-def cards():
+MORE = [
+    ['متجر جاهز بدون برمجة', 'منتجاتك تظهر في قوقل وتيك توك وسناب', 'متجرك بأكثر من 40 لغة'],
+    ['دفع كزائر بدون تسجيل حساب', 'الدفع عند الاستلام', 'تقسيط على 4 دفعات'],
+    ['بوليصة الشحن بضغطة من لوحتك', 'تتبع الشحنة لك ولعميلك', 'أسعار شحن مخفضة مع شحن سلة'],
+    ['حملات عبر واتساب والرسائل', 'تقييمات العملاء على منتجاتك', 'مشمّر يرسل العرض في وقته'],
+]
+
+def more(i):
+    items = ''.join('<li style="display:flex;align-items:center;gap:8px;margin:%s 0 0">%s<span>%s</span></li>'
+                    % ('0' if j == 0 else '8px', icon('tick-02', 18, '#005232', 2), t) for j, t in enumerate(MORE[i]))
+    return ('<div class="ft-more"><div><ul style="list-style:none;margin:0;padding:20px 0 0;font-size:14px;line-height:20px;color:#003C47">%s</ul></div></div>' % items)
+
+def cards(c=False):
     out = []
     for i, (eb, title, desc) in enumerate(STEPS):
         out.append('''      <li style="{{k%d.card}}">
         <span aria-hidden="true" style="{{k%d.dot}}"></span>
         <span style="{{k%d.eb}}">%s</span>
         <h3 style="{{h3}}">%s</h3>
-        <p style="{{pp}}">%s</p>
+        <p style="{{pp}}">%s</p>%s
         <span style="{{k%d.vis}}">%s</span>
-      </li>''' % (i, i, i, eb, title, desc, i, VIS[i]))
+      </li>''' % (i, i, i, eb, title, desc, '' if c else '\n        ' + more(i), i, VIS[i]))
     return '\n'.join(out)
 
 CHIPS = [('shopping-bag-check', 'طلب جديد من سناب شات'), ('credit-card', 'تم الدفع'),
@@ -89,6 +101,13 @@ body{margin:0}
 @keyframes ftChip{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .ft-chip>*{animation:ftChip .4s cubic-bezier(.2,.7,.2,1) both}
 @media (prefers-reduced-motion:reduce){.ft-chip>*{animation:none!important}}
+/* desktop: the card under the pointer widens to 30% of the row and shows its extra lines; hover changes size, never lifts */
+.ft-row>li{flex:1 1 0;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
+.ft-row>li:hover,.ft-row>li:focus-within{flex-grow:1.37}
+.ft-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.ft-more>div{overflow:hidden;min-height:0}
+.ft-row>li:hover .ft-more,.ft-row>li:focus-within .ft-more{grid-template-rows:1fr;opacity:1;transition-delay:0s,.15s}
+@media (prefers-reduced-motion:reduce){.ft-row>li,.ft-more{transition:none!important}}
 </style>
 </helmet>
 <div dir="rtl" ref="{{secRef}}" style="font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
@@ -100,7 +119,7 @@ body{margin:0}
     <h2 id="calm-feat-title" style="margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47"><span style="display:inline-block">طلب واحد،</span> <span style="display:inline-block">وسلة معك في كل خطوة منه</span></h2>
     <p style="margin:12px 0 0;max-width:56ch;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">من أول ما يشوف عميلك منتجك، إلى ما يرجع يطلب مرة ثانية.</p>
     ''' + TRACK + '''
-    <ol style="list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+    <ol class="ft-row" style="list-style:none;margin:16px 0 0;padding:0;display:flex;gap:16px">
 ''' + cards() + '''
     </ol>
   </div>
@@ -115,7 +134,7 @@ body{margin:0}
     <p style="margin:12px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">من أول ما يشوف عميلك منتجك، إلى ما يرجع يطلب مرة ثانية.</p>
   </div>
   <ol style="position:relative;list-style:none;margin:32px 0 0;padding:0 8px 0 8px;display:flex;flex-direction:column;gap:12px">
-''' + cards() + '''
+''' + cards(True) + '''
   </ol>
 </section>
 </sc-if>

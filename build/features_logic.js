@@ -28,7 +28,7 @@ class Component extends DCLogic {
     const step = (i) => {
       const on = rm || i === k;
       return {
-        card: 'display:flex;flex-direction:column;min-width:0;box-sizing:border-box;margin:0;padding:' + (c ? '24px' : '28px') + ';border-radius:' + (c ? 32 : 36) + 'px;corner-shape:squircle;background:#F5F5F5' + (c ? '' : ';min-height:380px'),
+        card: 'display:flex;flex-direction:column;min-width:0;box-sizing:border-box;margin:0;padding:' + (c ? '24px' : '28px') + ';border-radius:' + (c ? 32 : 36) + 'px;corner-shape:squircle;background:#F5F5F5' + (c ? '' : ';min-height:440px'),
         dot: 'display:none',
         eb: 'display:inline-flex;align-self:flex-start;height:28px;padding:0 12px;border-radius:9999px;font-size:13px;line-height:28px;font-weight:600;transition:background-color .4s,color .4s;background:' + (on ? '#004956' : '#fff') + ';color:' + (on ? '#fff' : '#004956'),
         vis: 'display:block;margin-top:auto;padding-top:32px;transition:opacity .5s ' + ease + ';opacity:' + (on || c ? 1 : 0.7)
