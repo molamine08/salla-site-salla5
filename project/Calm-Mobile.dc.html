@@ -117,7 +117,10 @@ input::placeholder{color:rgba(0,60,71,.64)}
 /* Mobile only (scoped to the mobile root so the desktop artboard is untouched): every button gets the same, rounder squircle corner */
 .cm-m .nx-btn{border-radius:16px!important;corner-shape:squircle!important}
 /* Mobile titles a step larger */
-.cm-m main h1{font-size:44px!important;line-height:52px!important}
+/* hero title on one line: sized to the screen width */
+.cm-m main h1{font-size:clamp(24px,7.4vw,44px)!important;line-height:1.35!important;white-space:nowrap}
+.cm-m main h1>span{display:inline-block!important}
+.cm-m main h1>span+span{margin-inline-start:.25em}
 .cm-m main h2{font-size:32px!important;line-height:40px!important}
 /* Mobile header over the hero photo: clear at the very top (white logo and buttons on the photo), normal white bar once you scroll */
 .cm-m .nv div:has(>header){transition:background-color .3s ease,border-color .3s ease}
