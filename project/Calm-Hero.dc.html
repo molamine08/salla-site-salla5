@@ -170,29 +170,24 @@ body{margin:0}
 <!-- Mobile: photo first (Mushammir card overlaps its bottom and grows upward), then the headline and buttons. No bottom padding: Proof's own 64px top padding is the gap. -->
 <section aria-labelledby="calm-hero-title-c" style="padding:8px 0 0;position:relative;isolation:isolate"><div class="nx-aur" aria-hidden="true"><span class="a" style="right:-40%;top:-10%;width:110%;aspect-ratio:1;background:radial-gradient(circle,#92F0FF 0%,transparent 65%)"></span><span class="b" style="left:-30%;top:10%;width:80%;aspect-ratio:1;background:radial-gradient(circle,#FFE895 0%,transparent 65%)"></span></div>
   <div style="margin:0 8px">
-    <div class="hx hx-photoM" style="position:relative;aspect-ratio:3 / 4;border-radius:36px;corner-shape:squircle;overflow:hidden;isolation:isolate">
+    <div class="hx hx-photoM" style="position:relative;aspect-ratio:4 / 5;border-radius:36px;corner-shape:squircle;overflow:hidden;isolation:isolate">
       <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><img src="{{p.src}}" alt="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" decoding="async" style="{{p.ist}}"><sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><video src="{{p.vsrc}}" poster="{{p.src}}" data-i="{{p.i}}" muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true" width="600" height="800" ref="{{p.vref}}" style="{{p.vst}}"></video></sc-if></sc-for>
       <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:160px;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,24,28,.42),rgba(0,24,28,0))"></div>
-    </div>
-  </div>
-
-  <!-- Mushammir card overlapping the photo's bottom -->
-  <!-- Fixed-height slot: the card is pinned to the slot's bottom, so any growth goes upward over the photo and never pushes the sections below -->
-  <div style="position:relative;z-index:1;margin:-168px 24px 0;height:204px">
-  <div class="hx hx-card" ref="{{ refCard }}" role="region" aria-label="اقتراح من مشمّر" style="position:absolute;left:0;right:0;bottom:0;z-index:1;background:#fff;border-radius:40px;corner-shape:squircle;padding:20px;box-shadow:0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,60,71,.04),0 10px 28px rgba(0,60,71,.07),0 20px 48px rgba(0,60,71,.05)">
+      <!-- Mushammir card inside the photo frame, pinned to its bottom with an equal 12px inset; it grows upward only, so nothing below moves -->
+  <div class="hx hx-card" ref="{{ refCard }}" role="region" aria-label="اقتراح من مشمّر" style="position:absolute;left:12px;right:12px;bottom:12px;z-index:4;background:#fff;border-radius:24px;corner-shape:squircle;padding:16px;box-shadow:0 0 1px rgba(0,0,0,.08),0 8px 24px rgba(0,30,36,.12)">
     <div aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{live}}</div>
     <div style="display:flex;align-items:center;gap:12px">
-      <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="32" height="32" style="display:block;flex:none;width:32px;height:32px">
+      <img src="/_blob/edfa17b4ab2a20e85fb4b45e27e8d1de" alt="" aria-hidden="true" width="28" height="28" style="display:block;flex:none;width:28px;height:28px">
       <span style="font-weight:500;color:#003C47">مشمّر</span>
-      <span style="margin-inline-start:auto;height:32px;padding:0 14px;border-radius:9999px;background:#EFFBF6;color:#005232;font-size:14px;line-height:32px;font-weight:500;white-space:nowrap">اقتراح لليوم</span>
+      <span style="margin-inline-start:auto;height:28px;padding:0 12px;border-radius:9999px;background:#EFFBF6;color:#005232;font-size:13px;line-height:28px;font-weight:500;white-space:nowrap">اقتراح لليوم</span>
     </div>
     <!-- internal figure: 12 carts × average order ≈ 222 SAR ≈ 2,680 SAR -->
-    <p style="margin:16px 0 0;font-size:18px;line-height:28px;font-weight:500;color:#003C47">{{cd.obs}}</p>
-    <p style="margin:4px 0 0;color:rgba(0,60,71,.68)"><sc-if value="{{cd.hasAmt}}" hint-placeholder-val="{{ true }}">قيمتها <span class="nx-num" style="display:inline-flex;direction:ltr;unicode-bidi:isolate;align-items:center;gap:4px;color:rgba(0,60,71,.88);font-weight:500;vertical-align:-2px"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;height:0.8em;aspect-ratio:9 / 10;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span><span>2,680</span></span>. </sc-if>{{cd.sub}}</p>
+    <p style="margin:12px 0 0;font-size:16px;line-height:24px;font-weight:500;color:#003C47">{{cd.obs}}</p>
+    <p style="margin:2px 0 0;font-size:14px;line-height:22px;color:rgba(0,60,71,.68)"><sc-if value="{{cd.hasAmt}}" hint-placeholder-val="{{ true }}">قيمتها <span class="nx-num" style="display:inline-flex;direction:ltr;unicode-bidi:isolate;align-items:center;gap:4px;color:rgba(0,60,71,.88);font-weight:500;vertical-align:-2px"><span role="img" aria-label="ريال سعودي" style="display:block;flex:none;height:0.8em;aspect-ratio:9 / 10;background:currentColor;-webkit-mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat;mask:url(/_blob/50476eae6b42f0b94778bfcd63ee50ad) center / contain no-repeat"></span><span>2,680</span></span>. </sc-if>{{cd.sub}}</p>
 
     <!-- step area (no tray: hairline above, unboxed list); on mobile the card grows upward by this area's height -->
     <div ref="{{refAreaM}}" style="{{areaWrap}}"><div style="min-height:0;overflow:hidden"><div style="{{areaFade}}">
-<div style="padding-top:16px;margin-top:16px;border-top:1px solid #EEE;display:flex;flex-direction:column;justify-content:center">
+<div style="padding-top:12px;margin-top:12px;border-top:1px solid #EEE;display:flex;flex-direction:column;justify-content:center">
       <sc-if value="{{hasSteps}}" hint-placeholder-val="{{ true }}">
         <ol aria-label="خطوات التنفيذ" style="margin:0;padding:0;list-style:none;display:grid;gap:12px">
           <li style="display:flex;gap:12px;align-items:center">
@@ -236,34 +231,35 @@ body{margin:0}
     </div>
 </div></div></div>
 
-    <div style="margin-top:16px;min-height:44px;display:flex">
+    <div style="margin-top:16px;min-height:40px;display:flex">
       <sc-if value="{{isIdle}}" hint-placeholder-val="{{ true }}">
         <div class="{{idleCls}}" style="flex:1;display:flex;gap:8px">
-          <button type="button" id="calm-hero-run-c" ref="{{ refRun }}" onClick="{{ run }}" class="nx-btn nx-p" style="flex:1;height:44px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#A4FFE5;color:#004956;border:0;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">نفّذ</button>
-          <button type="button" onClick="{{ later }}" class="nx-btn nx-w" style="flex:1;height:44px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">لاحقًا</button>
+          <button type="button" id="calm-hero-run-c" ref="{{ refRun }}" onClick="{{ run }}" class="nx-btn nx-p" style="flex:1;height:40px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#A4FFE5;color:#004956;border:0;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">نفّذ</button>
+          <button type="button" onClick="{{ later }}" class="nx-btn nx-w" style="flex:1;height:40px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">لاحقًا</button>
         </div>
       </sc-if>
       <sc-if value="{{isRun}}" hint-placeholder-val="{{ false }}">
         <div style="flex:1;display:flex">
-          <button type="button" disabled aria-busy="true" class="nx-btn nx-p" style="flex:1;height:44px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#A4FFE5;color:#004956;border:0;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box"><svg class="nx-spin" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-opacity=".3"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>جارٍ التنفيذ…</button>
+          <button type="button" disabled aria-busy="true" class="nx-btn nx-p" style="flex:1;height:40px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#A4FFE5;color:#004956;border:0;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box"><svg class="nx-spin" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-opacity=".3"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>جارٍ التنفيذ…</button>
         </div>
       </sc-if>
       <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
         <div class="nx-in" style="flex:1;display:flex;align-items:center;gap:8px">
           <span style="flex:1;min-width:0;color:#008C56;font-size:14px;line-height:20px;font-weight:500">{{doneTxt}}</span>
-          <button type="button" id="calm-hero-undo-c" ref="{{ refUndo }}" onClick="{{ undo }}" class="nx-btn nx-w" style="flex:none;height:44px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">تراجع</button>
+          <button type="button" id="calm-hero-undo-c" ref="{{ refUndo }}" onClick="{{ undo }}" class="nx-btn nx-w" style="flex:none;height:40px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">تراجع</button>
         </div>
       </sc-if>
       <sc-if value="{{isBack}}" hint-placeholder-val="{{ false }}">
         <div class="nx-in" style="flex:1;display:flex">
-          <button type="button" id="calm-hero-again-c" ref="{{ refAgain }}" onClick="{{ again }}" class="nx-btn nx-w" style="flex:1;height:44px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">أعِد الاقتراح</button>
+          <button type="button" id="calm-hero-again-c" ref="{{ refAgain }}" onClick="{{ again }}" class="nx-btn nx-w" style="flex:1;height:40px;padding:0 16px;border-radius:14px;corner-shape:squircle;background:#fff;color:rgba(0,60,71,.88);border:1px solid #EEE;font:600 16px/24px 'Salla Ping',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-sizing:border-box">أعِد الاقتراح</button>
         </div>
       </sc-if>
     </div>
   </div>
+    </div>
   </div>
 
-  <div style="padding:40px 20px 0">
+  <div style="padding:28px 20px 0">
     <h1 id="calm-hero-title-c" style="margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47;letter-spacing:0"><span class="hx hx-line hx-d1" style="display:block">تجارتك أذكى،</span><span class="hx hx-line hx-d2" style="display:block">وبالك أهدأ</span></h1>
     <p class="hx hx-up hx-d3" style="margin:16px 0 0;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">التجارة لم تكن أسهل من اليوم. كل ما يحتاجه متجرك في لوحة واحدة، وأدوات ذكية تساعدك ترفع أرباحك.</p>
     <div class="hx hx-up hx-d4" style="margin-top:32px;display:flex;gap:12px">
