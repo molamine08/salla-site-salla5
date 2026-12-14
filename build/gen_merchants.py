@@ -59,7 +59,7 @@ def section(c):
   </div>
 </section>''' % (
         sid, '16px 0 48px' if c else '32px 0 64px',
-        'padding:0 8px' if c else 'max-width:1264px;margin:0 auto;padding:0 32px',
+        'padding:0 8px' if c else 'max-width:1200px;margin:0 auto;padding:0 32px',
         32 if c else 48, '24px 0' if c else '48px 0',
         head, 24 if c else 40,
         row(range(10), c, 'متاجر على سلة', False), 8 if c else 12, row(ROW2, c, None, True))
