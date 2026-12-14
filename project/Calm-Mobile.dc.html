@@ -226,19 +226,27 @@ class Component extends DCLogic {
     window.addEventListener('resize', set);
     this._unFoot = () => window.removeEventListener('resize', set);
   }
-  // Header hides while scrolling down and glides back as soon as you scroll up (always shown near the top).
+  // Header: transparent over the hero at the very top. Scrolling down the first time, it simply scrolls away with the page
+  // (no change of look). Scrolling up, it slides back as the normal white bar; scrolling down again hides it.
+  // Back at the very top it turns transparent again.
   _navAuto() {
     if (!this._nv || !this._m) return;
-    let last = -this._m.getBoundingClientRect().top, hid = false, raf = 0;
-    const set = (h) => { if (h === hid) return; hid = h; this._nv.style.transform = h ? 'translateY(-120px)' : ''; };
+    const nv = this._nv, T = 'transform .45s cubic-bezier(.22,1,.36,1)', AWAY = 120;
+    let last = -this._m.getBoundingClientRect().top, mode = 'top', raf = 0;
+    const put = (y, anim) => { nv.style.transition = anim ? T : 'none'; nv.style.transform = y ? 'translateY(' + y + 'px)' : ''; };
     const tick = () => {
       raf = 0;
       const y = -this._m.getBoundingClientRect().top, d = y - last;
-      this._nv.classList.toggle('nv-clear', y < 16);   // clear over the photo only at the very top
-      if (y < 120) set(false);
-      else if (d > 6) set(true);
-      else if (d < -6) set(false);
-      if (Math.abs(d) > 6 || y < 120) last = y;
+      if (y <= 2) { mode = 'top'; nv.classList.add('nv-clear'); put(0, false); last = y; return; }
+      if (mode === 'top') {
+        if (d < -6 && y > AWAY) { mode = 'shown'; nv.classList.remove('nv-clear'); put(-AWAY, false); requestAnimationFrame(() => put(0, true)); }
+        else { nv.classList.add('nv-clear'); put(-Math.min(y, AWAY), false); }
+      } else if (mode === 'shown') {
+        if (d > 6) { mode = 'hidden'; put(-AWAY, true); }
+      } else if (mode === 'hidden') {
+        if (d < -6) { mode = 'shown'; put(0, true); }
+      }
+      if (Math.abs(d) > 6) last = y;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
     document.addEventListener('scroll', kick, { capture: true, passive: true });
