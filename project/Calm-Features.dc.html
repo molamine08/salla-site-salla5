@@ -220,7 +220,7 @@ class Component extends DCLogic {
     const typed = typing ? ask.slice(0, Math.max(1, Math.round(ask.length * (p - 700) / 2000))) : '';
     const W1 = c ? 320 : 440;
     const v1 = {
-      screen: 'position:absolute;top:32px;left:50%;margin-left:-' + (W1 / 2) + 'px;width:' + W1 + 'px;height:' + H + 'px;display:block;background:#fff;border-radius:24px;corner-shape:squircle;box-shadow:' + lift,
+      screen: 'position:absolute;top:32px;right:' + (c ? 'calc(50% - ' + (W1 / 2) + 'px)' : 'max(24px, calc(50% - ' + (W1 / 2) + 'px))') + ';width:' + W1 + 'px;height:' + H + 'px;display:block;background:#fff;border-radius:24px;corner-shape:squircle;box-shadow:' + lift,
       hero: 'position:relative;display:block;margin:0 12px;height:' + (c ? 272 : 344) + 'px;border-radius:16px;corner-shape:squircle;overflow:hidden;isolation:isolate',
       imA: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .7s ' + ease + ';opacity:' + (done ? 0 : 1),
       imB: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 40%;transition:opacity .7s ' + ease + ';opacity:' + (done ? 1 : 0),
@@ -261,7 +261,7 @@ class Component extends DCLogic {
 
     // ---------- card 3: one product, every channel ----------
     const j = rm ? 0 : Math.floor(t / 2200) % 6;
-    const s = c ? 0.74 : 1;
+    const s = c ? 0.74 : (act === 2 ? 1 : 0.62);
     const spots = [[-175, -128], [168, -140], [-208, 34], [198, 26], [-132, 152], [142, 156]];
     const chans = ['محلي', 'تيك توك', 'سناب شات', 'إنستغرام', 'قوقل', 'واتساب'];
     const v3 = {
@@ -270,7 +270,7 @@ class Component extends DCLogic {
         const on = i === j, img = i === 0;
         const tile = {
           isImg: img, i0: i === 1, i1: i === 2, i2: i === 3, i3: i === 4, i4: i === 5,
-          pos: 'position:absolute;left:calc(50% + ' + Math.round(d[0] * s) + 'px);top:calc(50% + ' + Math.round(d[1] * s) + 'px);transform:translate(-50%,-50%);display:block',
+          pos: 'position:absolute;left:calc(50% + ' + Math.round(d[0] * s) + 'px);top:calc(50% + ' + Math.round(d[1] * s) + 'px);transform:translate(-50%,-50%);display:block;transition:left .7s ' + ease + ',top .7s ' + ease,
           st: 'display:flex;align-items:center;justify-content:center;width:' + (img ? 92 : 56) + 'px;height:56px;border-radius:18px;corner-shape:squircle;background:' + (i === 2 ? '#FFFC00' : '#fff') + ';animation-delay:-' + (i * 0.8).toFixed(1) + 's;transition:box-shadow .35s;box-shadow:' + (on ? '0 0 0 3px #A4FFE5,' : '') + lift
         };
         return tile;
