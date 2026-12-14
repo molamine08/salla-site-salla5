@@ -168,16 +168,17 @@ body{margin:0}
 <!-- ============ Compact ============ -->
 <sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
 <!-- Mobile: photo first (Mushammir card overlaps its bottom and grows upward), then the headline and buttons. No bottom padding: Proof's own 64px top padding is the gap. -->
-<section aria-labelledby="calm-hero-title-c" style="padding:32px 0 0;position:relative;isolation:isolate"><div class="nx-aur" aria-hidden="true"><span class="a" style="right:-40%;top:-10%;width:110%;aspect-ratio:1;background:radial-gradient(circle,#92F0FF 0%,transparent 65%)"></span><span class="b" style="left:-30%;top:10%;width:80%;aspect-ratio:1;background:radial-gradient(circle,#FFE895 0%,transparent 65%)"></span></div>
-  <div style="margin:0 20px">
-    <div class="hx hx-photoM" style="position:relative;aspect-ratio:4 / 5;border-radius:36px;corner-shape:squircle;overflow:hidden;isolation:isolate">
+<section aria-labelledby="calm-hero-title-c" style="padding:8px 0 0;position:relative;isolation:isolate"><div class="nx-aur" aria-hidden="true"><span class="a" style="right:-40%;top:-10%;width:110%;aspect-ratio:1;background:radial-gradient(circle,#92F0FF 0%,transparent 65%)"></span><span class="b" style="left:-30%;top:10%;width:80%;aspect-ratio:1;background:radial-gradient(circle,#FFE895 0%,transparent 65%)"></span></div>
+  <div style="margin:0 8px">
+    <div class="hx hx-photoM" style="position:relative;aspect-ratio:3 / 4;border-radius:36px;corner-shape:squircle;overflow:hidden;isolation:isolate">
       <sc-for list="{{slides}}" as="p" hint-placeholder-count="3"><img src="{{p.src}}" alt="{{p.alt}}" aria-hidden="{{p.hid}}" width="600" height="800" decoding="async" style="{{p.ist}}"><sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><video src="{{p.vsrc}}" poster="{{p.src}}" data-i="{{p.i}}" muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true" width="600" height="800" ref="{{p.vref}}" style="{{p.vst}}"></video></sc-if></sc-for>
+      <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:160px;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,24,28,.42),rgba(0,24,28,0))"></div>
     </div>
   </div>
 
   <!-- Mushammir card overlapping the photo's bottom -->
   <!-- Fixed-height slot: the card is pinned to the slot's bottom, so any growth goes upward over the photo and never pushes the sections below -->
-  <div style="position:relative;z-index:1;margin:-168px 32px 0;height:204px">
+  <div style="position:relative;z-index:1;margin:-168px 24px 0;height:204px">
   <div class="hx hx-card" ref="{{ refCard }}" role="region" aria-label="اقتراح من مشمّر" style="position:absolute;left:0;right:0;bottom:0;z-index:1;background:#fff;border-radius:40px;corner-shape:squircle;padding:20px;box-shadow:0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,60,71,.04),0 10px 28px rgba(0,60,71,.07),0 20px 48px rgba(0,60,71,.05)">
     <div aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{live}}</div>
     <div style="display:flex;align-items:center;gap:12px">

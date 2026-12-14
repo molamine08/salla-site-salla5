@@ -116,13 +116,23 @@ input::placeholder{color:rgba(0,60,71,.64)}
 .nx-btn,.nx-tab,.sw-opt,.nx-b6{font-weight:600!important}
 /* Mobile only (scoped to the mobile root so the desktop artboard is untouched): every button gets the same, rounder squircle corner */
 .cm-m .nx-btn{border-radius:16px!important;corner-shape:squircle!important}
+/* Mobile header over the hero photo: clear at the very top (white logo and buttons on the photo), normal white bar once you scroll */
+.cm-m .nv div:has(>header){transition:background-color .3s ease,border-color .3s ease}
+.cm-m .nv header{transition:height .3s cubic-bezier(.22,1,.36,1),padding .3s cubic-bezier(.22,1,.36,1)}
+.cm-m .nv header img,.cm-m .nv header .nx-btn{transition:filter .3s ease,background-color .3s ease,color .3s ease,box-shadow .3s ease}
+.cm-m .nv-clear:not(:has([aria-expanded="true"])) div:has(>header){background:transparent!important;border-bottom-color:transparent!important}
+.cm-m .nv-clear:not(:has([aria-expanded="true"])) header{height:80px!important;padding:16px 28px 0!important}
+.cm-m .nv-clear:not(:has([aria-expanded="true"])) header img{filter:brightness(0) invert(1)}
+.cm-m .nv-clear:not(:has([aria-expanded="true"])) header .nx-p{background:#fff!important;color:#004956!important}
+.cm-m .nv-clear:not(:has([aria-expanded="true"])) header #calm-nav-btn{color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.72)}
+
 </style>
 </helmet>
 <div class="cm-m" dir="rtl" style="position:relative;font-family:'Salla Ping',system-ui,sans-serif;color:rgba(0,60,71,.88);direction:rtl;background:#fff;font-size:16px;line-height:24px">
   <a class="nx-skip" href="#main">تخطَّ إلى المحتوى</a>
 
-  <!-- Sticky header: the wrapper sticks; Calm-Nav provides the <header> landmark -->
-  <div ref="{{ navRef }}" style="position:sticky;top:0;z-index:20;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform">
+  <!-- Sticky header: a zero-height sticky wrapper, so the bar floats over the page and its height changes never move the content; Calm-Nav provides the <header> landmark -->
+  <div ref="{{ navRef }}" class="nv nv-clear" style="position:sticky;top:0;z-index:20;height:0;transition:transform .45s cubic-bezier(.22,1,.36,1);will-change:transform">
     <dc-import name="Calm-Nav" compact="{{ true }}" hint-size="100%,64px"></dc-import>
   </div>
 
@@ -214,10 +224,11 @@ class Component extends DCLogic {
   _navAuto() {
     if (!this._nv || !this._m) return;
     let last = -this._m.getBoundingClientRect().top, hid = false, raf = 0;
-    const set = (h) => { if (h === hid) return; hid = h; this._nv.style.transform = h ? 'translateY(-110%)' : ''; };
+    const set = (h) => { if (h === hid) return; hid = h; this._nv.style.transform = h ? 'translateY(-120px)' : ''; };
     const tick = () => {
       raf = 0;
       const y = -this._m.getBoundingClientRect().top, d = y - last;
+      this._nv.classList.toggle('nv-clear', y < 16);   // clear over the photo only at the very top
       if (y < 120) set(false);
       else if (d > 6) set(true);
       else if (d < -6) set(false);
