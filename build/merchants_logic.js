@@ -330,7 +330,7 @@ class Component extends DCLogic {
       const a = Math.min(1, Math.max(0, (css - 34) / 16));
       if (a < 1) this._dots(ctx, this._p, k, tx, ty, c0, c1, r0, r1, 1 - a);
       if (a > 0) {
-        const z = s * (0.5 + 0.38 * a), o = (s - z) / 2, spr = this._sprite(z, '#FFFFFF', true), pad = spr._pad, L = this._logos.filter(Boolean);
+        const z = s * (0.5 + 0.38 * a), o = (s - z) / 2, spr = this._sprite(z, '#FFFFFF'), pad = spr._pad, L = this._logos.filter(Boolean);
         ctx.globalAlpha = a;
         for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
           const i = r * g.cols + c; if (!g.occ[i]) continue;
