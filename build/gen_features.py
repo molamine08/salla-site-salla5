@@ -100,7 +100,7 @@ body{margin:0}
 <sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="calm-feat-title" style="padding:128px 0 64px">
   <div style="max-width:1200px;margin:0 auto;padding:0 32px">
-    <h2 id="calm-feat-title" style="margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47">طلب واحد، وسلة معك في كل خطوة&nbsp;منه</h2>
+    <h2 id="calm-feat-title" style="margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47"><span style="display:inline-block">طلب واحد،</span> <span style="display:inline-block">وسلة معك في كل خطوة منه</span></h2>
     <p style="margin:12px 0 0;max-width:56ch;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">من أول ما يشوف عميلك منتجك، إلى ما يرجع يطلب مرة ثانية.</p>
     ''' + TRACK + '''
     <ol style="list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
@@ -114,7 +114,7 @@ body{margin:0}
 <sc-if value="{{compact}}" hint-placeholder-val="{{ false }}">
 <section aria-labelledby="calm-feat-title-c" style="padding:64px 0 32px">
   <div style="padding:0 20px">
-    <h2 id="calm-feat-title-c" style="margin:0;font-size:32px;line-height:40px;font-weight:700;color:#003C47">طلب واحد، وسلة معك في كل خطوة&nbsp;منه</h2>
+    <h2 id="calm-feat-title-c" style="margin:0;font-size:32px;line-height:40px;font-weight:700;color:#003C47"><span style="display:inline-block">طلب واحد،</span> <span style="display:inline-block">وسلة معك في كل خطوة منه</span></h2>
     <p style="margin:12px 0 0;font-size:16px;line-height:24px;color:rgba(0,60,71,.68)">من أول ما يشوف عميلك منتجك، إلى ما يرجع يطلب مرة ثانية.</p>
   </div>
   <ol style="position:relative;list-style:none;margin:32px 0 0;padding:0 8px 0 8px;display:flex;flex-direction:column;gap:12px">
