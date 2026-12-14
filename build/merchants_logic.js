@@ -157,7 +157,19 @@ class Component extends DCLogic {
     if (!this._rm() || this._p < 1) this._kick();
   }
   _hash(i) { let h = (i + 1) * 2654435761 >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13; return h >>> 0; }
-  _tone(j) { return j % 2 ? 'rgba(0,73,86,.40)' : 'rgba(0,73,86,.26)'; }
+  // plain grey dots; neighbouring fields differ by a shade so the districts still read
+  _tone(j) { return j % 2 ? 'rgba(0,0,0,.26)' : 'rgba(0,0,0,.17)'; }
+  // squircle (superellipse) path, same family as the CSS corner-shape used across the page
+  _sq(ctx, x, y, w, h) {
+    const cx = x + w / 2, cy = y + h / 2, a = w / 2, b = h / 2, n = 4, N = 36;
+    ctx.beginPath();
+    for (let k = 0; k <= N; k++) {
+      const t = k / N * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+      const px = cx + a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n), py = cy + b * Math.sign(s) * Math.pow(Math.abs(s), 2 / n);
+      if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    }
+    ctx.closePath();
+  }
   _baseDots(ctx, p) {
     const g = this._g, th = this._th;
     for (let pass = 0; pass < 2; pass++) {
@@ -175,9 +187,9 @@ class Component extends DCLogic {
     if (!ar && ((h >>> 16) & 3) === 0) txt += this.LA[(h >>> 18) % this.LA.length];
     const R = q * 0.33;
     if (st === 0) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); }
-    else if (st === 1) { ctx.fillStyle = col; this._rr(ctx, cx - R, cy - R, 2 * R, 2 * R, R * 0.45); ctx.fill(); }
+    else if (st === 1) { ctx.fillStyle = col; this._sq(ctx, cx - R, cy - R, 2 * R, 2 * R); ctx.fill(); }
     else if (st === 3) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, q * 0.055); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke(); }
-    else if (st === 4) { ctx.fillStyle = col; ctx.globalAlpha = 0.16; this._rr(ctx, cx - R, cy - R, 2 * R, 2 * R, R); ctx.fill(); ctx.globalAlpha = 1; }
+    else if (st === 4) { const ga = ctx.globalAlpha; ctx.fillStyle = col; ctx.globalAlpha = ga * 0.16; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); ctx.globalAlpha = ga; }
     if (q < 30 * d) return;
     ctx.fillStyle = st === 0 || st === 1 ? '#fff' : col;
     const fs = (st === 2 ? 0.5 : 0.36) * q / (txt.length > 1 ? 1.35 : 1);
@@ -202,24 +214,25 @@ class Component extends DCLogic {
       const c0 = Math.max(0, Math.floor(-tx / s)), c1 = Math.min(g.cols - 1, Math.ceil((g.Wd - tx) / s));
       const r0 = Math.max(0, Math.floor(-ty / s)), r1 = Math.min(g.rows - 1, Math.ceil((g.Hd - ty) / s));
       const css = s / d;
-      if (css < 6) {
-        const z = Math.max(1, Math.round(s * 0.6));
-        for (let c = c0; c <= c1; c++) { ctx.fillStyle = this._tone(g.secOf[c]); const x = Math.round(tx + c * s); for (let r = r0; r <= r1; r++) ctx.fillRect(x, Math.round(ty + r * s), z, z); }
-      } else if (css < 26) {
-        // cells: field colour turning into white shop tiles, each with its own small mark
-        const a = Math.min(1, (css - 6) / 14), z = s * 0.82, rr = z * 0.24;
-        for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) {
-          const i = r * g.cols + c, x = tx + c * s + (s - z) / 2, y = ty + r * s + (s - z) / 2;
-          ctx.fillStyle = this._tone(g.secOf[c]); this._rr(ctx, x, y, z, z, rr); ctx.fill();
-          ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.fill();
-          ctx.fillStyle = this.PAL[this._hash(i) % this.PAL.length]; ctx.beginPath(); ctx.arc(x + z / 2, y + z / 2, z * 0.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      if (css < 22) {
+        // still just grey dots, growing as you come closer
+        const z = Math.max(1, s * 0.5);
+        for (let c = c0; c <= c1; c++) {
+          ctx.fillStyle = this._tone(g.secOf[c]);
+          for (let r = r0; r <= r1; r++) {
+            const x = tx + c * s + (s - z) / 2, y = ty + r * s + (s - z) / 2;
+            if (css < 6) ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(z)), Math.max(1, Math.round(z)));
+            else { ctx.beginPath(); ctx.arc(x + z / 2, y + z / 2, z / 2, 0, 7); ctx.fill(); }
+          }
         }
       } else {
-        const z = s * 0.86, rr = z * 0.24;
+        // close enough: each dot opens into a white squircle holding the shop's logo
+        const a = Math.min(1, (css - 22) / 12), z = s * (0.5 + 0.36 * a);
         for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) {
           const i = r * g.cols + c, x = tx + c * s + (s - z) / 2, y = ty + r * s + (s - z) / 2;
-          ctx.fillStyle = '#fff'; this._rr(ctx, x, y, z, z, rr); ctx.fill();
-          this._logo(ctx, i, x + z / 2, y + z / 2, z, d);
+          if (a < 1) { ctx.fillStyle = this._tone(g.secOf[c]); ctx.globalAlpha = 1 - a; ctx.beginPath(); ctx.arc(x + z / 2, y + z / 2, z / 2, 0, 7); ctx.fill(); }
+          ctx.globalAlpha = a; ctx.fillStyle = '#fff'; this._sq(ctx, x, y, z, z); ctx.fill();
+          this._logo(ctx, i, x + z / 2, y + z / 2, z, d); ctx.globalAlpha = 1;
         }
       }
     }
@@ -231,7 +244,7 @@ class Component extends DCLogic {
       const al = a < 0.15 ? a / 0.15 : 1 - (a - 0.15) / 0.85, c = f.i % g.cols, r = (f.i / g.cols) | 0;
       const x = tx + c * s, y = ty + r * s; if (x < -s || y < -s || x > g.Wd || y > g.Hd) continue;
       if (s / d < 6) { ctx.fillStyle = 'rgba(0,178,128,' + (al * 0.95).toFixed(3) + ')'; const z = Math.max(1, Math.round(s * 0.6)); ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, z + 2, z + 2); }
-      else { ctx.strokeStyle = 'rgba(0,178,128,' + al.toFixed(3) + ')'; ctx.lineWidth = Math.max(2, s * 0.06); const z = s * 0.92; this._rr(ctx, x + (s - z) / 2, y + (s - z) / 2, z, z, z * 0.26); ctx.stroke(); }
+      else { ctx.strokeStyle = 'rgba(0,178,128,' + al.toFixed(3) + ')'; ctx.lineWidth = Math.max(2, s * 0.06); const z = s * 0.92; this._sq(ctx, x + (s - z) / 2, y + (s - z) / 2, z, z); ctx.stroke(); }
     }
     this._fl = keep;
     // names of the fields of trade, pinned to the top of the box
