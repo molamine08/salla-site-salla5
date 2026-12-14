@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="is-loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,11 +7,40 @@
 <meta name="referrer" content="no-referrer">
 <title>مقترح تصميم · salla.com · سلة 5</title>
 <meta name="claude:search" content="مقترح تصميم غير منشور لصفحة سلة الرئيسية بنمط سلة 5، بمقترحين: الهدوء ورحلة التاجر. زر تبديل بين المقترحين وبين عرض الديسكتوب والجوال. صفحة تسويقية بالعربية من اليمين لليسار بألوان سلة الخضراء والنعناعية.">
-<style>html,body{margin:0;background:#fff;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}</style>
+<style>html,body{margin:0;background:#fff;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
+html.is-loading,html.is-loading body{overflow:hidden}
+#boot{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .4s cubic-bezier(.2,.7,.2,1),visibility 0s linear .4s}
+#boot.done{opacity:0;visibility:hidden}
+#boot img{display:block;width:84px;height:36px}
+#boot .bt{width:120px;height:4px;border-radius:999px;background:#EEEEEE;overflow:hidden}
+#boot .bf{height:100%;width:4%;border-radius:999px;background:#004956;transition:width .3s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){#boot,#boot .bf{transition:none}}
+</style>
 </head>
 <body>
+<div id="boot" role="status" aria-live="polite" aria-label="جارٍ تحميل الصفحة"><img src="assets/55dcfea5cf9044c3c1cef6f1cbbdf649.png" alt="سلة" width="84" height="36"><div class="bt"><div class="bf"></div></div></div>
 <div id="app"></div>
 <script src="app.js?v=fba09bc89f"></script>
 <script>DC.mount(document.getElementById('app'), 'Shell');</script>
+<script>(function(){
+  /* loading screen: stays until fonts, every image (lazy ones too) and the hero videos are ready; 12s cap */
+  var boot=document.getElementById('boot'),bar=boot.querySelector('.bf'),app=document.getElementById('app');
+  var total=0,done=0,finished=false;
+  function step(){done++;bar.style.width=Math.max(4,Math.round(done/total*100))+'%';if(done>=total)finish();}
+  function finish(){if(finished)return;finished=true;bar.style.width='100%';
+    setTimeout(function(){boot.classList.add('done');document.documentElement.classList.remove('is-loading');
+      setTimeout(function(){boot.remove();},500);},200);}
+  function track(p){total++;p.then(step,step);}
+  track(document.fonts?document.fonts.ready:Promise.resolve());
+  track(new Promise(function(r){document.readyState==='complete'?r():addEventListener('load',r,{once:true});}));
+  Array.prototype.forEach.call(app.querySelectorAll('img'),function(im){
+    if(im.loading==='lazy')im.loading='eager';
+    track(im.complete?Promise.resolve():new Promise(function(r){im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true});}));
+  });
+  Array.prototype.forEach.call(app.querySelectorAll('video'),function(v){
+    track(v.readyState>=2?Promise.resolve():new Promise(function(r){v.addEventListener('loadeddata',r,{once:true});v.addEventListener('error',r,{once:true});setTimeout(r,8000);}));
+  });
+  setTimeout(finish,12000);
+})();</script>
 </body>
 </html>
