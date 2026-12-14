@@ -5,7 +5,8 @@ class Component extends DCLogic {
     // fields of trade, right to left, with their share of the columns (illustrative, not real figures)
     this.SEC = [['عطور وبخور', 60], ['أزياء', 70], ['تجميل وعناية', 50], ['قهوة وحلويات', 45], ['منزل ومفروشات', 45],
                 ['إلكترونيات', 40], ['رياضة', 30], ['هدايا وورد', 30], ['أطفال', 30]];
-    this.PAL = ['#E4572E', '#17A398', '#2E4057', '#E8A33D', '#5B9A3C', '#8E5BB5', '#D1495B', '#1B998B', '#F07C3B', '#3D348B', '#B9772E', '#0B6E4F', '#C2185B', '#3778C2'];
+    // muted brand colours so a wall of shops still reads calm
+    this.PAL = ['#C0705A', '#4E9A93', '#41566B', '#C79A55', '#6F9460', '#8A74A3', '#B46A76', '#3F8E84', '#C98A5E', '#5B5694', '#9E7D52', '#3E7462', '#A8657F', '#5A7FA8'];
     this.AR = 'ابتجحدرزسشصطعفقكلمنهوي';
     this.LA = 'ABCDEFGHKLMNOPRSTVZ';
     this._cv = null; this._box = null; this._tiles = [];
@@ -205,13 +206,13 @@ class Component extends DCLogic {
         const z = Math.max(1, Math.round(s * 0.6));
         for (let c = c0; c <= c1; c++) { ctx.fillStyle = this._tone(g.secOf[c]); const x = Math.round(tx + c * s); for (let r = r0; r <= r1; r++) ctx.fillRect(x, Math.round(ty + r * s), z, z); }
       } else if (css < 26) {
-        // cells: field colour, then each shop's own colour coming through as you get closer
-        const a = Math.min(1, (css - 6) / 20), z = s * 0.8, rr = z * 0.24;
+        // cells: field colour turning into white shop tiles, each with its own small mark
+        const a = Math.min(1, (css - 6) / 14), z = s * 0.82, rr = z * 0.24;
         for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) {
           const i = r * g.cols + c, x = tx + c * s + (s - z) / 2, y = ty + r * s + (s - z) / 2;
           ctx.fillStyle = this._tone(g.secOf[c]); this._rr(ctx, x, y, z, z, rr); ctx.fill();
-          ctx.globalAlpha = a; ctx.fillStyle = a > 0.55 ? '#fff' : this.PAL[this._hash(i) % this.PAL.length]; ctx.fill(); ctx.globalAlpha = 1;
-          if (a > 0.55) this._logo(ctx, i, x + z / 2, y + z / 2, z, d);
+          ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.fill();
+          ctx.fillStyle = this.PAL[this._hash(i) % this.PAL.length]; ctx.beginPath(); ctx.arc(x + z / 2, y + z / 2, z * 0.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
         }
       } else {
         const z = s * 0.86, rr = z * 0.24;
