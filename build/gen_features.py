@@ -95,7 +95,7 @@ body{margin:0}
 
 <!-- One order walks through four equal grey cards. The track above shows where it is now. -->
 <sc-if value="{{wide}}" hint-placeholder-val="{{ true }}">
-<section aria-labelledby="calm-feat-title" style="padding:128px 0 64px">
+<section aria-labelledby="calm-feat-title" style="padding:96px 0 64px">
   <div style="max-width:1200px;margin:0 auto;padding:0 32px">
     <h2 id="calm-feat-title" style="margin:0;font-size:40px;line-height:48px;font-weight:700;color:#003C47"><span style="display:inline-block">طلب واحد،</span> <span style="display:inline-block">وسلة معك في كل خطوة منه</span></h2>
     <p style="margin:12px 0 0;max-width:56ch;font-size:18px;line-height:28px;color:rgba(0,60,71,.68)">من أول ما يشوف عميلك منتجك، إلى ما يرجع يطلب مرة ثانية.</p>
